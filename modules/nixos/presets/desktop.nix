@@ -26,8 +26,6 @@
     # Virtualization
     ../virtualization/containerlab.nix
     ../virtualization/libvirt.nix
-    ../virtualization/agentbox.nix
-
   ];
 
   hjem.users.michael.imports = [ ../../hjem/presets/nixos-desktop.nix ];

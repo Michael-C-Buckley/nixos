@@ -3,21 +3,7 @@ let
   shellEnv = pkgs.buildEnv {
     name = "flake-shell-env";
     pathsToLink = [ "/bin" ];
-    paths = with pkgs; [
-      deadnix
-      lefthook
-      mdformat
-      nil
-      nixfmt
-      selene
-      shellcheck-minimal
-      statix
-      stylua
-      taplo
-      treefmt
-      typos
-      yamllint
-    ];
+    paths = (import ./packages/lists.nix pkgs).flakeShell;
   };
 in
 

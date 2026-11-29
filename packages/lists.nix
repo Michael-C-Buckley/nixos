@@ -48,6 +48,24 @@ pkgs: with pkgs; {
     codex
   ];
 
+  # Tooling for working on this flake. The dev shell and the lefthook
+  # pre-commit jobs both rely on it, so the agent sandbox shares it too.
+  flakeShell = [
+    deadnix
+    lefthook
+    mdformat
+    nil
+    nixfmt
+    selene
+    shellcheck-minimal
+    statix
+    stylua
+    taplo
+    treefmt
+    typos
+    yamllint
+  ];
+
   yubikey = [
     yubikey-manager
     age-plugin-yubikey

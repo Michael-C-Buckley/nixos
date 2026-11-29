@@ -1,7 +1,7 @@
 {
   "$declared": {
     "adios-flake": "github:mic92/adios-flake",
-    "agentbox": "github:michael-c-buckley/agentbox",
+    "agent-sandbox": "github:archie-judd/agent-sandbox.nix",
     "comview-aarch64-darwin": "https://github.com/rockorager/comview/releases/download/{tag}/comview_{version}_darwin_arm64.tar.gz",
     "comview-aarch64-linux": "https://github.com/rockorager/comview/releases/download/{tag}/comview_{version}_linux_arm64.tar.gz",
     "comview-x86_64-linux": "https://github.com/rockorager/comview/releases/download/{tag}/comview_{version}_linux_amd64.tar.gz",
@@ -31,13 +31,14 @@
     "narHash": "sha256-tPaJU3F4mshoSnp2x5ArlepBNBFniNNOugT7mWIIz5g=",
     "lastModified": 1793308264
   },
-  "agentbox": {
+  "agent-sandbox": {
     "type": "github",
-    "owner": "michael-c-buckley",
-    "repo": "agentbox",
-    "rev": "e49ba6566a76d227138c63c583d794ac49b26bd4",
-    "narHash": "sha256-8B8+fCDIwHiIu7O7MeTlov5TvkVT9C8HeFCiszZJCkk=",
-    "lastModified": 1795525431
+    "owner": "archie-judd",
+    "repo": "agent-sandbox.nix",
+    "rev": "e1dc8b5d7c267f38e97ab29121bc32023d69d950",
+    "narHash": "sha256-mRI80RgHseU++11CqAnGDw6IL1FyRbwPPraehOprUjM=",
+    "lastModified": 1795864414,
+    "public": true
   },
   "comview-aarch64-darwin": {
     "type": "fixed",

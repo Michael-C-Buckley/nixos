@@ -22,7 +22,6 @@ in
   imports = [
     ./base.nix
     ../system/modprobed-db.nix
-    ../virtualization/agentbox.nix
   ];
 
   environment.systemPackages = metalPackages pkgs;
