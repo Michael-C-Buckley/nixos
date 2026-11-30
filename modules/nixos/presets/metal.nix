@@ -22,6 +22,7 @@ in
   imports = [
     ./base.nix
     ../system/modprobed-db.nix
+    ../system/kmscon.nix
   ];
 
   environment.systemPackages = metalPackages pkgs;
