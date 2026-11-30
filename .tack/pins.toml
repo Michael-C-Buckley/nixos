@@ -23,6 +23,7 @@ agent-sandbox.url = "gh:archie-judd/agent-sandbox.nix"
 rexy.url = "mine:rexy"
 rust-overlay.url = "gh:oxalica/rust-overlay"
 crane.url = "gh:ipetkov/crane"
+oxwc.url = "gh:tonybanters/oxwc"
 
 # This one is rather thick with or without the follow
 # It does also break quite easily if following, and the
