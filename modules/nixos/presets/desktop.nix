@@ -9,6 +9,7 @@
     ../graphical/cursor-gtk-qt.nix
     ../graphical/hyprland.nix
     ../graphical/mime.nix
+    ../graphical/oxwc.nix
 
     # Packages
     ../packages/desktop.nix
@@ -30,6 +31,7 @@
 
   hjem.users.michael.imports = [ ../../hjem/presets/nixos-desktop.nix ];
   programs.umbriel.enable = true;
+  programs.oxwc.enable = true;
 
   systemd.network.wait-online.enable = false;
 }
