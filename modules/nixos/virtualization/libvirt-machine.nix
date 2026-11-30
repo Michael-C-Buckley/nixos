@@ -1,5 +1,8 @@
 {
-  imports = [ ../presets/base.nix ];
+  imports = [
+    ../presets/base.nix
+    ../security/sops.nix
+  ];
 
   boot.kernelParams = [
     "console=tty0"

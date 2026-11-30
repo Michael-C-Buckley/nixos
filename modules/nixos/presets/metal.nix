@@ -21,6 +21,7 @@ in
 { pkgs, lib, ... }: {
   imports = [
     ./base.nix
+    ../security/sops.nix
     ../system/modprobed-db.nix
     ../system/kmscon.nix
   ];

@@ -2,6 +2,7 @@
 {
   imports = [
     ./metal.nix
+    ../security/sops.nix
     ../packages/network.nix
   ];
 
