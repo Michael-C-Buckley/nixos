@@ -35,9 +35,9 @@
     "type": "github",
     "owner": "archie-judd",
     "repo": "agent-sandbox.nix",
-    "rev": "e1dc8b5d7c267f38e97ab29121bc32023d69d950",
-    "narHash": "sha256-mRI80RgHseU++11CqAnGDw6IL1FyRbwPPraehOprUjM=",
-    "lastModified": 1795864414,
+    "rev": "b6f628e1dd1306bfea3ef365040c86e505daab4a",
+    "narHash": "sha256-ZWXog3SUwpip/qzLa2dliq6R3isHWpdmDNBVQDSxHQ4=",
+    "lastModified": 1796030504,
     "public": true
   },
   "comview-aarch64-darwin": {
@@ -85,9 +85,10 @@
     "type": "github",
     "owner": "finix-community",
     "repo": "finix",
-    "rev": "4dd45cddc2e739d9ed2c915b79f2130307730b0f",
-    "narHash": "sha256-+X0uDRrXGYGXyMkn8Lz6yqZ8rqX3imho085jOAFQ4Jo=",
-    "lastModified": 1795227528
+    "rev": "dc7007ba607748ebc67f8ccb29208e8796306143",
+    "narHash": "sha256-lIHfJdQ1MET1X5Xy00nIFDKfyUras7twwEtd4O0rlu0=",
+    "lastModified": 1795969699,
+    "public": true
   },
   "helium": {
     "type": "github",
@@ -101,18 +102,18 @@
     "type": "github",
     "owner": "NousResearch",
     "repo": "hermes-agent",
-    "rev": "3ef8bf4f68c91dce2870eba5625426b32ac6ba58",
-    "narHash": "sha256-8SrBuLazZchjuFztaZqQoKXrW0SJCuBwNun5J6a9dQU=",
-    "lastModified": 1795866045,
+    "rev": "42866787a10e0344a4327e28c894875eddc9f7c0",
+    "narHash": "sha256-mtIMKmqgwWScZ+SFdrlko7w3izUCOFZUDg+ZVUvB1Vk=",
+    "lastModified": 1796038154,
     "public": true
   },
   "hjem": {
     "type": "github",
     "owner": "feel-co",
     "repo": "hjem",
-    "rev": "d18b69ac5007602089b91714c194ce77dab7d10a",
-    "narHash": "sha256-1pa5tFqUKFkUtAap+wqET93Zvjc11lSN6EUeCXpk4yY=",
-    "lastModified": 1795817280,
+    "rev": "fa81f6cd4e5b8b99553643c9f018202f6ffe6a2d",
+    "narHash": "sha256-etbb30xGGTeky3uxUzCBcdxU0FF3tBSZW4FRy/c7YvQ=",
+    "lastModified": 1796006757,
     "public": true
   },
   "lanzaboote": {
@@ -134,10 +135,10 @@
   },
   "nixpkgs": {
     "type": "tarball",
-    "url": "https://releases.nixos.org/nixos/unstable/nixos-26.11pre1129576.58d0d3e9d527/nixexprs.tar.zst?lastModified=1795546490&rev=58d0d3e9d527ca7263be6a45d1f86eacdc700dab",
-    "rev": "58d0d3e9d527ca7263be6a45d1f86eacdc700dab",
-    "narHash": "sha256-35vVm59QE15oPhDJ2y2J03w+h/4XTMJvvDMP3zRSrY0=",
-    "lastModified": 1795546490
+    "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1132319.e713fda5ec9f/nixexprs.tar.zst?lastModified=1795911899&rev=e713fda5ec9fad59317d86214b1ee646a11896ea",
+    "rev": "e713fda5ec9fad59317d86214b1ee646a11896ea",
+    "narHash": "sha256-SBSMjrMszjivAkz/ppocNu6AF7GIxCeLJvV/V5C1fTg=",
+    "lastModified": 1795911899
   },
   "oxwc": {
     "type": "github",
@@ -160,9 +161,9 @@
     "type": "github",
     "owner": "oxalica",
     "repo": "rust-overlay",
-    "rev": "f88aa8dea8f4136a0897fd7baddb3a07481f29f6",
-    "narHash": "sha256-ohgonNy3+RvquNpQVDOiI7lanO246mw1qZ/RaBIXUFE=",
-    "lastModified": 1795860178,
+    "rev": "b444040d9bdb292abbd223922d24d57f7ee8b7cd",
+    "narHash": "sha256-RPXxaeH+QYru3gHcECgrhECLiFpFBjnzrg+/bXbpNQQ=",
+    "lastModified": 1796037704,
     "public": true
   },
   "sops-nix": {
