@@ -1,16 +1,34 @@
 {
-  inputs,
-  extraGrammars ? [ ],
-  callPackage,
+  configPaths,
+  steelix,
+  symlinkJoin,
+  makeBinaryWrapper,
+  buildEnv,
+  yazi,
+  scooter,
+  lazygit,
   ...
 }:
 let
-  grammars = import ../grammars.nix ++ extraGrammars;
+  helixEnv = buildEnv {
+    name = "helix-buildenv";
+    pathsToLink = [ "/bin" ];
+    paths = [
+      yazi
+      scooter
+      lazygit
+    ];
+  };
 in
-# Build from the pinned source with this flake's nixpkgs instead of the
-# helix flake's own instance. Only the grammars nvim uses are compiled; the
-# rest stay in languages.toml so `hx -g fetch && hx -g build` can add them.
-callPackage "${inputs.helix}/default.nix" {
-  gitRev = inputs.helix.rev or null;
-  includeGrammarIf = grammar: builtins.elem grammar.name grammars;
+symlinkJoin {
+  name = "hx";
+  paths = [ steelix ];
+  nativeBuildInputs = [ makeBinaryWrapper ];
+
+  postBuild = ''
+    wrapProgram "$out/bin/hx" \
+      --prefix PATH : ${helixEnv}/bin \
+      --add-flag --config \
+      --add-flag ${configPaths.helix + "/config.toml"}
+  '';
 }

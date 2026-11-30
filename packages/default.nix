@@ -18,8 +18,7 @@ in
   fish = pkgs.callPackage ./fish { inherit configPaths; };
   nushell = pkgs.callPackage ./nushell { inherit configPaths; };
   helix = pkgs.callPackage ./helix { inherit inputs configPaths; };
-  helix-wrapped = pkgs.callPackage ./helix-wrapped { inherit inputs configPaths; };
-  claude-sandboxed = pkgs.callPackage ./claude-sandboxed {
+  claudebox = pkgs.callPackage ./claudebox {
     inherit inputs;
     localGit = git;
   };
