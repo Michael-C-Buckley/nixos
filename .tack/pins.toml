@@ -4,9 +4,12 @@ crane = "crane"
 rust-overlay = "rust-overlay"
 
 [shorturls]
+# Nixpkgs is better fetched directly from the NixOS Foundation
 nixpkgs = "https://channels.nixos.org/{path}/nixexprs.tar.zst"
-gh = "github:{path}"
-mine = "github:michael-c-buckley/{path}"
+# This makes it work with my git credential helper
+gh = "git+https://github.com/{path}.git"
+mine = "git+https://github.com/michael-c-buckley/{path}.git"
+# Bins I fetch from the official upstream
 comview = "https://github.com/rockorager/comview/releases/download/{tag}/comview_{version}_{path}.tar.gz"
 tack = "https://github.com/manic-systems/tack/releases/download/{tag}/tack-linux-{path}"
 
