@@ -1,3 +1,4 @@
+#  CLANKED: this was produced by Opus 5.5 for rapid testing and so far has worked
 # oxwc has no upstream NixOS module yet, so this fills the gap:
 # a greetd/display-manager session, systemd + dbus environment import,
 # a session target so graphical-session.target services start, and portals.
