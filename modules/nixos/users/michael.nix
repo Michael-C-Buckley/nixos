@@ -48,6 +48,7 @@ in
     fish = {
       enable = true;
       shellInit = hjemFishInit;
+      useBabelfish = true;
     };
   };
   environment.shells = map lib.getExe [
