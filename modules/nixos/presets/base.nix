@@ -22,6 +22,9 @@
     packages = [ pkgs.busybox ];
   };
   networking.nftables.enable = lib.mkDefault true;
-  services.gnome.gcr-ssh-agent.enable = false;
+  services = {
+    bootvine.enable = true;
+    gnome.gcr-ssh-agent.enable = false;
+  };
   system.nixos-core.enable = true;
 }
