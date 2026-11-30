@@ -11,5 +11,10 @@
 
   users.users.michael.extraGroups = [ "networkmanager" ];
 
-  services.resolved.enable = true;
+  services.resolved = {
+    enable = true;
+    settings.Resolve.LLMNR = false;
+  };
+
+  systemd.services.NetworkManager-wait-online.enable = false;
 }

@@ -59,6 +59,11 @@ in
     };
   };
 
+  # I have the same filetree mounted a few times, but it will
+  # appear as different devices, so scrubbing the rootfs only
+  # will prevent duplicate work
+  services.btrfs.autoScrub.fileSystems = [ "/" ];
+
   fileSystems = {
     "/boot" = {
       device = "/dev/disk/by-label/T14G5-EFI";
