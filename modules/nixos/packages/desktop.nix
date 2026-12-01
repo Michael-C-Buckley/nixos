@@ -30,6 +30,9 @@ in
       zathura
       ;
     ns = pkgs.callPackage ../../../packages/ns { };
-    inherit (inputs.helium.packages.${system}) helium-widevine;
+    # This is to ensure that oo7 is used
+    helium-widevine = inputs.helium.packages.${system}.helium-widevine.override {
+      commandLineArgs = "--password-store=gnome-libsecret";
+    };
   };
 }

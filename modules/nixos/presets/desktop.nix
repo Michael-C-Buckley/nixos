@@ -33,5 +33,7 @@
   programs.umbriel.enable = true;
   programs.oxwc.enable = true;
 
+  services.oo7.enable = true;
+
   systemd.network.wait-online.enable = false;
 }
