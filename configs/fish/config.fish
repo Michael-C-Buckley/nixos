@@ -24,6 +24,10 @@ end
 # ── PATH ─────────────────────────────────────────────────────────────────────
 fish_add_path -g /opt/homebrew/sbin /opt/homebrew/bin $HOME/bin $HOME/.local/bin
 
+# I use Rex, from Superlogical
+if set -q REX_BIN_DIR
+    fish_add_path --path --prepend --move $REX_BIN_DIR
+end
 # ── SSH  ─────────────────────────────────────────────────────────────────────
 # Inherit the session agent, including agents forwarded by SSH. Look up a
 # local agent only when the session has no usable socket.

@@ -29,6 +29,11 @@ _shell_common() {
     done
 }
 
+# I use Rex from Superlogical
+if [ -n "$REX_BIN_DIR" ]; then
+    export PATH="$REX_BIN_DIR:$PATH"
+fi
+
 bindkey -e
 # Ctrl+Arrow word movement (Kitty and other xterm-compatible terminals).
 bindkey '^[[1;5D' backward-word
