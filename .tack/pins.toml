@@ -36,6 +36,12 @@ oxwc.url = "gh:tonybanters/oxwc"
 url = "gh:NousResearch/hermes-agent"
 exclude_follow = ["nixpkgs"]
 
+# Source only, tracking release tags
+[inputs.little-arms]
+url = "gh:ryanrhughes/little-arms"
+type = "fetch"
+tag = "v{version}"
+
 # Zsh Plugins I use
 [inputs.zsh-git-tab]
 url = "mine:zsh-git-tab"

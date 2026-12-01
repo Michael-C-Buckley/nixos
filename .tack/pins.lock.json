@@ -12,6 +12,7 @@
     "hermes": "github:NousResearch/hermes-agent",
     "hjem": "github:feel-co/hjem",
     "lanzaboote": "github:nix-community/lanzaboote",
+    "little-arms": "github:ryanrhughes/little-arms",
     "nixos-core": "github:manic-systems/nixos-core",
     "nixpkgs": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst",
     "oxwc": "github:tonybanters/oxwc",
@@ -123,6 +124,21 @@
     "rev": "69c7f74b872aae4f360bdd0050106e0fddfed7aa",
     "narHash": "sha256-Yb47Gb1KlSGsedQuAqdDz/NNr9goz9PI+uCBDybN9Cs=",
     "lastModified": 1794657966
+  },
+  "little-arms": {
+    "type": "github",
+    "owner": "ryanrhughes",
+    "repo": "little-arms",
+    "rev": "fff778202729f593cb509c20097704d6d412c034",
+    "narHash": "sha256-xsLlZ+pHGilJQFKrxvnKauh+zHMgy2gVDmw5i6E2O1M=",
+    "lastModified": 1795992618,
+    "archive": {
+      "hash": "sha256-KwcF778w8fg6dn7EW3ehtLaot6JQR2uPHFw9ossLVto=",
+      "outHash": "sha256-25ZPjM5ailqabmtw6yVLQcblY3Uj3doqOdq2TOZV3bs="
+    },
+    "public": true,
+    "tag": "v0.1.2",
+    "version": "0.1.2"
   },
   "nixos-core": {
     "type": "github",

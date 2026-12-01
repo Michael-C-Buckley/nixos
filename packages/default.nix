@@ -25,6 +25,8 @@ in
 }
 // pkgs.lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
   gram = pkgs.callPackage ./gram { };
+  # not actually rex, see package for more info
+  rex = pkgs.callPackage ./rex { inherit inputs; };
 }
 // pkgs.lib.optionalAttrs (inputs ? "tack-${pkgs.stdenv.hostPlatform.system}") {
   tack = pkgs.callPackage ./tack { inherit inputs; };
