@@ -1,4 +1,3 @@
-#  CLANKED: this was produced by Opus 5.5 for rapid testing and so far has worked
 # oxwc has no upstream NixOS module yet, so this fills the gap:
 # a greetd/display-manager session, systemd + dbus environment import,
 # a session target so graphical-session.target services start, and portals.
@@ -10,17 +9,13 @@
   ...
 }:
 let
-  cfg = config.programs.oxwc;
   inherit (lib)
     getExe
     mkDefault
-    mkEnableOption
-    mkIf
-    mkOption
     optionalString
-    types
     ;
 
+  oxwc = inputs.oxwc.packages.${pkgs.stdenv.hostPlatform.system}.default;
   systemctl = "${config.systemd.package}/bin/systemctl";
 
   # Variables shared with the systemd user manager and dbus activation
@@ -44,11 +39,11 @@ let
     export XDG_CURRENT_DESKTOP=oxwc
     export XDG_SESSION_DESKTOP=oxwc
     export XDG_SESSION_TYPE=wayland
-    ${optionalString (!cfg.xwayland.enable) "export OWL_NO_XWAYLAND=1"}
+    ${optionalString (!config.programs.xwayland.enable) "export OWL_NO_XWAYLAND=1"}
 
     # Logs land in the journal: journalctl --user -t oxwc
     ${config.systemd.package}/bin/systemd-cat --identifier=oxwc \
-      ${getExe cfg.package} -s ${getExe sessionInit} "$@"
+      ${getExe oxwc} -s ${getExe sessionInit} "$@"
     rc=$?
 
     ${systemctl} --user stop oxwc-session.target
@@ -71,71 +66,39 @@ let
   };
 in
 {
-  options.programs.oxwc = {
-    enable = mkEnableOption "oxwc, a dynamic Wayland compositor configured in Lua";
+  environment.systemPackages = builtins.attrValues {
+    # The actual oxwc session items
+    inherit oxwc sessionWrapper sessionInit;
+    # Some more packages I ship to make my experience whole
+  };
 
-    package = mkOption {
-      type = types.package;
-      default = inputs.oxwc.packages.${pkgs.stdenv.hostPlatform.system}.default;
-      defaultText = lib.literalExpression "inputs.oxwc.packages.\${system}.default";
-      description = "The oxwc package (also provides oxwc-bar and oxwc-msg).";
-    };
+  services.displayManager.sessionPackages = [ sessionEntry ];
 
-    xwayland.enable = mkOption {
-      type = types.bool;
-      default = true;
-      description = "Whether to provide Xwayland for X11 clients (sets OWL_NO_XWAYLAND when off).";
-    };
+  systemd.user.targets.oxwc-session = {
+    description = "oxwc compositor session";
+    documentation = [ "man:systemd.special(7)" ];
+    bindsTo = [ "graphical-session.target" ];
+    wants = [ "graphical-session-pre.target" ];
+    after = [ "graphical-session-pre.target" ];
+  };
 
-    extraPackages = mkOption {
-      type = types.listOf types.package;
-      default = [ pkgs.foot ];
-      defaultText = lib.literalExpression "[ pkgs.foot ]";
-      description = ''
-        Extra packages installed alongside oxwc. The generated default
-        ~/.config/oxwc/config.lua uses foot as its terminal, so it is
-        included to keep a first launch usable.
-
-        Note: the session passes `-s oxwc-session-init` to import the
-        environment into systemd, which overrides `oxwc.set_startup` in
-        the Lua config; use `oxwc.autostart` there instead.
-      '';
+  xdg.portal = {
+    enable = mkDefault true;
+    extraPortals = with pkgs; [
+      xdg-desktop-portal-gtk
+      xdg-desktop-portal-wlr
+    ];
+    config.oxwc = {
+      default = "gtk";
+      "org.freedesktop.impl.portal.ScreenCast" = "wlr";
+      "org.freedesktop.impl.portal.Screenshot" = "wlr";
+      "org.freedesktop.impl.portal.Secret" = "oo7-portal";
     };
   };
 
-  config = mkIf cfg.enable {
-    environment.systemPackages = [
-      cfg.package
-      sessionWrapper
-      sessionInit
-    ]
-    ++ cfg.extraPackages;
-
-    services.displayManager.sessionPackages = [ sessionEntry ];
-
-    systemd.user.targets.oxwc-session = {
-      description = "oxwc compositor session";
-      documentation = [ "man:systemd.special(7)" ];
-      bindsTo = [ "graphical-session.target" ];
-      wants = [ "graphical-session-pre.target" ];
-      after = [ "graphical-session-pre.target" ];
-    };
-
-    # oxwc implements wlr-screencopy, so the wlr portal handles screenshots/screencast
-    xdg.portal = {
-      enable = mkDefault true;
-      extraPortals = [
-        pkgs.xdg-desktop-portal-wlr
-        pkgs.xdg-desktop-portal-gtk
-      ];
-      config.oxwc.default = [
-        "wlr"
-        "gtk"
-      ];
-    };
-
-    programs.xwayland.enable = mkIf cfg.xwayland.enable (mkDefault true);
-    hardware.graphics.enable = mkDefault true;
-    security.polkit.enable = mkDefault true;
-  };
+  # These are my defaults
+  programs.xwayland.enable = mkDefault true;
+  hardware.graphics.enable = mkDefault true;
+  security.polkit.enable = mkDefault true;
+  services.oo7.enable = mkDefault true;
 }
