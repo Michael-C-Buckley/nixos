@@ -140,6 +140,35 @@ do
   opt.shortmess:append("I")
 end
 
+-- Plugins installed by vim.pack but not loaded at startup. lazy_load() loads
+-- one the first time a feature needs it.
+local lazy_plugins = {
+  ["aerial.nvim"] = true,
+  ["otter.nvim"] = true,
+  ["nvim-dap"] = true,
+  ["nvim-nio"] = true,
+  ["nvim-dap-ui"] = true,
+  ["nvim-dap-python"] = true,
+}
+
+-- Colorschemes with no plugin/ files: put them on runtimepath so :colorscheme
+-- and the picker see them, without loading anything.
+local rtp_only_plugins = {
+  ["neovim-ayu"] = true,
+  ["kanso.nvim"] = true,
+  ["aquavium.nvim"] = true,
+}
+
+local lazy_loaded = {}
+local function lazy_load(...)
+  for _, name in ipairs({ ... }) do
+    if not lazy_loaded[name] then
+      lazy_loaded[name] = true
+      vim.cmd.packadd(name)
+    end
+  end
+end
+
 -- Install and load plugins before configuring them.
 do
   if vim.fn.has("nvim-0.12") == 0 then
@@ -188,42 +217,24 @@ do
 
   vim.pack.add(plugins, {
     confirm = false,
-    load = true,
+    load = function(plugin)
+      local name = plugin.spec.name
+      if rtp_only_plugins[name] then
+        vim.opt.runtimepath:append(plugin.path)
+      elseif not lazy_plugins[name] then
+        vim.cmd.packadd(name)
+      end
+    end,
   })
 
+  -- Only this config's plugins, so a leftover install is never updated.
   vim.api.nvim_create_user_command("PackUpdate", function()
-    local names = {
-      "oasis.nvim",
-      "snacks.nvim",
-      "mini.nvim",
-      "lualine.nvim",
-      "bufferline.nvim",
-      "oil.nvim",
-      "plenary.nvim",
-      "blink.cmp",
-      "friendly-snippets",
-      "conform.nvim",
-      "nvim-autopairs",
-      "todo-comments.nvim",
-      "leap.nvim",
-      "aerial.nvim",
-      "gitsigns.nvim",
-      "oil-git-status.nvim",
-      "otter.nvim",
-      "nvim-dap",
-      "nvim-nio",
-      "nvim-dap-ui",
-      "nvim-dap-python",
-      "smartcolumn.nvim",
-      "neovim-ayu",
-      "kanso.nvim",
-      "aquavium.nvim",
-    }
-
-    if not vim.g.nix_treesitter then
-      names[#names + 1] = "nvim-treesitter"
+    local names = {}
+    for _, plugin in ipairs(vim.pack.get(nil, { info = false })) do
+      if plugin.active then
+        names[#names + 1] = plugin.spec.name
+      end
     end
-
     vim.pack.update(names)
   end, { desc = "Review updates for this config's active plugins" })
 end
@@ -438,29 +449,35 @@ do
   end, "Toggle terminal", { "n", "t" })
 end
 
--- Completion and snippets
-do
-  require("blink.cmp").setup({
-    keymap = {
-      preset = "default",
-      ["<Tab>"] = { "select_next", "snippet_forward", "fallback" },
-      ["<S-Tab>"] = { "select_prev", "snippet_backward", "fallback" },
-      ["<CR>"] = { "accept", "fallback" },
-    },
-    completion = {
-      documentation = {
-        auto_show = true,
-        auto_show_delay_ms = 500,
+-- Completion and snippets: set up on the first insert or command line, since
+-- setup checks blink's Rust library (~15ms). blink's plugin/ file already
+-- registers its LSP capabilities for every server at startup.
+vim.api.nvim_create_autocmd({ "InsertEnter", "CmdlineEnter" }, {
+  group = vim.api.nvim_create_augroup("michael_blink", { clear = true }),
+  once = true,
+  callback = function()
+    require("blink.cmp").setup({
+      keymap = {
+        preset = "default",
+        ["<Tab>"] = { "select_next", "snippet_forward", "fallback" },
+        ["<S-Tab>"] = { "select_prev", "snippet_backward", "fallback" },
+        ["<CR>"] = { "accept", "fallback" },
       },
-    },
-    sources = {
-      default = { "lsp", "path", "snippets", "buffer" },
-    },
-    snippets = { preset = "default" },
-    signature = { enabled = true },
-    fuzzy = { implementation = "prefer_rust" },
-  })
-end
+      completion = {
+        documentation = {
+          auto_show = true,
+          auto_show_delay_ms = 500,
+        },
+      },
+      sources = {
+        default = { "lsp", "path", "snippets", "buffer" },
+      },
+      snippets = { preset = "default" },
+      signature = { enabled = true },
+      fuzzy = { implementation = "prefer_rust" },
+    })
+  end,
+})
 
 -- Formatting: the same formatters as .config/treefmt.toml, with LSP formatting
 -- for other filetypes or when a formatter isn't on PATH.
@@ -512,9 +529,15 @@ do
     desc = "Open parent directory in Oil",
   })
 
-  require("aerial").setup()
-
-  vim.keymap.set("n", "<leader>a", "<Cmd>AerialToggle!<CR>", {
+  local aerial_ready = false
+  vim.keymap.set("n", "<leader>a", function()
+    if not aerial_ready then
+      aerial_ready = true
+      lazy_load("aerial.nvim")
+      require("aerial").setup()
+    end
+    require("aerial").toggle({ focus = false })
+  end, {
     silent = true,
     desc = "Toggle code outline",
   })
@@ -576,6 +599,8 @@ do
       return
     end
     configured = true
+
+    lazy_load("nvim-nio", "nvim-dap", "nvim-dap-ui", "nvim-dap-python")
 
     local dap = require("dap")
     local dapui = require("dapui")
@@ -758,8 +783,8 @@ do
     require("conform").format()
   end
 
-  map({ "n", "x" }, "f<leader>", format, { desc = "Format buffer or selection" })
-  map({ "n", "x" }, "<leader>cf", format, { desc = "Format buffer or selection" })
+  -- Formatting only runs from this mapping; nothing formats on save.
+  map({ "n", "x" }, "<M-f>", format, { desc = "Format buffer or selection" })
 
   map("t", "<Esc>", [[<C-\><C-n>]], { desc = "Terminal normal mode" })
 
@@ -831,21 +856,14 @@ do
     end,
   })
 
+  -- Create missing parent directories on save. Buffer contents are left alone.
   vim.api.nvim_create_autocmd("BufWritePre", {
-    group = augroup("write_housekeeping"),
+    group = augroup("create_parent_dirs"),
     callback = function(event)
       local path = vim.api.nvim_buf_get_name(event.buf)
       if path ~= "" then
         vim.fn.mkdir(vim.fs.dirname(path), "p")
       end
-
-      if not vim.bo[event.buf].modifiable or vim.bo[event.buf].binary then
-        return
-      end
-
-      local view = vim.fn.winsaveview()
-      vim.cmd([[silent keepjumps keeppatterns %s/\s\+$//e]])
-      vim.fn.winrestview(view)
     end,
   })
 
@@ -940,14 +958,18 @@ end
 
 -- Language servers
 do
-  require("otter").setup()
-
-  vim.keymap.set("n", "<leader>lo", "<Cmd>OtterActivate<CR>", {
+  local otter_ready = false
+  vim.keymap.set("n", "<leader>lo", function()
+    if not otter_ready then
+      otter_ready = true
+      lazy_load("otter.nvim")
+      require("otter").setup()
+    end
+    require("otter").activate()
+  end, {
     silent = true,
     desc = "Activate embedded-language LSP",
   })
-
-  local capabilities = require("blink.cmp").get_lsp_capabilities()
 
   local servers = {
     lua_ls = {
@@ -1055,7 +1077,6 @@ do
 
   local missing = {}
   for name, config in pairs(servers) do
-    config.capabilities = capabilities
     vim.lsp.config(name, config)
 
     if vim.fn.executable(config.cmd[1]) == 1 then
