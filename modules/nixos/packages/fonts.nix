@@ -1,6 +1,7 @@
 { pkgs, ... }: {
   fonts.packages = with pkgs; [
     dejavu_fonts
+    jetbrains-mono
     commit-mono
     vista-fonts
     font-awesome
