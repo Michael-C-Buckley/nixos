@@ -17,6 +17,7 @@
     "nixos-core": "git+https://github.com/manic-systems/nixos-core.git",
     "nixpkgs": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst",
     "oxwc": "git+https://github.com/tonybanters/oxwc.git",
+    "rummage": "git+https://github.com/barrulus/rummage.git",
     "rust-overlay": "git+https://github.com/oxalica/rust-overlay.git",
     "sops-nix": "git+https://github.com/mic92/sops-nix.git",
     "tack-aarch64-linux": "https://github.com/manic-systems/tack/releases/download/{tag}/tack-linux-arm64",
@@ -160,6 +161,14 @@
     "rev": "af1cc1f96192f7697b2f683e52493c2b68fc5f8c",
     "narHash": "sha256-Gh0RnB5P3owjVDg82UGkqAZ27NImiWCzTWz4PuSg+Ik=",
     "lastModified": 1796142501
+  },
+  "rummage": {
+    "type": "git",
+    "url": "https://github.com/barrulus/rummage.git",
+    "ref": "HEAD",
+    "rev": "710349f1ca7e0108856d81b95b3aa51c001839ee",
+    "narHash": "sha256-izwUocW8bdgF+aOSNJXlDZ3wdhV76UpnOgyRtl2iHTI=",
+    "lastModified": 1795970316
   },
   "rust-overlay": {
     "type": "git",

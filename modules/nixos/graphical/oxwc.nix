@@ -66,6 +66,8 @@ let
   };
 in
 {
+  imports = [ inputs.rummage.nixosModules.default ];
+
   environment.systemPackages = builtins.attrValues {
     # The actual oxwc session items
     inherit oxwc sessionWrapper sessionInit;
@@ -86,18 +88,25 @@ in
     enable = mkDefault true;
     extraPortals = with pkgs; [
       xdg-desktop-portal-gtk
-      xdg-desktop-portal-wlr
+      xdg-desktop-portal-luminous
     ];
     config.oxwc = {
       default = "gtk";
-      "org.freedesktop.impl.portal.ScreenCast" = "wlr";
-      "org.freedesktop.impl.portal.Screenshot" = "wlr";
-      "org.freedesktop.impl.portal.Secret" = "oo7-portal";
+      "org.freedesktop.impl.portal.ScreenCast" = [ "luminous" ];
+      "org.freedesktop.impl.portal.Screenshot" = [ "luminous" ];
+      "org.freedesktop.impl.portal.Secret" = [ "oo7-portal" ];
     };
   };
 
   # These are my defaults
-  programs.xwayland.enable = mkDefault true;
+  programs = {
+    xwayland.enable = mkDefault true;
+    rummage = {
+      enable = true;
+      filePicker.enable = true;
+      filePicker.desktops = [ "oxwc" ];
+    };
+  };
   hardware.graphics.enable = mkDefault true;
   security.polkit.enable = mkDefault true;
   services.oo7.enable = mkDefault true;
