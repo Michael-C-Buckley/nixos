@@ -11,11 +11,14 @@ back_and_forth = false
 [overview]
 zoom = 0.5
 
+[animation]
+enabled = false
+
 [appearance]
 prefer_no_csd = true
 border_width = 2
 outer_border_width = 0
-corner_radius = 10
+corner_radius = 0
 
 [appearance.blur]
 enabled = true
