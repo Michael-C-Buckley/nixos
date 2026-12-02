@@ -12,11 +12,11 @@
         [
           {
             name = "Mod+${key}";
-            value = ''workspace-switch:"${name}"'';
+            value = ''workspace-switch "${name}"'';
           }
           {
             name = "Mod+Shift+${key}";
-            value = ''window-move-to-workspace:"${name}"'';
+            value = ''window-move-to-workspace "${name}"'';
           }
         ]
       ) (lib.range 1 10)
