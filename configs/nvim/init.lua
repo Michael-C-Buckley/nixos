@@ -1068,6 +1068,35 @@ do
       filetypes = { "nu" },
       root_markers = { ".git" },
     },
+    -- Spelling and grammar in prose, and in comments for code filetypes.
+    harper_ls = {
+      cmd = { "harper-ls", "--stdio" },
+      filetypes = {
+        "bash",
+        "gitcommit",
+        "go",
+        "lua",
+        "markdown",
+        "nix",
+        "python",
+        "rust",
+        "sh",
+        "text",
+        "toml",
+      },
+      -- harper-ls only recognizes shell scripts by their LSP language ID.
+      get_language_id = function(_, filetype)
+        return (filetype == "sh" or filetype == "bash") and "shellscript" or filetype
+      end,
+      root_markers = { ".git" },
+      settings = {
+        ["harper-ls"] = {
+          linters = {
+            LongSentences = false,
+          },
+        },
+      },
+    },
   }
 
   -- basedpyright is only a fallback for when zuban is unavailable.

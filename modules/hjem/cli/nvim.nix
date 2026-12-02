@@ -22,6 +22,7 @@ in
     bash-language-server
     yaml-language-server
     vscode-langservers-extracted
+    harper
     nushell
     fd
     ripgrep
