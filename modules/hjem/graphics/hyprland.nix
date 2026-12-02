@@ -26,6 +26,17 @@ let
     ];
     text = builtins.readFile ../../../configs/hyprland/exec-once.sh;
   };
+  privateScreenshot = pkgs.writeShellApplication {
+    name = "hypr-private-screenshot";
+    runtimeInputs = [
+      pkgs.coreutils
+      pkgs.grim
+      pkgs.slurp
+      pkgs.wl-clipboard
+      pkgs.libnotify
+    ];
+    text = builtins.readFile ../../../configs/hyprland/private-screenshot.sh;
+  };
   startSession =
     "${pkgs.dbus}/bin/dbus-update-activation-environment"
     + lib.optionalString config.environment.useSystemd " --systemd"
@@ -80,7 +91,7 @@ in
     programs.hyprland.extraLuaFiles = {
       personal.content = lib.mkDefault ../../../configs/hyprland/hyprland.lua;
     }
-    // lib.genAttrs [ "binds" "input" "lookfeel" "noctalia" "windowrules" ] (name: {
+    // lib.genAttrs [ "binds" "input" "lookfeel" "noctalia" "private_capture" "windowrules" ] (name: {
       autoLoad = false;
       content = ../../../configs/hyprland + "/${name}.lua";
     });
@@ -89,6 +100,7 @@ in
       pkgs.libnotify
       pkgs.wl-clipboard
       pkgs.hyprpolkitagent
+      privateScreenshot
     ];
     xdg.config.files = {
       "hypr/hyprland.lua".text = ''

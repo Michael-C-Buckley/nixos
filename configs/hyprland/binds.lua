@@ -91,3 +91,5 @@ hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true 
 
 -- Screenshot
 hl.bind(mainMod .. " + S", hl.dsp.exec_cmd("noctalia msg screenshot-region"))
+-- Same, but lifts no_screen_share redaction for the capture frame only.
+hl.bind(mainMod .. " + CTRL + SHIFT + S", hl.dsp.exec_cmd("hypr-private-screenshot"))

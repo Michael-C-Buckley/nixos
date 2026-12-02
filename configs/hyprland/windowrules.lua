@@ -1,3 +1,5 @@
+local private = require("private_capture")
+
 -- Let dwindle size Kitty instead of restoring a maximized OS window.
 hl.window_rule({
   name = "kitty-tiled",
@@ -15,13 +17,13 @@ hl.window_rule({
 })
 
 -- Workspace matching follows windows as they move between workspaces.
-hl.window_rule({
+private.window_rule({
   name = "workspace-10-private",
   match = { workspace = "10" },
   no_screen_share = true,
 })
 
-hl.window_rule({
+private.window_rule({
   name = "helium-workspace-1-private",
   match = { class = "(?i)^helium$", workspace = "1" },
   no_screen_share = true,
@@ -29,7 +31,7 @@ hl.window_rule({
 
 -- The dedicated incognito launcher uses its own process and window class.
 -- Keep it private on every workspace, regardless of the active tab title.
-hl.window_rule({
+private.window_rule({
   name = "helium-incognito-private",
   match = { class = "^helium-incognito$" },
   no_screen_share = true,
@@ -37,7 +39,7 @@ hl.window_rule({
 
 -- Cover native Wayland app IDs and XWayland application classes.
 -- Redact private application windows and their popups in screen captures.
-hl.window_rule({
+private.window_rule({
   name = "private-apps-no-screen-share",
   match = {
     class = "(?i)^(signal|signal-desktop|org[.]signal[.]Signal|telegram-desktop|TelegramDesktop|org[.]telegram[.]desktop)$",

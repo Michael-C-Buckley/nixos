@@ -1,6 +1,7 @@
 -- For v5
 local ipc = "noctalia msg "
 local mainMod = "SUPER"
+local private = require("private_capture")
 
 -- The home module starts Noctalia through a service or Hyprland's execOnce.
 
@@ -18,7 +19,7 @@ hl.window_rule({
 
 -- Noctalia renders notification toasts from every source through this layer.
 -- Redact their contents from portal screenshots and screen sharing.
-hl.layer_rule({
+private.layer_rule({
   match = { namespace = "^noctalia-notification$" },
   no_screen_share = true,
 })
