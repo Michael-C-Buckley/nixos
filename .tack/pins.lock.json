@@ -2,6 +2,7 @@
   "$declared": {
     "adios-flake": "git+https://github.com/mic92/adios-flake.git",
     "agent-sandbox": "git+https://github.com/archie-judd/agent-sandbox.nix.git",
+    "beer": "git+https://git.notashelf.dev/notashelf/beer.git",
     "comview-aarch64-darwin": "https://github.com/rockorager/comview/releases/download/{tag}/comview_{version}_darwin_arm64.tar.gz",
     "comview-aarch64-linux": "https://github.com/rockorager/comview/releases/download/{tag}/comview_{version}_linux_arm64.tar.gz",
     "comview-x86_64-linux": "https://github.com/rockorager/comview/releases/download/{tag}/comview_{version}_linux_amd64.tar.gz",
@@ -38,6 +39,14 @@
     "rev": "b6f628e1dd1306bfea3ef365040c86e505daab4a",
     "narHash": "sha256-ZWXog3SUwpip/qzLa2dliq6R3isHWpdmDNBVQDSxHQ4=",
     "lastModified": 1796030504
+  },
+  "beer": {
+    "type": "git",
+    "url": "https://git.notashelf.dev/notashelf/beer.git",
+    "ref": "HEAD",
+    "rev": "d706cf881f3b55519c41a23bf662da1cf53a73dd",
+    "narHash": "sha256-MruMnRtmRp54nJxdruktlw2b4fwxm9S9Te+ZzfFfGcc=",
+    "lastModified": 1795854097
   },
   "comview-aarch64-darwin": {
     "type": "fixed",

@@ -29,6 +29,7 @@ in
       curl
       zathura
       ;
+    inherit (inputs.beer.packages.${system}) beer;
     ns = pkgs.callPackage ../../../packages/ns { };
     # This is to ensure that oo7 is used
     helium-widevine = inputs.helium.packages.${system}.helium-widevine.override {

@@ -26,6 +26,7 @@ agent-sandbox.url = "gh:archie-judd/agent-sandbox.nix"
 rust-overlay.url = "gh:oxalica/rust-overlay"
 crane.url = "gh:ipetkov/crane"
 oxwc.url = "gh:tonybanters/oxwc"
+beer.url = "git+https://git.notashelf.dev/notashelf/beer.git"
 
 # This one is rather thick with or without the follow
 # It does also break quite easily if following, and the
