@@ -1089,10 +1089,15 @@ do
         return (filetype == "sh" or filetype == "bash") and "shellscript" or filetype
       end,
       root_markers = { ".git" },
+      on_attach = function(client)
+        vim.diagnostic.config({ virtual_lines = false }, vim.lsp.diagnostic.get_namespace(client.id))
+      end,
       settings = {
         ["harper-ls"] = {
+          dialect = "British",
           linters = {
             LongSentences = false,
+            SentenceCapitalization = false,
           },
         },
       },
