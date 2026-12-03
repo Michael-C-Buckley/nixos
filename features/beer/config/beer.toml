@@ -1,0 +1,99 @@
+[main]
+# No ligatures, I don't like how mask themselves in the terminal
+font = "JetBrains Mono NL"
+font-size = 14.67
+render-style = "kitty"
+# For a 1024x768 if I'm not tiling
+initial-cols = 111
+initial-rows = 37
+pad-x = 1
+pad-y = 1
+decorations = "none"
+confirm-close = false
+
+[colors]
+# I matched these from my existing kitty config
+foreground = "#dddddd"
+background = "#000000"
+cursor = "#cccccc"
+selection-foreground = "#000000"
+selection-background = "#fffacd"
+regular = [
+  "#000000",
+  "#cc0403",
+  "#19cb00",
+  "#cecb00",
+  "#0d73cc",
+  "#cb1ed1",
+  "#0dcdcd",
+  "#dddddd",
+]
+bright = [
+  "#767676",
+  "#f2201f",
+  "#23fd00",
+  "#fffd00",
+  "#1a8fff",
+  "#fd28ff",
+  "#14ffff",
+  "#ffffff",
+]
+alpha = 1.0
+tab-background = "#000000"
+tab-foreground = "#415c6d"
+tab-active-background = "#83b6af"
+tab-active-foreground = "#83b6af"
+
+[cursor]
+style = "block"
+blink = true
+
+[tabs]
+enabled = true
+hide-when-single = true
+position = "top"
+layout = "floating"
+style = "underline"
+tab-width = 200
+height = 22
+margin = 6
+unread-indicator = ""
+status = false
+number-labels = true
+inherit-cwd = false
+confirm-close = false
+
+[scrollback]
+lines = 10000
+
+[bell]
+visual = true
+
+[key-bindings]
+"Ctrl+Shift+H" = "tab-prev"
+"Ctrl+Shift+L" = "tab-next"
+"Ctrl+Shift+N" = "new-window"
+"Ctrl+Shift+O" = "url-mode"
+"Ctrl+Shift+Q" = "close-tab"
+"Ctrl+Shift+T" = "new-tab"
+"Ctrl+Shift+W" = "close-tab"
+"Ctrl+Shift+E" = "url-mode"           # open_url_with_hints
+"Ctrl+Shift+Z" = "jump-prompt-up"     # scroll_to_prompt -1
+"Ctrl+Shift+X" = "jump-prompt-down"   # scroll_to_prompt 1
+"Ctrl+Shift+." = "tab-move-right"
+"Ctrl+Shift+," = "tab-move-left"
+"Ctrl+Shift+equal" = "font-increase"
+"Ctrl+Shift+minus" = "font-decrease"
+"Ctrl+Shift+BackSpace" = "font-reset"
+"Ctrl+Shift+F11" = "fullscreen"
+
+[shell-integration]
+# beer 0.17's injected Fish hook mangles its OSC 7 (fish single quotes collapse
+# `\\`), printing "e]7;file://..." before the prompt. Fish 4 and Nushell emit
+# OSC 7/133 natively, and zsh gets them from features/zsh/config/zshrc in ~/.config/nixos,
+# so the injected hooks are unneeded. Prompt jumping and cwd tracking still work.
+enabled = false
+
+[text-bindings]
+# kitty: map alt+z send_text all \x1a
+"Alt+Z" = "\\x1a"

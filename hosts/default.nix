@@ -1,8 +1,10 @@
+# Each host directory holds its entry point: nixos.nix for NixOS, finix.nix
+# for Finix. T14g5 has both, as t14 and t14f.
 {
   self,
   inputs,
-  configPaths,
   nixosModules,
+  finixModules,
   hjemModules,
   ...
 }:
@@ -10,43 +12,43 @@ let
   specialArgs = {
     inherit
       inputs
-      configPaths
       nixosModules
+      finixModules
       hjemModules
       ;
   };
   system = "x86_64-linux";
-  hostImports = import ../modules/nixos/host-imports.nix;
   mkNixosHost =
     hostname:
     {
       modules ? [ ],
-      cfgName ? hostname,
+      dir ? hostname,
     }:
     inputs.nixpkgs.lib.nixosSystem {
       pkgs = self.legacyPackages.${system};
       inherit specialArgs;
-      modules =
-        hostImports.${hostname}
-        ++ [
-          (./. + "/${cfgName}/config.nix")
-          {
-            networking.hostName = hostname;
-            hjem.users.michael.imports = [
-              ../modules/hjem/presets/base-common.nix
-              ../modules/hjem/michael.nix
-            ];
-          }
-        ]
-        ++ modules;
+      modules = [
+        (./. + "/${dir}/nixos.nix")
+        {
+          networking.hostName = hostname;
+          hjem.users.michael.imports = [
+            ../presets/base/hjem.nix
+            ../users/michael/hjem.nix
+          ];
+        }
+      ]
+      ++ modules;
     };
   mkFinixHost =
-    hostname: entry:
+    hostname:
+    {
+      dir ? hostname,
+    }:
     inputs.finix.lib.finixSystem {
       inherit (inputs.nixpkgs) lib;
       inherit specialArgs;
       modules = [
-        entry
+        (./. + "/${dir}/finix.nix")
         {
           networking.hostName = hostname;
           nixpkgs.pkgs = self.legacyPackages.${system};
@@ -56,12 +58,12 @@ let
 in
 builtins.mapAttrs mkNixosHost {
   x570 = { };
-  t14.cfgName = "t14g5";
+  t14.dir = "t14g5";
   b550 = { };
   tungsten = { };
 }
 // builtins.mapAttrs mkFinixHost {
-  t14f = ./t14g5/finix/config.nix;
-  finix = ./finix/config.nix;
-  finix-vm = ./finix-vm/config.nix;
+  t14f.dir = "t14g5";
+  finix = { };
+  finix-vm = { };
 }

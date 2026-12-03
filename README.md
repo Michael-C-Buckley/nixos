@@ -39,9 +39,8 @@ systems, like home files.
 
 ### Finix
 
-Finix uses Finit as PID 1. The flake exports reusable, grouped
-`finixModules` and three x86_64 configurations under
-`nixosConfigurations`.
+Finix uses Finit as PID 1. The flake exports reusable `finixModules` and three
+x86_64 configurations under `nixosConfigurations`.
 
 - `t14f` is the Finix installation for T14g5. It shares hardware, Secure Boot
   keys, and the Hjem desktop with `t14`. Finix unlocks LUKS with a passphrase.
@@ -54,11 +53,8 @@ Finix uses Finit as PID 1. The flake exports reusable, grouped
 ### Hjem
 
 The flake exports reusable Hjem modules as paths under `hjemModules`. The NixOS
-and Finix adapters provide their platform-specific activation hooks.
-
-Todo:
-
-- clean up pathing with hjem modules
+and Finix adapters in `features/hjem` provide their platform-specific activation
+hooks.
 
 ### Portability
 
@@ -74,3 +70,17 @@ These include:
 
 I'm buffered against upstream changes for important things, as well as the ability
 to take these dots and use them anywhere.
+
+## Layout
+
+Everything is grouped by the thing it configures rather than by module type.
+[features/README.md](features/README.md) has the file conventions.
+
+- `features/`: one directory per app or system component, holding its NixOS,
+  Finix and Hjem modules, its package, and its raw config files
+- `presets/`: compositions of features, laid out the same way
+- `users/`: per-user modules, laid out the same way
+- `hosts/`: one directory per machine, with `nixos.nix` and/or `finix.nix` as
+  its entry point
+- `lib/`: the loader that turns these directories into flake outputs, and the
+  package overlay

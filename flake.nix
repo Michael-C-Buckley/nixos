@@ -5,16 +5,28 @@
     { self, ... }@args:
     let
       inherit (inputs.nixpkgs) lib;
-      mkModules = import ./lib/mkModules.nix { inherit lib; };
       inputs = (import ./.tack) { overrides = args.tackOverrides or { }; };
       systems = args.systemOverrides or (import ./systems.nix);
-      configPaths = import ./configs { inherit (inputs.nixpkgs) lib; };
-      hjemModules = mkModules ./modules/hjem;
-      nixosModules = mkModules ./modules/nixos;
-      finixModules = mkModules ./modules/finix // {
-        inherit (nixosModules) packages;
+      loadThings = import ./lib/loadThings.nix { inherit lib; };
+      features = loadThings ./features;
+      presets = loadThings ./presets;
+      users = loadThings ./users;
+      # Features at the top level, presets and users in their own namespaces
+      modulesOf =
+        kind:
+        features.${kind}
+        // {
+          presets = presets.${kind};
+          users = users.${kind};
+        };
+      nixosModules = modulesOf "nixosModules";
+      finixModules = modulesOf "finixModules";
+      hjemModules = modulesOf "hjemModules";
+      inherit (features) configPaths;
+      localPackages = import ./lib/packages.nix {
+        inherit lib inputs;
+        inherit (features) packages;
       };
-      localOverlay = import ./packages/overlays.nix { inherit inputs configPaths; };
     in
     inputs.adios-flake.lib.mkFlake {
       inherit self inputs systems;
@@ -32,12 +44,12 @@
           inherit
             self
             inputs
-            configPaths
-            hjemModules
             nixosModules
+            finixModules
+            hjemModules
             ;
         };
-        overlays.default = localOverlay;
+        overlays.default = localPackages.overlay;
       };
 
       perSystem =
@@ -47,7 +59,7 @@
             inherit system;
             config.allowUnfree = true;
             overlays = [
-              localOverlay
+              localPackages.overlay
               inputs.hermes.overlays.default
             ];
           };
@@ -57,7 +69,7 @@
           legacyPackages = pkgs;
           devShells.default = import ./shell.nix { inherit pkgs; };
           packages =
-            import ./packages { inherit pkgs inputs configPaths; }
+            localPackages.forPkgs pkgs
             // lib.optionalAttrs (system == "x86_64-linux") {
               finix-vm = self.nixosConfigurations.finix-vm.config.system.build.vm;
             };

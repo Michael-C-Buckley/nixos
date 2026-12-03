@@ -3,7 +3,7 @@ let
   shellEnv = pkgs.buildEnv {
     name = "flake-shell-env";
     pathsToLink = [ "/bin" ];
-    paths = (import ./packages/lists.nix pkgs).flakeShell;
+    paths = import ./lib/flake-shell-packages.nix pkgs;
   };
 in
 

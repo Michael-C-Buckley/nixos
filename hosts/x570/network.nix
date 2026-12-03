@@ -1,5 +1,5 @@
 {
-  imports = [ ../../modules/nixos/network/netplan ];
+  imports = [ ../../features/netplan/nixos.nix ];
 
   systemd.network.enable = true;
 

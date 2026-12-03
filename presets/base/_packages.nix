@@ -1,0 +1,36 @@
+pkgs:
+with pkgs;
+[
+  age
+  bat
+  localComview
+  duf
+  dust
+  eza
+  fd
+  file
+  fzf
+  git
+  jq
+  mosh
+  nh
+  nix-graph
+  nix-tree
+  ripgrep
+  socat
+  sops
+  starship
+  tmux
+  tig
+  tmux
+  vim
+  yazi
+  zoxide
+  localNs
+]
+++ (lib.optionals stdenv.hostPlatform.isLinux [
+  alacritty.terminfo
+  kitty.terminfo
+  ghostty.terminfo
+  tmux.terminfo
+])

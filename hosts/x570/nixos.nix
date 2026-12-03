@@ -1,0 +1,25 @@
+{
+  imports = [
+    ../../presets/desktop/nixos.nix
+    ../../features/btrfs/nixos.nix
+    ../../features/limine/nixos.nix
+    ./hardware.nix
+    ./network.nix
+    ./filesystems.nix
+  ];
+
+  hjem.users.michael.imports = [ ./hjem.nix ];
+
+  programs.steam = {
+    enable = true;
+    remotePlay.openFirewall = true;
+    localNetworkGameTransfers.openFirewall = true;
+  };
+
+  services.greetd.settings.initial_session = {
+    user = "michael";
+    command = "start-hyprland";
+  };
+
+  users.users.michael.uid = 1000;
+}
