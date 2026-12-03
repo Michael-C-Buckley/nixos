@@ -10,7 +10,7 @@ let
 in
 {
   config = lib.mkIf cfg.enable {
-    environment.systemPackages = [
+    environment.systemPackages = lib.optionals sb [
       pkgs.sbctl
       pkgs.efibootmgr
     ];

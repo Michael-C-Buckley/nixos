@@ -1,3 +1,5 @@
+# This exists as a module for hjem standalone hosts
+# It helps get GUI things working
 {
   config,
   lib,

@@ -12,7 +12,7 @@
       packages = [ pkgs.lilex ];
     };
     services.kmscon.config = {
-      font = "Lilex Nerd Font Mono";
+      font = "JetBrains Mono NL";
       font-size = 20;
       sb-size = 5000;
     };

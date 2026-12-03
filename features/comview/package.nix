@@ -1,3 +1,6 @@
+# This treats the official github repo like a binhost
+# It pulls and installs the binary
+# The go binary is statically linked so needs no patching
 {
   git,
   inputs,
