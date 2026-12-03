@@ -26,7 +26,6 @@ in
     packages = [
       # Local Overlay
       pkgs.localGram
-
       inputs.hermes.packages.${system}.desktop
     ];
   };

@@ -66,15 +66,24 @@ let
   };
 in
 {
-  imports = [ inputs.rummage.nixosModules.default ];
+  imports = [
+    inputs.rummage.nixosModules.default
+    ../wayland-shell/nixos.nix
+  ];
 
   options.custom.oxwc.enable = lib.mkEnableOption "the oxwc compositor session";
 
   config = lib.mkIf config.custom.oxwc.enable {
+    # Automatically enable the basic wayland piecewise shell preset
+    custom.wayland-shell.enable = mkDefault true;
+
     environment.systemPackages = builtins.attrValues {
       # The actual oxwc session items
       inherit oxwc sessionWrapper sessionInit;
       # Some more packages I ship to make my experience whole
+      inherit (pkgs)
+        wayshot
+        ;
     };
 
     services.displayManager.sessionPackages = [ sessionEntry ];

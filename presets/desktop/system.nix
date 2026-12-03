@@ -7,6 +7,7 @@
 }:
 let
   inherit (pkgs.stdenv.hostPlatform) system;
+  pwStore = if config.services.oo7.enable then "gnome-libsecret" else "basic";
 in
 {
   options.custom.presets.desktop.enable = lib.mkEnableOption "the desktop preset";
@@ -19,7 +20,6 @@ in
         pavucontrol
         wavemon
         gparted
-        kitty
         nushell
         gammastep
         wireshark
@@ -38,11 +38,12 @@ in
         curl
         zathura
         ;
+      # TODO: logically separate if another x11 terminal would be needed on non-wayland
       inherit (inputs.beer.packages.${system}) beer;
       ns = pkgs.localNs;
-      # This is to ensure that oo7 is used
+      # Use the appropriate password store
       helium-widevine = inputs.helium.packages.${system}.helium-widevine.override {
-        commandLineArgs = "--password-store=gnome-libsecret";
+        commandLineArgs = "--password-store=${pwStore}";
       };
     };
   };

@@ -14,10 +14,9 @@ in
       };
 
       # Graphical
-      cursor.enable = on;
+      cursor.enable = on; # Mouse cursor, not the editor
       mime.enable = on;
       oxwc.enable = on;
-      wayland-shell.enable = on;
 
       # Packages
       network-tools.enable = on;

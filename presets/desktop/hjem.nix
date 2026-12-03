@@ -14,7 +14,6 @@ in
     custom = {
       presets.desktop-minimal.enable = on;
       beer.enable = on;
-      kitty.enable = on;
       helix.enable = on;
       umbriel.enable = on;
       gram.enable = on;
