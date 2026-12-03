@@ -1,3 +1,4 @@
+# Applies whenever a file system uses Btrfs
 {
   config,
   lib,
@@ -5,7 +6,6 @@
   ...
 }:
 let
-  supportedFilesystems.btrfs.enable = true;
   cfg = config.services.btrfs.autoScrub;
   btrfsDevices = lib.foldl' (
     acc: fs:
@@ -39,11 +39,9 @@ in
     };
   };
 
-  config = {
-    boot = {
-      inherit supportedFilesystems;
-      initrd = { inherit supportedFilesystems; };
-    };
+  # Finix enables boot.supportedFilesystems.btrfs from fileSystems
+  config = lib.mkIf config.boot.supportedFilesystems.btrfs.enable {
+    boot.initrd.supportedFilesystems.btrfs.enable = true;
     environment.systemPackages = with pkgs; [
       compsize
       duperemove

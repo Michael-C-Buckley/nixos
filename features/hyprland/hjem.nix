@@ -50,6 +50,7 @@ in
   _file = __curPos.file;
   key = __curPos.file;
   options.programs.hyprland = {
+    enable = lib.mkEnableOption "my Hyprland config";
     execOnce = lib.mkOption {
       type = lib.types.listOf lib.types.str;
       default = [ ];
@@ -84,7 +85,7 @@ in
       description = "Additional Lua appended to the Hyprland entrypoint.";
     };
   };
-  config = {
+  config = lib.mkIf cfg.enable {
     programs.hyprland.execOnce = lib.mkIf (!config.environment.useSystemd) [
       "${pkgs.hyprpolkitagent}/libexec/hyprpolkitagent"
     ];

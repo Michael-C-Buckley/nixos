@@ -1,7 +1,9 @@
+{ config, lib, ... }:
 {
-  programs.direnv = {
-    enable = true;
-    silent = true;
-    nix-direnv.enable = true;
+  config = lib.mkIf config.programs.direnv.enable {
+    programs.direnv = {
+      silent = true;
+      nix-direnv.enable = true;
+    };
   };
 }

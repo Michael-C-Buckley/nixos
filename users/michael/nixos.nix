@@ -39,34 +39,50 @@ let
   '';
 in
 {
-  # Zsh stays installed and configured; Fish is the login shell
-  programs = {
-    zsh = {
-      enable = true;
-      shellInit = hjemZshenv;
-    };
-    fish = {
-      enable = true;
-      shellInit = hjemFishInit;
-      useBabelfish = true;
-    };
-  };
-  environment.shells = map lib.getExe [
-    localFish
-    localZsh
-  ];
+  options.custom.users.michael.enable = lib.mkEnableOption "the michael user and his Hjem home";
 
-  users.users.michael = {
-    shell = lib.getExe pkgs.localFish;
-    packages = [
-      localZsh
+  config = lib.mkIf config.custom.users.michael.enable {
+    # Zsh stays installed and configured; Fish is the login shell
+    programs = {
+      zsh = {
+        enable = true;
+        shellInit = hjemZshenv;
+      };
+      fish = {
+        enable = true;
+        shellInit = hjemFishInit;
+        useBabelfish = true;
+      };
+    };
+    environment.shells = map lib.getExe [
       localFish
+      localZsh
     ];
-    uid = lib.mkDefault 1000;
-    extraGroups = [
-      "wheel"
-      "rex"
-    ];
-    isNormalUser = true;
+
+    hjem.users.michael = {
+      imports = [ ./hjem.nix ];
+      custom.presets = {
+        base.enable = lib.mkDefault true;
+        desktop-managed.enable = lib.mkDefault config.custom.presets.desktop.enable;
+      };
+    };
+
+    users.users.michael = {
+      shell = lib.getExe pkgs.localFish;
+      packages = [
+        localZsh
+        localFish
+      ];
+      uid = lib.mkDefault 1000;
+      extraGroups = [
+        "wheel"
+        "rex"
+      ]
+      ++ lib.optional config.virtualisation.libvirtd.enable "libvirtd"
+      ++ lib.optional config.virtualisation.docker.enable "docker"
+      ++ lib.optional config.custom.containerlab.enable "clab_admins"
+      ++ lib.optional config.security.tpm2.enable "tss";
+      isNormalUser = true;
+    };
   };
 }

@@ -33,15 +33,18 @@ in
 {
   _file = __curPos.file;
   key = __curPos.file;
-  assertions = [
-    {
-      assertion = config.environment.genericLinux && pkgs.stdenv.hostPlatform.isLinux;
-      message = "generic-graphics is for non-NixOS Linux with Mesa drivers.";
-    }
-  ];
-  packages = [ setup ];
-  environment.sessionVariables = {
-    XCURSOR_PATH = lib.mkDefault "${config.environment.profileDirectory}/share/icons:${config.xdg.data.directory}/icons:/usr/share/icons:/usr/share/pixmaps";
-    TERMINFO_DIRS = lib.mkDefault "${config.environment.profileDirectory}/share/terminfo:/etc/terminfo:/lib/terminfo:/usr/share/terminfo";
+  options.custom.generic-graphics.enable = lib.mkEnableOption "Mesa drivers for a home on another Linux distribution";
+  config = lib.mkIf config.custom.generic-graphics.enable {
+    assertions = [
+      {
+        assertion = config.environment.genericLinux && pkgs.stdenv.hostPlatform.isLinux;
+        message = "generic-graphics is for non-NixOS Linux with Mesa drivers.";
+      }
+    ];
+    packages = [ setup ];
+    environment.sessionVariables = {
+      XCURSOR_PATH = lib.mkDefault "${config.environment.profileDirectory}/share/icons:${config.xdg.data.directory}/icons:/usr/share/icons:/usr/share/pixmaps";
+      TERMINFO_DIRS = lib.mkDefault "${config.environment.profileDirectory}/share/terminfo:/etc/terminfo:/lib/terminfo:/usr/share/terminfo";
+    };
   };
 }

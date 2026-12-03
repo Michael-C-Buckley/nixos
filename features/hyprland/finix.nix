@@ -1,7 +1,14 @@
-{ modules, pkgs, ... }:
+{
+  config,
+  lib,
+  modules,
+  pkgs,
+  ...
+}:
 {
   imports = [ modules.hyprland ];
 
-  programs.hyprland.enable = true;
-  environment.systemPackages = import ./_packages.nix pkgs;
+  config = lib.mkIf config.programs.hyprland.enable {
+    environment.systemPackages = import ./_packages.nix pkgs;
+  };
 }

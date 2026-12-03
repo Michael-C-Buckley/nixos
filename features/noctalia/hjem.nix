@@ -12,6 +12,7 @@ in
   _file = __curPos.file;
   key = __curPos.file;
   options.programs.noctalia = {
+    enable = lib.mkEnableOption "the Noctalia desktop shell";
     package = lib.mkPackageOption pkgs "noctalia" { nullable = true; };
     settings = lib.mkOption {
       inherit (format) type;
@@ -24,7 +25,7 @@ in
       description = "Run Noctalia as a graphical-session service.";
     };
   };
-  config = {
+  config = lib.mkIf cfg.enable {
     assertions = [
       {
         assertion = cfg.systemd.enable -> config.environment.useSystemd;

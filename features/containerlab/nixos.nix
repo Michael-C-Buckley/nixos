@@ -1,19 +1,17 @@
-let
-  extraGroups = [
-    "clab_admins"
-    "docker"
-  ];
-in
-{ pkgs, ... }:
 {
-  environment.systemPackages = with pkgs; [
-    containerlab
-  ];
+  config,
+  lib,
+  pkgs,
+  ...
+}:
+{
+  options.custom.containerlab.enable = lib.mkEnableOption "containerlab on Docker";
 
-  users.users = {
-    michael = { inherit extraGroups; };
-    shawn = { inherit extraGroups; };
+  config = lib.mkIf config.custom.containerlab.enable {
+    environment.systemPackages = with pkgs; [
+      containerlab
+    ];
+
+    virtualisation.docker.enable = true;
   };
-
-  virtualisation.docker.enable = true;
 }

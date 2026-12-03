@@ -1,14 +1,20 @@
-{ modules, pkgs, ... }:
+{
+  config,
+  lib,
+  modules,
+  pkgs,
+  ...
+}:
 {
   imports = [ modules.docker ];
 
-  environment.systemPackages = [ pkgs.containerlab ];
+  options.custom.containerlab.enable = lib.mkEnableOption "containerlab on Docker";
 
-  users.groups.clab_admins = { };
-  users.users.michael.extraGroups = [
-    "clab_admins"
-    "docker"
-  ];
+  config = lib.mkIf config.custom.containerlab.enable {
+    environment.systemPackages = [ pkgs.containerlab ];
 
-  services.docker.enable = true;
+    users.groups.clab_admins = { };
+
+    services.docker.enable = true;
+  };
 }

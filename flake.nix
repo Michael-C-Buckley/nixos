@@ -19,9 +19,35 @@
           presets = presets.${kind};
           users = users.${kind};
         };
-      nixosModules = modulesOf "nixosModules";
-      finixModules = modulesOf "finixModules";
-      hjemModules = modulesOf "hjemModules";
+      allOf = kind: lib.concatMap (things: builtins.attrValues things.${kind});
+      # `default` imports every module of its kind. Each one does nothing until
+      # its option is set, so hosts set options instead of importing paths.
+      # Users' Hjem modules say whose home it is, so each user's system module
+      # imports its own instead.
+      hjemModules = modulesOf "hjemModules" // {
+        default = {
+          _file = "${toString ./flake.nix}#hjemModules.default";
+          imports = allOf "hjemModules" [
+            features
+            presets
+          ];
+        };
+      };
+      systemDefault = kind: {
+        _file = "${toString ./flake.nix}#${kind}.default";
+        imports = allOf kind [
+          features
+          presets
+          users
+        ];
+        hjem.extraModules = [ hjemModules.default ];
+      };
+      nixosModules = modulesOf "nixosModules" // {
+        default = systemDefault "nixosModules";
+      };
+      finixModules = modulesOf "finixModules" // {
+        default = systemDefault "finixModules";
+      };
       inherit (features) configPaths;
       localPackages = import ./lib/packages.nix {
         inherit lib inputs;
@@ -46,7 +72,6 @@
             inputs
             nixosModules
             finixModules
-            hjemModules
             ;
         };
         overlays.default = localPackages.overlay;

@@ -1,10 +1,20 @@
+{ config, lib, ... }:
+let
+  on = lib.mkDefault true;
+in
 {
-  imports = [
-    ./_support.nix
-    ../../features/nvim/hjem.nix
-    ../../features/cursor/hjem.nix
-    ../../features/gtk/hjem.nix
-    ../../features/qt/hjem.nix
-    ../../features/mime/hjem.nix
-  ];
+  imports = [ ./_support.nix ];
+
+  options.custom.presets.desktop-minimal.enable =
+    lib.mkEnableOption "the minimal desktop home preset";
+
+  config = lib.mkIf config.custom.presets.desktop-minimal.enable {
+    custom = {
+      nvim.enable = on;
+      cursor.enable = on;
+      gtk.enable = on;
+      qt.enable = on;
+      mime.enable = on;
+    };
+  };
 }

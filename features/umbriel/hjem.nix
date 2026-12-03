@@ -8,12 +8,15 @@ let
   format = pkgs.formats.toml { };
 in
 {
-  options.custom.umbriel.settings = lib.mkOption {
-    inherit (format) type;
-    default = { };
-    description = "Umbriel settings merged with the shared base TOML.";
+  options.custom.umbriel = {
+    enable = lib.mkEnableOption "my Umbriel config";
+    settings = lib.mkOption {
+      inherit (format) type;
+      default = { };
+      description = "Umbriel settings merged with the shared base TOML.";
+    };
   };
-  config = {
+  config = lib.mkIf config.custom.umbriel.enable {
     custom.umbriel.settings = lib.mapAttrsRecursive (_: lib.mkDefault) (
       builtins.fromTOML (builtins.readFile ./config/config.toml)
     );

@@ -2,6 +2,7 @@ defaultDirectory:
 { lib, ... }:
 {
   options.services.ssh-host-tpm-agent = {
+    enable = lib.mkEnableOption "an agent that keeps sshd's host key in the TPM";
     keyDirectory = lib.mkOption {
       type = lib.types.strMatching "/.+";
       default = defaultDirectory;

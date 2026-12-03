@@ -52,9 +52,9 @@ x86_64 configurations under `nixosConfigurations`.
 
 ### Hjem
 
-The flake exports reusable Hjem modules as paths under `hjemModules`. The NixOS
-and Finix adapters in `features/hjem` provide their platform-specific activation
-hooks.
+The flake exports reusable Hjem modules as paths under `hjemModules`, and
+`hjemModules.default` imports all of them. The NixOS and Finix adapters in
+`features/hjem` provide their platform-specific activation hooks.
 
 ### Portability
 
@@ -81,6 +81,8 @@ Everything is grouped by the thing it configures rather than by module type.
 - `presets/`: compositions of features, laid out the same way
 - `users/`: per-user modules, laid out the same way
 - `hosts/`: one directory per machine, with `nixos.nix` and/or `finix.nix` as
-  its entry point
+  its entry point. Every module is imported, and hosts turn on presets and
+  features through options; see
+  [features/README.md](features/README.md#options)
 - `lib/`: the loader that turns these directories into flake outputs, and the
   package overlay

@@ -1,5 +1,6 @@
 {
   config,
+  lib,
   pkgs,
   ...
 }:
@@ -11,30 +12,33 @@ in
 {
   _file = __curPos.file;
   key = __curPos.file;
-  packages = [
-    pkgs.qt6Packages.qt6ct
-    pkgs.libsForQt5.qt5ct
-  ];
-  environment.sessionVariables = {
-    QT_QPA_PLATFORMTHEME = "qt5ct";
-    QT_PLUGIN_PATH = plugins;
-    QML2_IMPORT_PATH = qml;
-  };
-  xdg.config.files = builtins.listToAttrs (
-    map
-      (name: {
-        name = "${name}/${name}.conf";
-        value.source = format.generate "${name}.conf" {
-          Appearance = {
-            style = "Fusion";
-            custom_palette = true;
-            color_scheme_path = "${config.xdg.config.directory}/${name}/colors/noctalia.conf";
+  options.custom.qt.enable = lib.mkEnableOption "Qt theming through qt5ct and qt6ct";
+  config = lib.mkIf config.custom.qt.enable {
+    packages = [
+      pkgs.qt6Packages.qt6ct
+      pkgs.libsForQt5.qt5ct
+    ];
+    environment.sessionVariables = {
+      QT_QPA_PLATFORMTHEME = "qt5ct";
+      QT_PLUGIN_PATH = plugins;
+      QML2_IMPORT_PATH = qml;
+    };
+    xdg.config.files = builtins.listToAttrs (
+      map
+        (name: {
+          name = "${name}/${name}.conf";
+          value.source = format.generate "${name}.conf" {
+            Appearance = {
+              style = "Fusion";
+              custom_palette = true;
+              color_scheme_path = "${config.xdg.config.directory}/${name}/colors/noctalia.conf";
+            };
           };
-        };
-      })
-      [
-        "qt5ct"
-        "qt6ct"
-      ]
-  );
+        })
+        [
+          "qt5ct"
+          "qt6ct"
+        ]
+    );
+  };
 }

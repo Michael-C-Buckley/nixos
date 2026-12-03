@@ -3,11 +3,9 @@
   ...
 }:
 {
-  imports = [
-    ../../presets/base/finix.nix
-    ../../features/limine/finix.nix
-    modules.dhcpcd
-  ];
+  imports = [ modules.dhcpcd ];
+
+  custom.presets.base.enable = true;
 
   # Initial x86_64 UEFI/libvirt layout; match these labels to the guest disk.
   boot = {
@@ -43,7 +41,10 @@
   };
 
   programs = {
-    limine.maxGenerations = 5;
+    limine = {
+      enable = true;
+      maxGenerations = 5;
+    };
     resolvconf.enable = true;
   };
 

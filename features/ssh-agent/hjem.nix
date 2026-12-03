@@ -74,9 +74,7 @@ in
   _file = __curPos.file;
   key = __curPos.file;
   options.services.ssh-agent = {
-    enable = lib.mkEnableOption "the OpenSSH agent and active-key watcher" // {
-      default = true;
-    };
+    enable = lib.mkEnableOption "the OpenSSH agent and active-key watcher";
     package = lib.mkPackageOption pkgs "openssh" { };
     socket = lib.mkOption {
       type = lib.types.strMatching "[A-Za-z0-9._/-]+";

@@ -14,24 +14,29 @@ let
   pinnedNix = import ../../lib/pinned-nix.nix { inherit lib; };
 in
 {
-  nix = pinnedNix inputs // {
-    package = pkgs.nixVersions.latest;
-    channel.enable = false;
+  # nix.enable is on by default, so it can't say whether a host wants these
+  options.custom.nix.enable = lib.mkEnableOption "my Nix settings and pinned registry";
 
-    settings = {
-      inherit experimental-features;
-      trusted-users = [
-        "@wheel"
-        "root"
-      ];
-      allowed-users = [
-        "@wheel"
-        "root"
-      ];
+  config = lib.mkIf config.custom.nix.enable {
+    nix = pinnedNix inputs // {
+      package = pkgs.nixVersions.latest;
+      channel.enable = false;
 
-      nix-path = config.nix.nixPath;
+      settings = {
+        inherit experimental-features;
+        trusted-users = [
+          "@wheel"
+          "root"
+        ];
+        allowed-users = [
+          "@wheel"
+          "root"
+        ];
 
-      substituters = [ ];
+        nix-path = config.nix.nixPath;
+
+        substituters = [ ];
+      };
     };
   };
 }

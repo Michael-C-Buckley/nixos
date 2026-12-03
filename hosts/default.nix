@@ -1,22 +1,17 @@
 # Each host directory holds its entry point: nixos.nix for NixOS, finix.nix
 # for Finix. T14g5 has both, as t14 and t14f.
+#
+# Every host gets every feature, preset and user module through `default`,
+# and turns on what it needs with options.
 {
   self,
   inputs,
   nixosModules,
   finixModules,
-  hjemModules,
   ...
 }:
 let
-  specialArgs = {
-    inherit
-      inputs
-      nixosModules
-      finixModules
-      hjemModules
-      ;
-  };
+  specialArgs = { inherit inputs; };
   system = "x86_64-linux";
   mkNixosHost =
     hostname:
@@ -28,13 +23,14 @@ let
       pkgs = self.legacyPackages.${system};
       inherit specialArgs;
       modules = [
+        nixosModules.default
         (./. + "/${dir}/nixos.nix")
         {
           networking.hostName = hostname;
-          hjem.users.michael.imports = [
-            ../presets/base/hjem.nix
-            ../users/michael/hjem.nix
-          ];
+          custom.users = {
+            michael.enable = true;
+            shawn.enable = true;
+          };
         }
       ]
       ++ modules;
@@ -48,10 +44,12 @@ let
       inherit (inputs.nixpkgs) lib;
       inherit specialArgs;
       modules = [
+        finixModules.default
         (./. + "/${dir}/finix.nix")
         {
           networking.hostName = hostname;
           nixpkgs.pkgs = self.legacyPackages.${system};
+          custom.users.michael.enable = true;
         }
       ];
     };

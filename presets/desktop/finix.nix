@@ -1,20 +1,29 @@
+{ config, lib, ... }:
+let
+  on = lib.mkDefault true;
+in
 {
-  imports = [
-    ../metal/finix.nix
-    ../../features/hyprland/finix.nix
-    ../../features/qt/finix.nix
-    ../../features/tpm2/finix.nix
-    ../../features/yubikey/finix.nix
-    ../../features/btrfs/finix.nix
-    ../../features/containerlab/finix.nix
-    # The base preset leaves these out on Finix
-    ../base/system.nix
-    ./system.nix
-    ../dev/system.nix
-    ../../features/fonts/system.nix
-    ../../features/network-tools/system.nix
-  ];
+  imports = [ ./system.nix ];
 
-  fonts.fontconfig.enable = true;
-  hjem.users.michael.imports = [ ./hjem-managed.nix ];
+  config = lib.mkIf config.custom.presets.desktop.enable {
+    custom = {
+      presets = {
+        metal.enable = on;
+        # The base preset leaves these out on Finix
+        base.packages.enable = on;
+        dev.enable = on;
+      };
+      qt.enable = on;
+      tpm2.enable = on;
+      yubikey.enable = on;
+      containerlab.enable = on;
+      fonts.enable = on;
+      network-tools.enable = on;
+    };
+
+    programs.hyprland.enable = on;
+    services.ssh-host-tpm-agent.enable = on;
+
+    fonts.fontconfig.enable = true;
+  };
 }

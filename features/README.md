@@ -25,6 +25,42 @@ A `nixos.nix` or `finix.nix` that should include its sibling `system.nix`
 imports it explicitly. Packages are called with the final package set plus
 `inputs`, so one package can take another, such as `localGit`.
 
+## Options
+
+`nixosModules.default` and `finixModules.default` import every feature, preset
+and user module, and give every Hjem home `hjemModules.default`, which imports
+every feature and preset Hjem module. Hosts get these through `hosts/default.nix`.
+A module does nothing until its gate is on, so hosts and presets set options
+instead of importing paths.
+
+A module gates on the upstream option it builds on, when that option is off by
+default: libvirt on `virtualisation.libvirtd.enable`, btrfs on
+`boot.supportedFilesystems.btrfs`, which NixOS and Finix set from `fileSystems`.
+Otherwise it declares `custom.<name>.enable`, named after its directory. That
+includes upstream toggles that are on by default, such as `nix.enable`,
+`security.sudo.enable` and `xdg.mime.enable`, since they can't say whether a host
+wants these settings. A module that declares a program's interface itself, such
+as Hjem's `programs.hyprland` or Finix's `services.netbird`, gates on that
+interface's own `enable`.
+
+Presets are `custom.presets.<name>.enable`. They turn on their features with
+`mkDefault`, so a host can turn one back off:
+
+```nix
+custom.presets.desktop.enable = true;
+custom.oxwc.enable = false;
+```
+
+Each user module declares `custom.users.<name>.enable`, imports its own
+`hjem.nix` into its home, and joins the groups of the features that are on.
+Features never name users.
+
+`imports` can't sit behind a gate, so a module that imports an upstream module,
+such as sops-nix, Lanzaboote or a Finix `modules.*`, imports it on every host.
+Hjem declares `systemd` options only on NixOS. The Finix adapter declares empty
+stand-ins so that gated units still evaluate, and nix-darwin needs the same
+before it can import `hjemModules.default`.
+
 ## Raw configs
 
 `config/` holds plain dotfiles with minimal interpolation. Nix is not the only

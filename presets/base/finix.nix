@@ -1,4 +1,5 @@
 {
+  config,
   lib,
   modules,
   pkgs,
@@ -6,9 +7,7 @@
 }:
 {
   imports = [
-    ../../features/hjem/finix.nix
-    ../../features/filesystems/finix.nix
-    ../../users/michael/finix.nix
+    ./system.nix
     modules.bash
     modules.getty
     modules.nix-daemon
@@ -16,29 +15,36 @@
     modules.sysklogd
   ];
 
-  time.timeZone = "America/New_York";
+  options.custom.presets.base.enable = lib.mkEnableOption "the base preset for every Finix host";
 
-  programs = {
-    bash.enable = true;
-    sudo.enable = true;
-  };
+  config = lib.mkIf config.custom.presets.base.enable {
+    # Unlike NixOS, this leaves custom.presets.base.packages off
+    custom.filesystems.enable = lib.mkDefault true;
 
-  services = {
-    getty.enable = true;
-    sysklogd.enable = true;
-    nix-daemon = {
-      enable = true;
-      package = lib.mkDefault pkgs.nixVersions.latest;
-      settings = {
-        experimental-features = [
-          "nix-command"
-          "flakes"
-          "pipe-operators"
-        ];
-        trusted-users = [ "@wheel" ];
+    time.timeZone = "America/New_York";
+
+    programs = {
+      bash.enable = true;
+      sudo.enable = true;
+    };
+
+    services = {
+      getty.enable = true;
+      sysklogd.enable = true;
+      nix-daemon = {
+        enable = true;
+        package = lib.mkDefault pkgs.nixVersions.latest;
+        settings = {
+          experimental-features = [
+            "nix-command"
+            "flakes"
+            "pipe-operators"
+          ];
+          trusted-users = [ "@wheel" ];
+        };
       };
     };
-  };
 
-  finit.tasks.hjem-prepare.conditions = [ "service/nix-daemon/ready" ];
+    finit.tasks.hjem-prepare.conditions = [ "service/nix-daemon/ready" ];
+  };
 }

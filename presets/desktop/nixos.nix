@@ -1,40 +1,53 @@
+{ config, lib, ... }:
+let
+  on = lib.mkDefault true;
+in
 {
-  imports = [
-    # Templates
-    ../base/nixos.nix
-    ../metal/nixos.nix
+  imports = [ ./system.nix ];
 
-    # Graphical
-    ../../features/tuigreet/nixos.nix
-    ../../features/cursor/nixos.nix
-    ../../features/hyprland/nixos.nix
-    ../../features/noctalia/nixos.nix
-    ../../features/umbriel/nixos.nix
-    ../../features/mime/nixos.nix
-    ../../features/oxwc/nixos.nix
-    ../../features/wayland-shell/nixos.nix
+  config = lib.mkIf config.custom.presets.desktop.enable {
+    custom = {
+      # Templates
+      presets = {
+        metal.enable = on;
+        dev.enable = on;
+      };
 
-    # Packages
-    ./system.nix
-    ../dev/system.nix
-    ../../features/network-tools/system.nix
-    ../../features/fonts/system.nix
+      # Graphical
+      cursor.enable = on;
+      mime.enable = on;
+      oxwc.enable = on;
+      wayland-shell.enable = on;
 
-    # Security
-    ../../features/tpm2/nixos.nix
-    ../../features/yubikey/nixos.nix
+      # Packages
+      network-tools.enable = on;
+      fonts.enable = on;
 
-    # System
-    ../../features/wifi/nixos.nix
+      # Security
+      yubikey.enable = on;
 
-    # Virtualization
-    ../../features/containerlab/nixos.nix
-    ../../features/libvirt/nixos.nix
-  ];
+      # System
+      wifi.enable = on;
 
-  hjem.users.michael.imports = [ ./hjem-managed.nix ];
+      # Virtualization
+      containerlab.enable = on;
+    };
 
-  services.oo7.enable = true;
+    programs = {
+      hyprland.enable = on;
+      noctalia.enable = on;
+      umbriel.enable = on;
+    };
 
-  systemd.network.wait-online.enable = false;
+    services = {
+      greetd.enable = on;
+      ssh-host-tpm-agent.enable = on;
+      oo7.enable = true;
+    };
+
+    security.tpm2.enable = on;
+    virtualisation.libvirtd.enable = on;
+
+    systemd.network.wait-online.enable = false;
+  };
 }

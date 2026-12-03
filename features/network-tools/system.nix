@@ -1,32 +1,42 @@
-{ pkgs, ... }: {
-  environment.systemPackages = with pkgs; [
-    # Web
-    curl
-    wget
-    dig
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
+{
+  options.custom.network-tools.enable = lib.mkEnableOption "network diagnostic tools";
 
-    # Hardware
-    ethtool
-    tcpdump
-    net-tools
-    unixtools.arp
-    unixtools.netstat
-    iperf3
+  config = lib.mkIf config.custom.network-tools.enable {
+    environment.systemPackages = with pkgs; [
+      # Web
+      curl
+      wget
+      dig
 
-    # Layer 2
-    bridge-utils
-    cdpr
-    lldpd
-    vlan
+      # Hardware
+      ethtool
+      tcpdump
+      net-tools
+      unixtools.arp
+      unixtools.netstat
+      iperf3
 
-    # Layer 3
-    dhcpcd
-    frr
-    inetutils
-    ndisc6
+      # Layer 2
+      bridge-utils
+      cdpr
+      lldpd
+      vlan
 
-    # Security
-    nmap
-    wireguard-tools
-  ];
+      # Layer 3
+      dhcpcd
+      frr
+      inetutils
+      ndisc6
+
+      # Security
+      nmap
+      wireguard-tools
+    ];
+  };
 }

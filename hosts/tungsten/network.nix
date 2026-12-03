@@ -1,5 +1,4 @@
 {
-  imports = [ ../../features/netplan/nixos.nix ];
 
   services.resolved.enable = true;
   systemd.network.enable = true;

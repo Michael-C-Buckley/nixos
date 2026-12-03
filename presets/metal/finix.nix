@@ -1,11 +1,17 @@
-{ pkgs, ... }:
 {
-  imports = [
-    ../base/finix.nix
-    ../../features/netbird/finix.nix
-  ];
+  config,
+  lib,
+  pkgs,
+  ...
+}:
+{
+  options.custom.presets.metal.enable = lib.mkEnableOption "defaults for bare metal Finix hosts";
 
-  environment.systemPackages = import ./_packages.nix pkgs;
+  config = lib.mkIf config.custom.presets.metal.enable {
+    custom.presets.base.enable = lib.mkDefault true;
 
-  services.netbird.enable = true;
+    environment.systemPackages = import ./_packages.nix pkgs;
+
+    services.netbird.enable = true;
+  };
 }

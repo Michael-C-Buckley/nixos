@@ -18,33 +18,34 @@ in
 
   options.boot.lanzaboote.latestEntry = latest.options;
 
-  config = lib.mkMerge [
-    {
-      boot = {
-        loader = {
-          systemd-boot.enable = false;
-          limine.enable = lib.mkForce false;
+  config = lib.mkIf config.boot.lanzaboote.enable (
+    lib.mkMerge [
+      {
+        boot = {
+          loader = {
+            systemd-boot.enable = false;
+            limine.enable = lib.mkForce false;
+          };
+          lanzaboote = {
+            pkiBundle = "/var/lib/sbctl";
+            configurationLimit = 3;
+            # Group NixOS generations under its distro name, after Finix.
+            sortKey = latest.generationSortKey cfg;
+          };
         };
-        lanzaboote = {
-          enable = true;
-          pkiBundle = "/var/lib/sbctl";
-          configurationLimit = 3;
-          # Group NixOS generations under its distro name, after Finix.
-          sortKey = latest.generationSortKey cfg;
-        };
-      };
-    }
+      }
 
-    # Upstream keeps its lzbt hook private, so wrap the installer that
-    # switch-to-configuration calls instead of the hook option itself.
-    (lib.mkIf cfg.enable {
-      system.build.installBootLoader = lib.mkForce (
-        pkgs.writeShellScript "install-lanzaboote-latest" ''
-          set -euo pipefail
-          ${config.boot.loader.external.installHook} "$@"
-          ${latest.command cfg config.boot.loader.efi.efiSysMountPoint}
-        ''
-      );
-    })
-  ];
+      # Upstream keeps its lzbt hook private, so wrap the installer that
+      # switch-to-configuration calls instead of the hook option itself.
+      (lib.mkIf cfg.enable {
+        system.build.installBootLoader = lib.mkForce (
+          pkgs.writeShellScript "install-lanzaboote-latest" ''
+            set -euo pipefail
+            ${config.boot.loader.external.installHook} "$@"
+            ${latest.command cfg config.boot.loader.efi.efiSysMountPoint}
+          ''
+        );
+      })
+    ]
+  );
 }

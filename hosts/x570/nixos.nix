@@ -1,12 +1,12 @@
 {
   imports = [
-    ../../presets/desktop/nixos.nix
-    ../../features/btrfs/nixos.nix
-    ../../features/limine/nixos.nix
     ./hardware.nix
     ./network.nix
     ./filesystems.nix
   ];
+
+  custom.presets.desktop.enable = true;
+  boot.loader.limine.enable = true;
 
   hjem.users.michael.imports = [ ./hjem.nix ];
 

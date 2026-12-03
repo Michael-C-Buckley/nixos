@@ -20,43 +20,47 @@ let
   '';
 in
 {
-  qt = {
-    enable = true;
-    platformTheme = "qt5ct";
-    style = "breeze";
-  };
-  environment = {
-    systemPackages = [
-      pkgs.adw-gtk3
-      pkgs.adwaita-icon-theme
-      cursor
-    ];
-    etc = {
-      "xdg/gtk-3.0/settings.ini".text = gtkSettings;
-      "xdg/gtk-4.0/settings.ini".text = gtkSettings;
-    };
-  };
-  programs.dconf = {
-    enable = true;
-    profiles.user.databases = [
-      {
-        settings."org/gnome/desktop/interface" = {
-          gtk-theme = "adw-gtk3-dark";
-          icon-theme = "Adwaita";
-          font-name = "DejaVu Sans 11";
-          color-scheme = "prefer-dark";
-          cursor-theme = cursor_name;
-          cursor-size = lib.gvariant.mkInt32 cursor_size;
-        };
-      }
-    ];
-  };
-  environment.sessionVariables = {
-    XCURSOR_THEME = cursor_name;
-    XCURSOR_SIZE = toString cursor_size;
-    HYPRCURSOR_THEME = "Nordzy-hyprcursors-white";
-    HYPRCURSOR_SIZE = toString cursor_size;
-  };
+  options.custom.cursor.enable = lib.mkEnableOption "the cursor, GTK and Qt theming";
 
-  xdg.icons.fallbackCursorThemes = [ cursor_name ];
+  config = lib.mkIf config.custom.cursor.enable {
+    qt = {
+      enable = true;
+      platformTheme = "qt5ct";
+      style = "breeze";
+    };
+    environment = {
+      systemPackages = [
+        pkgs.adw-gtk3
+        pkgs.adwaita-icon-theme
+        cursor
+      ];
+      etc = {
+        "xdg/gtk-3.0/settings.ini".text = gtkSettings;
+        "xdg/gtk-4.0/settings.ini".text = gtkSettings;
+      };
+    };
+    programs.dconf = {
+      enable = true;
+      profiles.user.databases = [
+        {
+          settings."org/gnome/desktop/interface" = {
+            gtk-theme = "adw-gtk3-dark";
+            icon-theme = "Adwaita";
+            font-name = "DejaVu Sans 11";
+            color-scheme = "prefer-dark";
+            cursor-theme = cursor_name;
+            cursor-size = lib.gvariant.mkInt32 cursor_size;
+          };
+        }
+      ];
+    };
+    environment.sessionVariables = {
+      XCURSOR_THEME = cursor_name;
+      XCURSOR_SIZE = toString cursor_size;
+      HYPRCURSOR_THEME = "Nordzy-hyprcursors-white";
+      HYPRCURSOR_SIZE = toString cursor_size;
+    };
+
+    xdg.icons.fallbackCursorThemes = [ cursor_name ];
+  };
 }

@@ -20,12 +20,19 @@ in
 {
   imports = [
     "${inputs.finix}/modules/virtualisation/qemu.nix"
-    ../../presets/base/finix.nix
-    ../../presets/base/system.nix
-    ../../presets/dev/system.nix
-    ../../features/network-tools/system.nix
     modules.ifupdown-ng
   ];
+
+  custom = {
+    presets = {
+      base = {
+        enable = true;
+        packages.enable = true;
+      };
+      dev.enable = true;
+    };
+    network-tools.enable = true;
+  };
 
   boot = {
     kernelParams = [ "console=ttyS0,115200n8" ];

@@ -1,5 +1,8 @@
+{ config, lib, ... }:
 {
-  imports = [ ../hjem/hjem.nix ];
+  options.custom.starship.enable = lib.mkEnableOption "my Starship prompt config";
 
-  xdg.config.files."starship.toml".source = ./config/default.toml;
+  config = lib.mkIf config.custom.starship.enable {
+    xdg.config.files."starship.toml".source = ./config/default.toml;
+  };
 }

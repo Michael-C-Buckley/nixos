@@ -1,13 +1,18 @@
+{ config, lib, ... }:
 {
-  imports = [
-    ../base/nixos.nix
-    ../../features/sops/nixos.nix
-  ];
+  options.custom.presets.libvirt-machine.enable = lib.mkEnableOption "the preset for libvirt guests";
 
-  boot.kernelParams = [
-    "console=tty0"
-    "console=ttyS0,115200n8"
-  ];
+  config = lib.mkIf config.custom.presets.libvirt-machine.enable {
+    custom = {
+      presets.base.enable = lib.mkDefault true;
+      sops.enable = lib.mkDefault true;
+    };
 
-  systemd.services."serial-getty@ttyS0".enable = true;
+    boot.kernelParams = [
+      "console=tty0"
+      "console=ttyS0,115200n8"
+    ];
+
+    systemd.services."serial-getty@ttyS0".enable = true;
+  };
 }

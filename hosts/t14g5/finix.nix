@@ -10,13 +10,13 @@
     ./filesystems/finix.nix
     ./hardware/system.nix
     ./night-led/finix.nix
-    ../../presets/desktop/finix.nix
-    ../../features/lanzaboote/finix.nix
     modules.fcron
     modules.tuigreet
     ./_finix-session.nix
     ./network/finix.nix
   ];
+
+  custom.presets.desktop.enable = true;
 
   # Finit boots to runlevel 2 by default, but finix's seatd and greetd only run
   # in runlevels 3-4. Other services use finit's default of 2-4.

@@ -1,34 +1,44 @@
 # Template for defaults of bare metal systems
-{ pkgs, lib, ... }: {
-  imports = [
-    ../base/nixos.nix
-    ../../features/sops/nixos.nix
-    ../../features/modprobed-db/nixos.nix
-    ../../features/kmscon/nixos.nix
-  ];
+{
+  config,
+  pkgs,
+  lib,
+  ...
+}:
+{
+  options.custom.presets.metal.enable = lib.mkEnableOption "defaults for bare metal NixOS hosts";
 
-  environment.systemPackages = import ./_packages.nix pkgs;
-
-  boot.loader = {
-    timeout = 10;
-    # Systemd unless lanzaboote or something else is used
-    systemd-boot = {
-      enable = lib.mkDefault true;
-      configurationLimit = 10;
-      netbootxyz.enable = true;
+  config = lib.mkIf config.custom.presets.metal.enable {
+    custom = {
+      presets.base.enable = lib.mkDefault true;
+      sops.enable = lib.mkDefault true;
+      modprobed-db.enable = lib.mkDefault true;
     };
-    efi.canTouchEfiVariables = true;
-  };
+    services.kmscon.enable = lib.mkDefault true;
 
-  services.netbird.enable = true;
+    environment.systemPackages = import ./_packages.nix pkgs;
 
-  programs = {
-    ssh.startAgent = true;
-    nh.enable = true;
-    tack = {
-      enable = true;
-      package = lib.mkDefault (pkgs.localTack or pkgs.tack);
-      nixConfTokens = true;
+    boot.loader = {
+      timeout = 10;
+      # Systemd unless lanzaboote or something else is used
+      systemd-boot = {
+        enable = lib.mkDefault true;
+        configurationLimit = 10;
+        netbootxyz.enable = true;
+      };
+      efi.canTouchEfiVariables = true;
+    };
+
+    services.netbird.enable = true;
+
+    programs = {
+      ssh.startAgent = true;
+      nh.enable = true;
+      tack = {
+        enable = true;
+        package = lib.mkDefault (pkgs.localTack or pkgs.tack);
+        nixConfTokens = true;
+      };
     };
   };
 }

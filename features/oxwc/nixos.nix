@@ -68,46 +68,50 @@ in
 {
   imports = [ inputs.rummage.nixosModules.default ];
 
-  environment.systemPackages = builtins.attrValues {
-    # The actual oxwc session items
-    inherit oxwc sessionWrapper sessionInit;
-    # Some more packages I ship to make my experience whole
-  };
+  options.custom.oxwc.enable = lib.mkEnableOption "the oxwc compositor session";
 
-  services.displayManager.sessionPackages = [ sessionEntry ];
-
-  systemd.user.targets.oxwc-session = {
-    description = "oxwc compositor session";
-    documentation = [ "man:systemd.special(7)" ];
-    bindsTo = [ "graphical-session.target" ];
-    wants = [ "graphical-session-pre.target" ];
-    after = [ "graphical-session-pre.target" ];
-  };
-
-  xdg.portal = {
-    enable = mkDefault true;
-    extraPortals = with pkgs; [
-      xdg-desktop-portal-gtk
-      xdg-desktop-portal-luminous
-    ];
-    config.oxwc = {
-      default = "gtk";
-      "org.freedesktop.impl.portal.ScreenCast" = [ "luminous" ];
-      "org.freedesktop.impl.portal.Screenshot" = [ "luminous" ];
-      "org.freedesktop.impl.portal.Secret" = [ "oo7-portal" ];
+  config = lib.mkIf config.custom.oxwc.enable {
+    environment.systemPackages = builtins.attrValues {
+      # The actual oxwc session items
+      inherit oxwc sessionWrapper sessionInit;
+      # Some more packages I ship to make my experience whole
     };
-  };
 
-  # These are my defaults
-  programs = {
-    xwayland.enable = mkDefault true;
-    rummage = {
-      enable = true;
-      filePicker.enable = true;
-      filePicker.desktops = [ "oxwc" ];
+    services.displayManager.sessionPackages = [ sessionEntry ];
+
+    systemd.user.targets.oxwc-session = {
+      description = "oxwc compositor session";
+      documentation = [ "man:systemd.special(7)" ];
+      bindsTo = [ "graphical-session.target" ];
+      wants = [ "graphical-session-pre.target" ];
+      after = [ "graphical-session-pre.target" ];
     };
+
+    xdg.portal = {
+      enable = mkDefault true;
+      extraPortals = with pkgs; [
+        xdg-desktop-portal-gtk
+        xdg-desktop-portal-luminous
+      ];
+      config.oxwc = {
+        default = "gtk";
+        "org.freedesktop.impl.portal.ScreenCast" = [ "luminous" ];
+        "org.freedesktop.impl.portal.Screenshot" = [ "luminous" ];
+        "org.freedesktop.impl.portal.Secret" = [ "oo7-portal" ];
+      };
+    };
+
+    # These are my defaults
+    programs = {
+      xwayland.enable = mkDefault true;
+      rummage = {
+        enable = true;
+        filePicker.enable = true;
+        filePicker.desktops = [ "oxwc" ];
+      };
+    };
+    hardware.graphics.enable = mkDefault true;
+    security.polkit.enable = mkDefault true;
+    services.oo7.enable = mkDefault true;
   };
-  hardware.graphics.enable = mkDefault true;
-  security.polkit.enable = mkDefault true;
-  services.oo7.enable = mkDefault true;
 }
