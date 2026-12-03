@@ -3,6 +3,10 @@ name: nvim
 globals:
   hl:
     any: true
+  oxwc:
+    any: true
+  oxwm:
+    any: true
   os:
     any: true
   jit:

@@ -1,0 +1,5 @@
+{
+  "runtime.version": "Lua 5.4",
+  "workspace.library": ["~/.config/oxwm/lib", "~/.config/oxwc/lib"],
+  "diagnostics.globals": ["oxwm", "oxwc"]
+}

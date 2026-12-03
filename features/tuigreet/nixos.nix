@@ -5,7 +5,7 @@
   ...
 }:
 let
-  command = "start-hyprland";
+  command = if config.custom.oxwc.enable then "oxwc-session" else "start-hyprland";
   inherit (config.services.displayManager.sessionData) desktops;
 in
 {

@@ -77,6 +77,11 @@ in
     # Automatically enable the basic wayland piecewise shell preset
     custom.wayland-shell.enable = mkDefault true;
 
+    hjem.extraModules = [
+      ./hjem.nix
+      { custom.oxwc.enable = mkDefault true; }
+    ];
+
     environment.systemPackages = builtins.attrValues {
       # The actual oxwc session items
       inherit oxwc sessionWrapper sessionInit;
