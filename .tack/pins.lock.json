@@ -17,6 +17,7 @@
     "nixos-core": "git+https://github.com/manic-systems/nixos-core.git",
     "nixpkgs": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst",
     "oxwc": "git+https://github.com/tonybanters/oxwc.git",
+    "rex": "https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz",
     "rummage": "git+https://github.com/barrulus/rummage.git",
     "rust-overlay": "git+https://github.com/oxalica/rust-overlay.git",
     "sops-nix": "git+https://github.com/mic92/sops-nix.git",
@@ -161,6 +162,12 @@
     "rev": "af1cc1f96192f7697b2f683e52493c2b68fc5f8c",
     "narHash": "sha256-Gh0RnB5P3owjVDg82UGkqAZ27NImiWCzTWz4PuSg+Ik=",
     "lastModified": 1796142501
+  },
+  "rex": {
+    "type": "tarball",
+    "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.0.0-snapshot.2927.tar.gz",
+    "narHash": "sha256-IhRKeXxtFJJETHrkDtAWbJXH/UX67dkIBA6QInAQDWc=",
+    "lastModified": 1796312655
   },
   "rummage": {
     "type": "git",

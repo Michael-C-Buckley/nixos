@@ -53,6 +53,11 @@
         inherit lib inputs;
         inherit (features) packages;
       };
+      packageOverlay = lib.composeExtensions localPackages.overlay (
+        final: _: {
+          rex-attach = final.localRexAttach;
+        }
+      );
     in
     inputs.adios-flake.lib.mkFlake {
       inherit self inputs systems;
@@ -74,7 +79,7 @@
             finixModules
             ;
         };
-        overlays.default = localPackages.overlay;
+        overlays.default = packageOverlay;
       };
 
       perSystem =
@@ -84,7 +89,7 @@
             inherit system;
             config.allowUnfree = true;
             overlays = [
-              localPackages.overlay
+              packageOverlay
               inputs.hermes.overlays.default
             ];
           };

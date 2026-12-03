@@ -6,6 +6,7 @@
   ];
 
   custom.presets.desktop.enable = true;
+  custom.rex.users = [ "michael" ];
   boot.loader.limine.enable = true;
 
   hjem.users.michael.imports = [ ./hjem.nix ];

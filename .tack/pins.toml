@@ -28,6 +28,7 @@ rust-overlay.url = "gh:oxalica/rust-overlay"
 crane.url = "gh:ipetkov/crane"
 oxwc.url = "gh:tonybanters/oxwc"
 beer.url = "git+https://git.notashelf.dev/notashelf/beer.git"
+rex.url = "https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz"
 
 # This one is rather thick with or without the follow
 # It does also break quite easily if following, and the

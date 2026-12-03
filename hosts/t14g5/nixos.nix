@@ -9,6 +9,7 @@
   ];
 
   custom.presets.desktop.enable = true;
+  custom.rex.users = [ "michael" ];
 
   hjem.users.michael.imports = [ ./hjem.nix ];
 
