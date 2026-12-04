@@ -17,6 +17,7 @@ in
       cursor.enable = on; # Mouse cursor, not the editor
       mime.enable = on;
       oxwc.enable = on;
+      mango.enable = on;
 
       # Packages
       network-tools.enable = on;
