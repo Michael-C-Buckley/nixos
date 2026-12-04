@@ -41,8 +41,10 @@ in
 
     services = {
       greetd.enable = on;
-      ssh-host-tpm-agent.enable = on;
       oo7.enable = true;
+      # Swapping off given the current threat environment,
+      # see my ssh-server feature for more info
+      ssh-host-tpm-agent.enable = false;
     };
 
     security.tpm2.enable = on;
