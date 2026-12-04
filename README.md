@@ -1,9 +1,5 @@
 # My Nix & NixOS Flake
 
-> [!NOTE]
-> This project is still being written and not yet achieved parity with my other iterations.
-> Progress is ongoing and this notice will disappear when I get it "current" with my closed flake.
-
 This is the 7th generation of rewrite on my flake since I've come to nixos.
 
 Significant amounts of things have changed over time.
