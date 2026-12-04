@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+
+# This provisions a key that will allow oo7 to automatically unlock using systemd-cred
+
+set -e -o pipefail
+umask 077
+store="${XDG_CONFIG_HOME:-$HOME/.config}/credstore.encrypted"
+name=oo7.keyring-encryption-password
+mkdir -p "$store"
+sudo -v
+encrypted=$(systemd-ask-password -n "oo7 keyring password" |
+  sudo -n systemd-creds encrypt --uid="$(id -u)" \
+    --with-key=host+tpm2 --name="$name" - -)
+printf '%s\n' "$encrypted" > "$store/$name"
