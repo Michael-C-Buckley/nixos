@@ -12,10 +12,13 @@
     ];
     settings = {
       # Remove traditional crypto from exchange and authorization
-      KexAlgorithms = "mlkem768x25519-sha256";
+      KexAlgorithms = [ "mlkem768x25519-sha256" ];
       HostKeyAlgorithms = "ssh-mldsa44-ed25519";
       PubkeyAcceptedAlgorithms = "ssh-mldsa44-ed25519";
-      Ciphers = "aes256-gcm@openssh.com,chacha20-poly1305@openssh.com";
+      Ciphers = [
+        "aes256-gcm@openssh.com"
+        "chacha20-poly1305@openssh.com"
+      ];
     };
   };
 }
