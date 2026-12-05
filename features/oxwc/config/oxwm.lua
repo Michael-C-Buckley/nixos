@@ -8,6 +8,4 @@
 ---@param ctx { wm: table, key: table, modkey: string, colors: table<string, string>, tags: string[] }
 return function(ctx)
   local wm = ctx.wm
-
-  wm.set_terminal("kitty")
 end

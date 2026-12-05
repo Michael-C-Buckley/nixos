@@ -6,8 +6,7 @@
 return function(ctx)
   local wm, key, modkey = ctx.wm, ctx.key, ctx.modkey
 
-  -- beer is Wayland only
-  wm.set_terminal("beer")
+  wm.set_terminal("rio")
 
   -- Moving the pointer into a window focuses it
   wm.set_focus_follows_mouse(true)

@@ -86,7 +86,7 @@ in
     };
   };
   config = lib.mkIf cfg.enable {
-    custom.beer.enable = true;
+    custom.rio.enable = true;
 
     programs.hyprland.execOnce = lib.mkIf (!config.environment.useSystemd) [
       "${pkgs.hyprpolkitagent}/libexec/hyprpolkitagent"

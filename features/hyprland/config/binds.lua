@@ -1,7 +1,7 @@
 -- Based heavily on the default config
 
 local mainMod = "SUPER"
-local terminal = "beer"
+local terminal = "rio"
 local browser = "helium --profile-directory=Default"
 local browser2 = "gtk-launch helium-incognito"
 local personalBrowser = 'helium --profile-directory="Profile 1"'

@@ -13,6 +13,8 @@
 local name = (oxwc and "oxwc") or (oxwm and "oxwm") or error("config.lua: neither oxwc nor oxwm is running")
 local wm = oxwc or oxwm
 
+wm.set_terminal("rio")
+
 -- Functions with different names in each API
 local compat = {
   set_tag_back_and_forth = wm.set_tag_back_and_forth or wm.tag.set_back_and_forth,

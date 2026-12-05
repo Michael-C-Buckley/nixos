@@ -29,6 +29,7 @@ in
         signal-desktop
         codex
         mpv
+        rio
         imv
         xarchiver
         ffmpegthumbnailer
@@ -38,8 +39,6 @@ in
         curl
         zathura
         ;
-      # TODO: logically separate if another x11 terminal would be needed on non-wayland
-      inherit (inputs.beer.packages.${system}) beer;
       ns = pkgs.localNs;
       # Use the appropriate password store
       helium-widevine = inputs.helium.packages.${system}.helium-widevine.override {
