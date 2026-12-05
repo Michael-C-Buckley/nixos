@@ -1,0 +1,48 @@
+# Config based on my Kitty config
+# Non-NixOS will get a different shell to override login shell issues
+copy-on-select = true
+confirm-before-quit = false
+scrollback-history-limit = 10000
+option-as-alt = "left"
+use-fork = false
+margin = [10]
+
+[cursor]
+shape = "block"
+blinking = true
+blinking-interval = 500
+
+[bell]
+audio = false
+tab-indicator = false
+
+[window]
+width = 1024
+height = 768
+decorations = "Transparent"
+
+[navigation]
+mode = "Tab"
+hide-if-single = true
+current-working-directory = false
+use-terminal-title = true
+
+[colors]
+tabs = "#415c6d"
+tabs-active = "#83b6af"
+
+[bindings]
+keys = [
+  { key = "t", with = "control | shift", action = "CreateTab" },
+  { key = "q", with = "control | shift", action = "CloseTab" },
+  { key = "h", with = "control | shift", action = "SelectPrevTab" },
+  { key = "l", with = "control | shift", action = "SelectNextTab" },
+  { key = "return", with = "control | shift", action = "SplitRight" },
+  { key = "left", with = "control | shift", action = "SelectPrevSplit" },
+  { key = "right", with = "control | shift", action = "SelectNextSplit" },
+  { key = "w", with = "control | shift", action = "CloseSplitOrTab" },
+  { key = "n", with = "control | shift", action = "CreateWindow" },
+  { key = "z", with = "alt", esc = "\u001a" },
+  { key = "up", esc = "\u001b[A" },
+  { key = "down", esc = "\u001b[B" },
+]
