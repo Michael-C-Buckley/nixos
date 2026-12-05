@@ -17,6 +17,7 @@ in
       helix.enable = on;
       umbriel.enable = on;
       gram.enable = on;
+      rio.enable = on;
     };
     programs.noctalia.enable = on;
     packages = import ./_hjem-packages.nix pkgs;
