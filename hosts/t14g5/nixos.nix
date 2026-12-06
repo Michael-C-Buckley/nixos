@@ -11,7 +11,17 @@
   custom.presets.desktop.enable = true;
   custom.rex.users = [ "michael" ];
 
-  hjem.users.michael.imports = [ ./hjem.nix ];
+  hjem.users.michael = {
+    imports = [ ./hjem.nix ];
+    gnupg = {
+      enable = true;
+      agent = {
+        enable = true;
+        enableSSHsupport = true;
+      };
+    };
+
+  };
 
   services.greetd.settings.initial_session = {
     user = "michael";
@@ -19,6 +29,10 @@
   };
 
   users.users.michael.uid = 1000;
+
+  programs.gnupg.agent = {
+    enable = true;
+  };
 
   nix.settings = {
     experimental-features = lib.mkAfter [ "read-only-local-store" ];

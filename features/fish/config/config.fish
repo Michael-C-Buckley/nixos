@@ -122,6 +122,10 @@ function mkcd
     mkdir -p $argv[1]; and cd $argv[1]
 end
 
+if command -q gpg
+    set -g GPG_TTY "$tty"
+end
+
 if command -q zoxide
     zoxide init fish --cmd z | source
 end

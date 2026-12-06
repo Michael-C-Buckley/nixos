@@ -101,3 +101,14 @@ unavailable, Fish tries `~/.ssh/agent/custom.sock`, then
 lookup, `XDG_RUNTIME_DIR` defaults to `/run/user/<uid>`.
 Set `XDG_CONFIG_HOME` before starting Fish to select a different startup
 directory. The shared config applies XDG defaults to empty or unset values.
+
+## GPG
+
+Enable `programs.gnupg.agent.enable` on NixOS or `custom.gpg.enable` on
+Finix. Both provide the `gpg` command and a per-user agent. On Finix, GnuPG
+starts the agent on demand. For terminal passphrase prompts, set `GPG_TTY`
+to the output of `tty` in the interactive shell.
+
+For a YubiKey with its OpenPGP application enabled, also set
+`custom.yubikey.enable = true;` on the host. The desktop presets already
+enable that option. Run `gpg --card-status` to check the card.

@@ -1,0 +1,21 @@
+{ config, lib, ... }:
+{
+  config = lib.mkIf (config.programs.gnupg.agent.enable && config.custom.yubikey.enable) {
+    environment.etc."gnupg/scdaemon.conf".source = ./scdaemon.conf;
+
+    hardware.gpgSmartcards.enable = true;
+
+    services.pcscd.enable = true;
+
+    # https://github.com/NixOS/nixpkgs/issues/290926
+    security.polkit.extraConfig = ''
+      polkit.addRule(function(action, subject) {
+        if ((action.id == "org.debian.pcsc-lite.access_pcsc" ||
+             action.id == "org.debian.pcsc-lite.access_card") &&
+            subject.user == "michael") {
+          return polkit.Result.YES;
+        }
+      });
+    '';
+  };
+}
