@@ -32,7 +32,7 @@
     services.netbird.enable = true;
 
     programs = {
-      ssh.startAgent = true;
+      ssh.startAgent = lib.mkDefault (!config.programs.gnupg.agent.enableSSHSupport);
       nh.enable = true;
       tack = {
         enable = true;

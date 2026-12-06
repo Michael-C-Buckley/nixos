@@ -17,7 +17,7 @@
       enable = true;
       agent = {
         enable = true;
-        enableSSHsupport = true;
+        enableSSHSupport = true;
       };
     };
 
@@ -32,6 +32,7 @@
 
   programs.gnupg.agent = {
     enable = true;
+    enableSSHSupport = true;
   };
 
   nix.settings = {

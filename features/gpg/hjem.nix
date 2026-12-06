@@ -59,7 +59,7 @@ in
     agent = {
       enable = mkEnableOption "Enable the GPG agent.";
       allowLoopbackPinentry = mkEnableOption "Allow loopback pinentry.";
-      enableSSHsupport = mkEnableOption "Enable SSH support for GnuPG";
+      enableSSHSupport = mkEnableOption "Enable SSH support for GnuPG";
       cacheTTL = mkOption {
         type = int;
         default = 1200;
@@ -75,7 +75,7 @@ in
   };
 
   config = mkIf gnupg.enable {
-    environment.sessionVariables = mkIf gnupg.agent.enableSSHsupport {
+    environment.sessionVariables = mkIf gnupg.agent.enableSSHSupport {
       # Figure out a better way of dealing with UIDs
       SSH_AUTH_SOCKET = "/run/user/1000/gnupg/S.gpg-agent.ssh";
     };
@@ -92,7 +92,7 @@ in
           pinentry-program ${getExe gnupg.pinentryPackage}
           default-cache-ttl ${builtins.toString gnupg.agent.cacheTTL}
         ''
-        + mkCfgLine gnupg.agent.enableSSHsupport "enable-ssh-support"
+        + mkCfgLine gnupg.agent.enableSSHSupport "enable-ssh-support"
         + mkCfgLine gnupg.agent.allowLoopbackPinentry "allow-loopback-pinentry";
       };
 
