@@ -1,4 +1,9 @@
-{ lib, modules, ... }:
+{
+  lib,
+  modules,
+  pkgs,
+  ...
+}:
 {
   imports = [
     modules.networkmanager
@@ -16,7 +21,11 @@
     ssh-host-tpm-agent.keyDirectory = "/var/lib/sshd";
     openssh = {
       enable = true;
-      settings.AuthorizedKeysFile = [ "/etc/ssh/authorized_keys.d/%u" ];
+      package = pkgs.localOpensshP384Sk;
+      settings = {
+        AuthorizedKeysFile = [ "/etc/ssh/authorized_keys.d/%u" ];
+        RequiredRSASize = 4096;
+      };
     };
     # Same stack as T14g5's other installations: NetworkManager with its default
     # wpa_supplicant Wi-Fi backend, profiles on the shared @networkmanager
