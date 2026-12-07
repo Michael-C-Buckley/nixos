@@ -1,14 +1,17 @@
 { lib, pkgs, ... }:
 {
   services.openssh = {
+    # The patched OpenSSH version brings p384-sk and mldsa87-p384 keys
     package = pkgs.localOpensshP384Sk;
     hostKeys = [
+      # The nixos-unstable snapshot I use has this by default
       {
         path = "/etc/ssh/ssh_host_mldsa44_ed25519_key";
         type = "mldsa44-ed25519";
       }
+      # This was patched in
       {
-        path = "/etc/ssh/ssh_host_mlda87_p384_key";
+        path = "/etc/ssh/ssh_host_mldsa87_p384_key";
         type = "mldsa87-p384";
       }
     ];
@@ -21,7 +24,7 @@
       ];
       HostKeyAlgorithms = "ssh-mldsa44-ed25519";
       PubkeyAcceptedAlgorithms = lib.concatStringsSep "," [
-        "ssh-mldsa87-p384"
+        "ssh-mldsa87-p384" # Again, patched version key
         "ssh-mldsa44-ed25519"
         "ecdsa-sha2-nistp384"
         "ecdsa-sha2-nistp521"
