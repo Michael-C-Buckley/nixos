@@ -3,7 +3,8 @@
   services.openssh = {
     # The patched OpenSSH version brings p384-sk and mldsa87-p384 keys
     package = pkgs.localOpensshP384Sk;
-    hostKeys = [
+    # To prevent standard keys from being generated and only generate these
+    hostKeys = lib.mkForce [
       # The nixos-unstable snapshot I use has this by default
       {
         path = "/etc/ssh/ssh_host_mldsa44_ed25519_key";
