@@ -29,6 +29,7 @@ crane.url = "gh:ipetkov/crane"
 oxwc.url = "gh:tonybanters/oxwc"
 beer.url = "git+https://git.notashelf.dev/notashelf/beer.git"
 rex.url = "https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz"
+ssh-tpm-agent.url = "mine:ssh-tpm-agent"
 
 # This one is rather thick with or without the follow
 # It does also break quite easily if following, and the

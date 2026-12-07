@@ -53,11 +53,13 @@
         inherit lib inputs;
         inherit (features) packages;
       };
-      packageOverlay = lib.composeExtensions localPackages.overlay (
-        final: _: {
+      packageOverlay = lib.composeManyExtensions [
+        localPackages.overlay
+        inputs.ssh-tpm-agent.overlays.default
+        (final: _: {
           rex-attach = final.localRexAttach;
-        }
-      );
+        })
+      ];
     in
     inputs.adios-flake.lib.mkFlake {
       inherit self inputs systems;
