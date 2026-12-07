@@ -55,7 +55,6 @@
       };
       packageOverlay = lib.composeManyExtensions [
         localPackages.overlay
-        inputs.ssh-tpm-agent.overlays.default
         (final: _: {
           rex-attach = final.localRexAttach;
         })
