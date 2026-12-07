@@ -21,7 +21,6 @@
     "rummage": "git+https://github.com/barrulus/rummage.git",
     "rust-overlay": "git+https://github.com/oxalica/rust-overlay.git",
     "sops-nix": "git+https://github.com/mic92/sops-nix.git",
-    "ssh-tpm-agent": "git+https://github.com/michael-c-buckley/ssh-tpm-agent.git",
     "tack-aarch64-linux": "https://github.com/manic-systems/tack/releases/download/{tag}/tack-linux-arm64",
     "tack-x86_64-linux": "https://github.com/manic-systems/tack/releases/download/{tag}/tack-linux-amd64",
     "zsh-git-tab": "git+https://github.com/michael-c-buckley/zsh-git-tab.git",
@@ -39,9 +38,9 @@
     "type": "git",
     "url": "https://github.com/archie-judd/agent-sandbox.nix.git",
     "ref": "HEAD",
-    "rev": "b6f628e1dd1306bfea3ef365040c86e505daab4a",
-    "narHash": "sha256-ZWXog3SUwpip/qzLa2dliq6R3isHWpdmDNBVQDSxHQ4=",
-    "lastModified": 1796030504
+    "rev": "86f23d67f47edcaa6d8e6926f7bdedbf5d6bf014",
+    "narHash": "sha256-1HJBzzKZ4j2kVm4qKgCfZD4Rcbni+Xtm3ExNgZYdwJY=",
+    "lastModified": 1796551792
   },
   "beer": {
     "type": "git",
@@ -95,33 +94,33 @@
     "type": "git",
     "url": "https://github.com/finix-community/finix.git",
     "ref": "HEAD",
-    "rev": "dc7007ba607748ebc67f8ccb29208e8796306143",
-    "narHash": "sha256-lIHfJdQ1MET1X5Xy00nIFDKfyUras7twwEtd4O0rlu0=",
-    "lastModified": 1795969699
+    "rev": "0650c9446d55b36a52e762b05810ed3cf6938ff3",
+    "narHash": "sha256-h/PEMhHgOz+CFMgNR11efeOBIe0q74LYCN8V3KvQifs=",
+    "lastModified": 1796421206
   },
   "helium": {
     "type": "git",
     "url": "https://github.com/amaanq/helium-flake.git",
     "ref": "HEAD",
-    "rev": "dbc323405ff318f78dbd2e7a009a89c490cbe3db",
-    "narHash": "sha256-SRVGfYd3Se6QEEha93ksLsec7mRmhQxwLZxnTcrwUYE=",
-    "lastModified": 1796054677
+    "rev": "7f4d3fce43fefc6e86ad6fff2f3a98f72f730263",
+    "narHash": "sha256-vQ8pvniB8O4lmnbnRLSdNwftScdDo4R8bjow/batupg=",
+    "lastModified": 1796457409
   },
   "hermes": {
     "type": "git",
     "url": "https://github.com/NousResearch/hermes-agent.git",
     "ref": "HEAD",
-    "rev": "90f5ed2c426c6eb41f8975d243e4f697033ee760",
-    "narHash": "sha256-LC7oCsww087q8qmTPaIIRurYi9hAFxx15/K53N+Y2jk=",
-    "lastModified": 1796207776
+    "rev": "1a7d4395ec9550b52066669b0e84d202f5625467",
+    "narHash": "sha256-MaxnhUhkvLImXogIEsbUQTh4gGt0mq1g7BcE4srmpNI=",
+    "lastModified": 1796609839
   },
   "hjem": {
     "type": "git",
     "url": "https://github.com/feel-co/hjem.git",
     "ref": "HEAD",
-    "rev": "ac916fbd74489f393eace13ad36e46c780cee273",
-    "narHash": "sha256-3baDGAqh9WHnXmWUvf/lAuwhY0+yIeNYvGhOcfUg7cw=",
-    "lastModified": 1796127263
+    "rev": "1b32026163d76a9a4c7825aaf0f1a350babb21d3",
+    "narHash": "sha256-Mg1C5oy6BBuDm9rPtVSLp0MtwaAvqhRV6kK5SMXQ1MU=",
+    "lastModified": 1796609731
   },
   "lanzaboote": {
     "type": "git",
@@ -145,9 +144,9 @@
     "type": "git",
     "url": "https://github.com/manic-systems/nixos-core.git",
     "ref": "HEAD",
-    "rev": "ed45c4b8743331fbf856f5bd6056eaf80d314b91",
-    "narHash": "sha256-aoAUT98f0ReVnoBgv1kFeH8/Dm1omW9L0YEOuu57KIs=",
-    "lastModified": 1795839931
+    "rev": "046d5338bae9630f0a0122b186199b31452e96bf",
+    "narHash": "sha256-lCpC81+kYJAHnHtaKAmMhqV8DKYeXU4qRiDQPwXOZVM=",
+    "lastModified": 1796444701
   },
   "nixpkgs": {
     "type": "tarball",
@@ -160,47 +159,39 @@
     "type": "git",
     "url": "https://github.com/tonybanters/oxwc.git",
     "ref": "HEAD",
-    "rev": "af1cc1f96192f7697b2f683e52493c2b68fc5f8c",
-    "narHash": "sha256-Gh0RnB5P3owjVDg82UGkqAZ27NImiWCzTWz4PuSg+Ik=",
-    "lastModified": 1796142501
+    "rev": "56c6abcfeaee9dd9fd7ba0d378557764bb4f050f",
+    "narHash": "sha256-iP7xk3XINaRA0atdmPfnWkk+AIkcw3+oNxdHfj6WnA4=",
+    "lastModified": 1796340041
   },
   "rex": {
     "type": "tarball",
-    "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.0.0-snapshot.2927.tar.gz",
-    "narHash": "sha256-IhRKeXxtFJJETHrkDtAWbJXH/UX67dkIBA6QInAQDWc=",
-    "lastModified": 1796312655
+    "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.0.2-snapshot.3043.tar.gz",
+    "narHash": "sha256-ThDJM/2uAe6utb4ik9K8uJFqkhwX/tVCk1r+u4300Oo=",
+    "lastModified": 1796580868
   },
   "rummage": {
     "type": "git",
     "url": "https://github.com/barrulus/rummage.git",
     "ref": "HEAD",
-    "rev": "710349f1ca7e0108856d81b95b3aa51c001839ee",
-    "narHash": "sha256-izwUocW8bdgF+aOSNJXlDZ3wdhV76UpnOgyRtl2iHTI=",
-    "lastModified": 1795970316
+    "rev": "652dcfccc1ecb8908147dcccc6aab2f287b75a6b",
+    "narHash": "sha256-jXgnC/+lp7BmuvLxeYJo39pz3uc5lwr5PPD8QcEh8f4=",
+    "lastModified": 1796595410
   },
   "rust-overlay": {
     "type": "git",
     "url": "https://github.com/oxalica/rust-overlay.git",
     "ref": "HEAD",
-    "rev": "5543c39be2dcdd4e126736a764789e7ed7af4f74",
-    "narHash": "sha256-63hPYv/hYH04y0RhFwlmJSgnT9QKLQ26Uza3GWH0x5U=",
-    "lastModified": 1796151532
+    "rev": "3634862b2b099c01fad1fad1be7896458f22a279",
+    "narHash": "sha256-6bXEjVZ9ZLtXiCQEyTBYIllCpCq3DokJT1bHLCYoWbw=",
+    "lastModified": 1796551691
   },
   "sops-nix": {
     "type": "git",
     "url": "https://github.com/mic92/sops-nix.git",
     "ref": "HEAD",
-    "rev": "d5abe5e53200ad48254e8e6bd95e6cef94e66577",
-    "narHash": "sha256-2p8/wnENYHU2Z79Ir/rpq+V1sMI9mSD6xGAlvlbVBUY=",
-    "lastModified": 1795471345
-  },
-  "ssh-tpm-agent": {
-    "type": "git",
-    "url": "https://github.com/michael-c-buckley/ssh-tpm-agent.git",
-    "ref": "HEAD",
-    "rev": "8c12921e214697ad5e1afd55f1489e7fb52786ba",
-    "narHash": "sha256-QgzU6pWMl/GGHBSTVBd3NM0sSMf9P/vEg7L6VGpHcI4=",
-    "lastModified": 1796605996
+    "rev": "d797e27c9d03344ffafabb8552549441517b04df",
+    "narHash": "sha256-iTiR9jR4eQz71CPCpaVSbSRzKqRfwcEDDriQ+GNHLio=",
+    "lastModified": 1796303628
   },
   "tack-aarch64-linux": {
     "type": "fixed",
