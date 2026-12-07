@@ -18,11 +18,11 @@
       HostKeyAlgorithms = "ssh-mldsa44-ed25519";
       # Accept only safe algos
       PubkeyAcceptedAlgorithms = lib.concatStringsSep "," [
-        "ssh-mldsa87-p384"
+        # "ssh-mldsa87-p384"
         "ssh-mldsa44-ed25519"
         "ecdsa-sha2-nistp384"
         "ecdsa-sha2-nistp521"
-        "sk-ecdsa-sha2-nistp384@openssh.com"
+        # "sk-ecdsa-sha2-nistp384@openssh.com"
         "rsa-sha2-512"
         "rsa-sha2-256"
       ];
