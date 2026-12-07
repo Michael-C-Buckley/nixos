@@ -21,8 +21,7 @@
     "rummage": "git+https://github.com/barrulus/rummage.git",
     "rust-overlay": "git+https://github.com/oxalica/rust-overlay.git",
     "sops-nix": "git+https://github.com/mic92/sops-nix.git",
-    "tack-aarch64-linux": "https://github.com/manic-systems/tack/releases/download/{tag}/tack-linux-arm64",
-    "tack-x86_64-linux": "https://github.com/manic-systems/tack/releases/download/{tag}/tack-linux-amd64",
+    "tack": "git+https://github.com/michael-c-buckley/tack.git",
     "zsh-git-tab": "git+https://github.com/michael-c-buckley/zsh-git-tab.git",
     "zsh-transient-prompt": "git+https://github.com/olets/zsh-transient-prompt.git"
   },
@@ -193,21 +192,13 @@
     "narHash": "sha256-iTiR9jR4eQz71CPCpaVSbSRzKqRfwcEDDriQ+GNHLio=",
     "lastModified": 1796303628
   },
-  "tack-aarch64-linux": {
-    "type": "fixed",
-    "url": "https://github.com/manic-systems/tack/releases/download/v2.0.0/tack-linux-arm64",
-    "sha256": "sha256-j/aX2tL6rPFRphhLmcTwffbA45hmsQZhtw+j77nx0bg=",
-    "unpack": "file",
-    "tag": "v2.0.0",
-    "version": "2.0.0"
-  },
-  "tack-x86_64-linux": {
-    "type": "fixed",
-    "url": "https://github.com/manic-systems/tack/releases/download/v2.0.0/tack-linux-amd64",
-    "sha256": "sha256-yv7vsGRsnwYOVlGop8ZdK8EroY2qQoqeW9stsild9NQ=",
-    "unpack": "file",
-    "tag": "v2.0.0",
-    "version": "2.0.0"
+  "tack": {
+    "type": "git",
+    "url": "https://github.com/michael-c-buckley/tack.git",
+    "ref": "HEAD",
+    "rev": "475edb13882e5f7e2f7b11fedde25d3516a5363f",
+    "narHash": "sha256-yJRlhkETTVYQjE+g51qiZsJ1HuZCkTn+vvMajA3jedw=",
+    "lastModified": 1796650913
   },
   "zsh-git-tab": {
     "type": "git",

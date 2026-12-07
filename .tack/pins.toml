@@ -30,6 +30,9 @@ oxwc.url = "gh:tonybanters/oxwc"
 beer.url = "git+https://git.notashelf.dev/notashelf/beer.git"
 rex.url = "https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz"
 
+# Tack patch to support my git credential helper
+tack.url = "mine:tack"
+
 # This one is rather thick with or without the follow
 # It does also break quite easily if following, and the
 # same space difference is not worth it to me versus
@@ -67,14 +70,14 @@ comview-aarch64-darwin.url = "comview:darwin_arm64"
 comview-aarch64-linux.url = "comview:linux_arm64"
 comview-x86_64-linux.url = "comview:linux_amd64"
 
-[groups.tack]
-type = "fixed"
-unpack = "file"
-tag = "v{version}"
+#[groups.tack]
+#type = "fixed"
+#unpack = "file"
+#tag = "v{version}"
 
-[inputs.tack]
-tack-aarch64-linux.url = "tack:arm64"
-tack-x86_64-linux.url = "tack:amd64"
+#[inputs.tack]
+#tack-aarch64-linux.url = "tack:arm64"
+#tack-x86_64-linux.url = "tack:amd64"
 
 
 [tack]
