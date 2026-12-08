@@ -9,6 +9,8 @@ nixpkgs = "https://channels.nixos.org/{path}/nixexprs.tar.zst"
 # This makes it work with my git credential helper
 gh = "git+https://github.com/{path}.git"
 mine = "git+https://github.com/michael-c-buckley/{path}.git"
+# For pins fetched with a repository deploy key.
+gh-ssh = "git+ssh://git@github.com/{path}.git"
 # Bins I fetch from the official upstream
 comview = "https://github.com/rockorager/comview/releases/download/{tag}/comview_{version}_{path}.tar.gz"
 tack = "https://github.com/manic-systems/tack/releases/download/{tag}/tack-linux-{path}"
@@ -32,7 +34,7 @@ rust-overlay.url = "gh:oxalica/rust-overlay"
 crane.url = "gh:ipetkov/crane"
 
 # Tack patch to support my git credential helper
-tack.url = "mine:tack"
+#tack.url = "mine:tack"
 
 # Zsh Plugins I use
 [inputs.zsh-git-tab]
@@ -63,8 +65,8 @@ comview-x86_64-linux.url = "comview:linux_amd64"
 #tag = "v{version}"
 
 #[inputs.tack]
-#tack-aarch64-linux.url = "tack:arm64"
-#tack-x86_64-linux.url = "tack:amd64"
+tack-aarch64-linux.url = "tack:arm64"
+tack-x86_64-linux.url = "tack:amd64"
 
 [tack]
 recomposable = true
