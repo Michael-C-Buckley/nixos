@@ -11,7 +11,7 @@ in
 {
   options.custom.git = {
     enable = lib.mkEnableOption "my Git config and sops credential helper";
-    deployKeys.enable = lib.mkEnableOption "automatic deploy key selection for GitHub SSH fetches";
+    deployKeys.enable = lib.mkEnableOption "automatic deploy key selection for GitHub SSH fetches and pushes";
   };
 
   config = lib.mkIf cfg.enable {

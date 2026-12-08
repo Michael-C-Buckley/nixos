@@ -26,9 +26,9 @@ deploy_identity() {
 	# Git passes one remote command argument. Gitoxide passes the command and
 	# quoted path separately. The accepted path fits both forms.
 	request=$*
-	[[ $request =~ ^git-upload-pack\ \'/?([a-zA-Z0-9_-]+)/([a-zA-Z0-9_.-]+)\'$ ]] || return 1
-	owner=${BASH_REMATCH[1],,}
-	repository=${BASH_REMATCH[2],,}
+	[[ $request =~ ^git-(upload|receive)-pack\ \'/?([a-zA-Z0-9_-]+)/([a-zA-Z0-9_.-]+)\'$ ]] || return 1
+	owner=${BASH_REMATCH[2],,}
+	repository=${BASH_REMATCH[3],,}
 	repository=${repository%.git}
 	[[ $repository != '' && $repository != . && $repository != .. ]] || return 1
 	identity=$HOME/.ssh/deploy-keys/$owner/$repository
@@ -49,7 +49,7 @@ agent_has_identity() {
 	return 1
 }
 
-# Keep Git's stdin, stdout and remote stderr connected throughout the fetch.
+# Keep Git's stdin, stdout and remote stderr connected throughout the transfer.
 # -E captures only local SSH diagnostics, so remote output cannot trigger a retry.
 try_identity() {
 	local status diagnostic

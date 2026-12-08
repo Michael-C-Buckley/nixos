@@ -36,10 +36,11 @@ Instructions to follow.
 ## Automatic GitHub deploy keys
 
 `custom.git.deployKeys.enable` installs an SSH launcher on the Hjem session's
-`PATH`. It selects a key by repository for GitHub fetches and pulls. Git, stock
-Tack, and Nix can use it. Pushes use your regular SSH configuration.
+`PATH`. It selects a key by repository for GitHub fetches, pulls, and pushes.
+Git, stock Tack, and Nix can use it.
 
-Register a read-only deploy key per repository. Put the private key at
+Register a deploy key per repository. Enable **Allow write access** on GitHub
+for keys used to push. Put the private key at
 `~/.ssh/deploy-keys/owner/repo` using lowercase names and no `.git` suffix. The
 launcher tries the private key with the agent disabled. OpenSSH may prompt for
 its passphrase. If the private key is missing, unreadable, or refused during SSH
@@ -48,7 +49,7 @@ authentication, the launcher checks the agent for a key matching
 can match an agent key using the public half of the private key file. If there
 is no match or GitHub refuses it, the launcher falls back to your regular SSH
 configuration and its agent settings. Host verification failures and errors
-from the remote Git command end the fetch.
+from the remote Git command end the operation.
 The launcher requires a trusted GitHub host key in `known_hosts`. [GitHub deploy keys](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/managing-deploy-keys)
 
 For a Git remote, use `git@github.com:owner/repo.git` or
