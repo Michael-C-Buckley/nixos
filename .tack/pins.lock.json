@@ -2,7 +2,6 @@
   "$declared": {
     "adios-flake": "git+https://github.com/mic92/adios-flake.git",
     "agent-sandbox": "git+https://github.com/archie-judd/agent-sandbox.nix.git",
-    "beer": "git+https://git.notashelf.dev/notashelf/beer.git",
     "comview-aarch64-darwin": "https://github.com/rockorager/comview/releases/download/{tag}/comview_{version}_darwin_arm64.tar.gz",
     "comview-aarch64-linux": "https://github.com/rockorager/comview/releases/download/{tag}/comview_{version}_linux_arm64.tar.gz",
     "comview-x86_64-linux": "https://github.com/rockorager/comview/releases/download/{tag}/comview_{version}_linux_amd64.tar.gz",
@@ -10,10 +9,8 @@
     "fast-abbr-highlighting": "git+https://github.com/5A6F65/fast-abbr-highlighting.git",
     "finix": "git+https://github.com/finix-community/finix.git",
     "helium": "git+https://github.com/amaanq/helium-flake.git",
-    "hermes": "git+https://github.com/NousResearch/hermes-agent.git",
     "hjem": "git+https://github.com/feel-co/hjem.git",
     "lanzaboote": "git+https://github.com/nix-community/lanzaboote.git",
-    "little-arms": "git+https://github.com/ryanrhughes/little-arms.git",
     "nixos-core": "git+https://github.com/manic-systems/nixos-core.git",
     "nixpkgs": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst",
     "oxwc": "git+https://github.com/tonybanters/oxwc.git",
@@ -40,14 +37,6 @@
     "rev": "86f23d67f47edcaa6d8e6926f7bdedbf5d6bf014",
     "narHash": "sha256-1HJBzzKZ4j2kVm4qKgCfZD4Rcbni+Xtm3ExNgZYdwJY=",
     "lastModified": 1796551792
-  },
-  "beer": {
-    "type": "git",
-    "url": "https://git.notashelf.dev/notashelf/beer.git",
-    "ref": "HEAD",
-    "rev": "d706cf881f3b55519c41a23bf662da1cf53a73dd",
-    "narHash": "sha256-MruMnRtmRp54nJxdruktlw2b4fwxm9S9Te+ZzfFfGcc=",
-    "lastModified": 1795854097
   },
   "comview-aarch64-darwin": {
     "type": "fixed",
@@ -101,17 +90,9 @@
     "type": "git",
     "url": "https://github.com/amaanq/helium-flake.git",
     "ref": "HEAD",
-    "rev": "7f4d3fce43fefc6e86ad6fff2f3a98f72f730263",
-    "narHash": "sha256-vQ8pvniB8O4lmnbnRLSdNwftScdDo4R8bjow/batupg=",
-    "lastModified": 1796457409
-  },
-  "hermes": {
-    "type": "git",
-    "url": "https://github.com/NousResearch/hermes-agent.git",
-    "ref": "HEAD",
-    "rev": "1a7d4395ec9550b52066669b0e84d202f5625467",
-    "narHash": "sha256-MaxnhUhkvLImXogIEsbUQTh4gGt0mq1g7BcE4srmpNI=",
-    "lastModified": 1796609839
+    "rev": "c4f105d22c60281f85e7216cebaa02a5e87dd6d7",
+    "narHash": "sha256-N7XkU95H/JrHk9S2lSTLhXFYAfSGQJrTyXiuZWdvm8M=",
+    "lastModified": 1796659217
   },
   "hjem": {
     "type": "git",
@@ -128,16 +109,6 @@
     "rev": "69c7f74b872aae4f360bdd0050106e0fddfed7aa",
     "narHash": "sha256-Yb47Gb1KlSGsedQuAqdDz/NNr9goz9PI+uCBDybN9Cs=",
     "lastModified": 1794657966
-  },
-  "little-arms": {
-    "type": "git",
-    "url": "https://github.com/ryanrhughes/little-arms.git",
-    "ref": "refs/tags/v0.1.2",
-    "rev": "fff778202729f593cb509c20097704d6d412c034",
-    "narHash": "sha256-xsLlZ+pHGilJQFKrxvnKauh+zHMgy2gVDmw5i6E2O1M=",
-    "lastModified": 1795992618,
-    "tag": "v0.1.2",
-    "version": "0.1.2"
   },
   "nixos-core": {
     "type": "git",
@@ -164,33 +135,33 @@
   },
   "rex": {
     "type": "tarball",
-    "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.0.2-snapshot.3043.tar.gz",
-    "narHash": "sha256-ThDJM/2uAe6utb4ik9K8uJFqkhwX/tVCk1r+u4300Oo=",
-    "lastModified": 1796580868
+    "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.0.2-snapshot.3081.tar.gz",
+    "narHash": "sha256-9GeUbUN1qlgY+wAe/iUeZG51pPDvzmdm6//7/PdfTuw=",
+    "lastModified": 1796693651
   },
   "rummage": {
     "type": "git",
     "url": "https://github.com/barrulus/rummage.git",
     "ref": "HEAD",
-    "rev": "652dcfccc1ecb8908147dcccc6aab2f287b75a6b",
-    "narHash": "sha256-jXgnC/+lp7BmuvLxeYJo39pz3uc5lwr5PPD8QcEh8f4=",
-    "lastModified": 1796595410
+    "rev": "ec7fb2de78457c4708f3542138982ddbfa00b8a1",
+    "narHash": "sha256-c/mjE4+MQ4HWDYXwhcHn6dr7ZKPFs660uw7ums98/D0=",
+    "lastModified": 1796646268
   },
   "rust-overlay": {
     "type": "git",
     "url": "https://github.com/oxalica/rust-overlay.git",
     "ref": "HEAD",
-    "rev": "3634862b2b099c01fad1fad1be7896458f22a279",
-    "narHash": "sha256-6bXEjVZ9ZLtXiCQEyTBYIllCpCq3DokJT1bHLCYoWbw=",
-    "lastModified": 1796551691
+    "rev": "d1fd66043cfadc7c1ab50a42772ca4db7a4aa2c0",
+    "narHash": "sha256-xqmqQpn59SI0rEhMilFce3E66eqO1F4sJ2bLVlA5X0I=",
+    "lastModified": 1796642130
   },
   "sops-nix": {
     "type": "git",
     "url": "https://github.com/mic92/sops-nix.git",
     "ref": "HEAD",
-    "rev": "d797e27c9d03344ffafabb8552549441517b04df",
-    "narHash": "sha256-iTiR9jR4eQz71CPCpaVSbSRzKqRfwcEDDriQ+GNHLio=",
-    "lastModified": 1796303628
+    "rev": "c60841d57ffe90c58b845298e873b63cca15afdd",
+    "narHash": "sha256-FvrkC+tXHYwaAMUzBfKDwbQIvxBHfwhRmUEOt8Tr8gc=",
+    "lastModified": 1796436265
   },
   "tack": {
     "type": "git",

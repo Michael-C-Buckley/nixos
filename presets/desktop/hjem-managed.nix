@@ -2,13 +2,11 @@
 # session services that a home on another distribution gets from it instead
 {
   config,
-  inputs,
   lib,
   pkgs,
   ...
 }:
 let
-  inherit (pkgs.stdenv.hostPlatform) system;
   on = lib.mkDefault true;
 in
 {
@@ -26,7 +24,6 @@ in
     packages = [
       # Local Overlay
       pkgs.localGram
-      inputs.hermes.packages.${system}.desktop
     ];
   };
 }

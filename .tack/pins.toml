@@ -24,28 +24,15 @@ nixos-core.url = "gh:manic-systems/nixos-core"
 sops-nix.url = "gh:mic92/sops-nix"
 agent-sandbox.url = "gh:archie-judd/agent-sandbox.nix"
 rummage.url = "gh:barrulus/rummage"
+oxwc.url = "gh:tonybanters/oxwc"
+rex.url = "https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz"
+
+# Common items to ensure follows
 rust-overlay.url = "gh:oxalica/rust-overlay"
 crane.url = "gh:ipetkov/crane"
-oxwc.url = "gh:tonybanters/oxwc"
-beer.url = "git+https://git.notashelf.dev/notashelf/beer.git"
-rex.url = "https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz"
 
 # Tack patch to support my git credential helper
 tack.url = "mine:tack"
-
-# This one is rather thick with or without the follow
-# It does also break quite easily if following, and the
-# same space difference is not worth it to me versus
-# the maintenance overhead, for this one
-[inputs.hermes]
-url = "gh:NousResearch/hermes-agent"
-exclude_follow = ["nixpkgs"]
-
-# Source only, tracking release tags
-[inputs.little-arms]
-url = "gh:ryanrhughes/little-arms"
-type = "fetch"
-tag = "v{version}"
 
 # Zsh Plugins I use
 [inputs.zsh-git-tab]
@@ -78,7 +65,6 @@ comview-x86_64-linux.url = "comview:linux_amd64"
 #[inputs.tack]
 #tack-aarch64-linux.url = "tack:arm64"
 #tack-x86_64-linux.url = "tack:amd64"
-
 
 [tack]
 recomposable = true

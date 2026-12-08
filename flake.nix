@@ -91,7 +91,6 @@
             config.allowUnfree = true;
             overlays = [
               packageOverlay
-              inputs.hermes.overlays.default
             ];
           };
         in
