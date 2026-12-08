@@ -41,13 +41,14 @@ Tack, and Nix can use it. Pushes use your regular SSH configuration.
 
 Register a read-only deploy key per repository. Put the private key at
 `~/.ssh/deploy-keys/owner/repo` using lowercase names and no `.git` suffix. The
-launcher uses that file with the agent disabled if it can load the key without
-a passphrase. OpenSSH can use the matching agent key with an encrypted private
-key or a public key at `owner/repo.pub`. A public key file alone selects the
-deploy identity only while the corresponding private key is loaded in the
-agent. Fetches without a private key file or a matching agent key use your
-regular SSH configuration. When the launcher selects a deploy key, OpenSSH
-tries only that identity. Every repository uses the same `github.com` hostname.
+launcher tries the private key with the agent disabled. OpenSSH may prompt for
+its passphrase. If the private key is missing, unreadable, or refused during SSH
+authentication, the launcher checks the agent for a key matching
+`owner/repo.pub` and tries that identity first. Without a `.pub` file, OpenSSH
+can match an agent key using the public half of the private key file. If there
+is no match or GitHub refuses it, the launcher falls back to your regular SSH
+configuration and its agent settings. Host verification failures and errors
+from the remote Git command end the fetch.
 The launcher requires a trusted GitHub host key in `known_hosts`. [GitHub deploy keys](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/managing-deploy-keys)
 
 For a Git remote, use `git@github.com:owner/repo.git` or

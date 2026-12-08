@@ -49,18 +49,39 @@ agent_has_identity() {
 	return 1
 }
 
-if identity=$(deploy_identity "$@"); then
-	agent_options=()
-	if [[ ! -f $identity ]]; then
-		identity=$identity.pub
-		agent_has_identity "$identity" || exec "$ssh_client" "$@"
-	elif "${git_deploy_ssh_keygen:-ssh-keygen}" -y -P '' -f "$identity" </dev/null >/dev/null 2>&1; then
-		# Prefer a private key that can be used directly without a passphrase.
-		agent_options=(-o IdentityAgent=none)
+# Keep Git's stdin, stdout and remote stderr connected throughout the fetch.
+# -E captures only local SSH diagnostics, so remote output cannot trigger a retry.
+try_identity() {
+	local status diagnostic
+	if "$ssh_client" -E "$ssh_log" -F /dev/null -o StrictHostKeyChecking=yes \
+		-o IdentitiesOnly=yes -o IdentityFile=none -o PreferredAuthentications=publickey "$@"; then
+		status=0
+	else
+		status=$?
 	fi
-	# Isolate the chosen identity from other IdentityFiles and shared
-	# connections. The default known_hosts files still verify the server.
-	exec "$ssh_client" -F /dev/null -o StrictHostKeyChecking=yes -o IdentitiesOnly=yes \
-		-o IdentityFile=none "${agent_options[@]}" -i "$identity" "$@"
+	cat "$ssh_log" >&2
+	[[ $status == 255 ]] || exit "$status"
+	diagnostic=$(tail -n 1 "$ssh_log")
+	diagnostic=${diagnostic%$'\r'}
+	[[ ${diagnostic,,} == *"@github.com: permission denied ("*")." ]] || exit "$status"
+	: >"$ssh_log"
+}
+
+if identity=$(deploy_identity "$@"); then
+	ssh_log=$(mktemp)
+	trap 'rm -f -- "$ssh_log"' EXIT
+	if [[ -f $identity && -r $identity ]]; then
+		try_identity -o IdentityAgent=none -i "$identity" "$@"
+	fi
+	if [[ -f $identity.pub && -r $identity.pub ]]; then
+		if agent_has_identity "$identity.pub"; then
+			try_identity -i "$identity.pub" "$@"
+		fi
+	elif [[ -f $identity && -r $identity && -n ${SSH_AUTH_SOCK:-} ]]; then
+		# OpenSSH can identify an agent key from the private file's public half.
+		try_identity -o BatchMode=yes -i "$identity" "$@"
+	fi
+	rm -f -- "$ssh_log"
+	trap - EXIT
 fi
 exec "$ssh_client" "$@"
