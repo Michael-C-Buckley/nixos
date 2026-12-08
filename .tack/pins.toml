@@ -33,9 +33,6 @@ rex.url = "https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz"
 rust-overlay.url = "gh:oxalica/rust-overlay"
 crane.url = "gh:ipetkov/crane"
 
-# Tack patch to support my git credential helper
-#tack.url = "mine:tack"
-
 # Zsh Plugins I use
 [inputs.zsh-git-tab]
 url = "mine:zsh-git-tab"
@@ -58,15 +55,6 @@ tag = "v{version}"
 comview-aarch64-darwin.url = "comview:darwin_arm64"
 comview-aarch64-linux.url = "comview:linux_arm64"
 comview-x86_64-linux.url = "comview:linux_amd64"
-
-#[groups.tack]
-#type = "fixed"
-#unpack = "file"
-#tag = "v{version}"
-
-#[inputs.tack]
-tack-aarch64-linux.url = "tack:arm64"
-tack-x86_64-linux.url = "tack:amd64"
 
 [tack]
 recomposable = true

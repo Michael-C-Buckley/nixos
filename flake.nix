@@ -102,9 +102,6 @@
             localPackages.forPkgs pkgs
             // lib.optionalAttrs (system == "x86_64-linux") {
               finix-vm = self.nixosConfigurations.finix-vm.config.system.build.vm;
-            }
-            // {
-              tack = inputs.tack.packages.${system}.tack;
             };
         };
     };
