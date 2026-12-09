@@ -13,6 +13,7 @@
       "console=ttyS0,115200n8"
     ];
 
-    systemd.services."serial-getty@ttyS0".enable = true;
+    # Skip the pretty for these as it can mess with the serial consoles
+    services.bootvine.enable = false;
   };
 }

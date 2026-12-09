@@ -10,7 +10,10 @@
         extraConfig = "Defaults lecture=never";
       };
       pam = {
-        rssh.enable = true;
+        rssh = {
+          enable = true;
+          settings.cue = lib.mkDefault true;
+        };
         services.sudo.rssh = true;
       };
     };

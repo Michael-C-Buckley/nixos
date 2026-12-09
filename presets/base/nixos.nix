@@ -32,7 +32,7 @@
     networking.nftables.enable = lib.mkDefault true;
     services = {
       openssh.enable = lib.mkDefault true;
-      bootvine.enable = true;
+      bootvine.enable = lib.mkDefault true;
       gnome.gcr-ssh-agent.enable = false;
       chrony.enable = true;
       timesyncd.enable = false;
