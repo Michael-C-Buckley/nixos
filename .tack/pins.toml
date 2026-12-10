@@ -54,5 +54,11 @@ comview-aarch64-darwin.url = "comview:darwin_arm64"
 comview-aarch64-linux.url = "comview:linux_arm64"
 comview-x86_64-linux.url = "comview:linux_amd64"
 
+[inputs.lamina]
+url = "gh:iynaix/lamina"
+
+[inputs.lamina.follows]
+nixpkgs = "nixpkgs"
+
 [tack]
 recomposable = true

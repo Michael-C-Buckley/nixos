@@ -1,15 +1,14 @@
 # Each host directory holds its nixos.nix entry point.
 #
-# Every host gets every feature, preset and user module through `default`,
-# and turns on what it needs with options.
+# Lamina composes migrated features alongside the legacy modules.
 {
   self,
   inputs,
-  nixosModules,
+  legacyHostModule,
+  featureFiles,
   ...
 }:
 let
-  specialArgs = { inherit inputs; };
   system = "x86_64-linux";
   mkNixosHost =
     hostname:
@@ -17,21 +16,29 @@ let
       modules ? [ ],
       dir ? hostname,
     }:
-    inputs.nixpkgs.lib.nixosSystem {
-      pkgs = self.legacyPackages.${system};
-      inherit specialArgs;
-      modules = [
-        nixosModules.default
-        (./. + "/${dir}/nixos.nix")
-        {
-          networking.hostName = hostname;
-          custom.users = {
-            michael.enable = true;
-            shawn.enable = true;
-          };
-        }
-      ]
-      ++ modules;
+    inputs.lamina.lib.mkHost hostname {
+      inherit system;
+      specialArgs = { inherit inputs; };
+      modules = featureFiles;
+      nixosSystem =
+        laminaArgs:
+        inputs.nixpkgs.lib.nixosSystem {
+          inherit (laminaArgs) specialArgs;
+          pkgs = self.legacyPackages.${system};
+          modules = [
+            legacyHostModule
+            (./. + "/${dir}/nixos.nix")
+            {
+              networking.hostName = hostname;
+              custom.users = {
+                michael.enable = true;
+                shawn.enable = true;
+              };
+            }
+          ]
+          ++ laminaArgs.modules
+          ++ modules;
+        };
     };
 in
 builtins.mapAttrs mkNixosHost {

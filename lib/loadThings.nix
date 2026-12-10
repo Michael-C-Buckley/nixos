@@ -1,6 +1,7 @@
 # Collect a directory of things into the attrsets this flake exports.
 #
 # Each <thing>/ directory may hold:
+#   feature.nix → Lamina entry point for host composition and packages
 #   nixos.nix   → nixosModules.<thing>
 #   system.nix  → nixosModules.<thing> when nixos.nix is absent
 #   hjem.nix    → hjemModules.<thing>
@@ -22,14 +23,19 @@ let
 
   things =
     builtins.readDir root
-    |> lib.filterAttrs (name: type: type == "directory" && !lib.hasPrefix "_" name);
+    |> lib.filterAttrs (name: type: type == "directory" && !lib.hasPrefix "_" name)
+    |> lib.mapAttrs (name: _: builtins.readDir (root + "/${name}"));
+  featureFiles =
+    things
+    |> lib.filterAttrs (_: files: files."feature.nix" or null == "regular")
+    |> lib.mapAttrs (name: _: root + "/${name}/feature.nix");
 
   # Every exported file as { kind, name, path }
   entries =
     things
     |> lib.mapAttrsToList (
-      thing: _:
-      builtins.readDir (root + "/${thing}")
+      thing: files:
+      files
       |> lib.filterAttrs (file: type: type == "regular" && builtins.match pattern file != null)
       |> lib.mapAttrsToList (
         file: _:
@@ -38,6 +44,7 @@ let
           variant = builtins.elemAt match 1;
         in
         {
+          inherit thing;
           kind = builtins.head match;
           name = thing + lib.optionalString (variant != null) variant;
           path = root + "/${thing}/${file}";
@@ -47,16 +54,22 @@ let
     |> lib.concatLists;
 
   collect =
-    kind:
-    entries
+    files: kind:
+    files
     |> lib.filter (entry: entry.kind == kind)
     |> map (entry: lib.nameValuePair entry.name entry.path)
     |> lib.listToAttrs;
+
+  index = files: {
+    nixosModules = collect files "system" // collect files "nixos";
+    hjemModules = collect files "hjem";
+    packages = collect files "package";
+  };
 in
-{
-  nixosModules = collect "system" // collect "nixos";
-  hjemModules = collect "hjem";
-  packages = collect "package";
+index entries
+// {
+  inherit featureFiles;
+  legacy = index (lib.filter (entry: !(featureFiles ? ${entry.thing})) entries);
   configPaths =
     things
     |> lib.filterAttrs (thing: _: builtins.pathExists (root + "/${thing}/config"))

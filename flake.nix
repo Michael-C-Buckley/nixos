@@ -9,6 +9,7 @@
       systems = args.systemOverrides or (import ./systems.nix);
       loadThings = import ./lib/loadThings.nix { inherit lib; };
       features = loadThings ./features;
+      featureFiles = builtins.attrValues features.featureFiles;
       presets = loadThings ./presets;
       users = loadThings ./users;
       # Features at the top level, presets and users in their own namespaces
@@ -33,21 +34,27 @@
           ];
         };
       };
+      legacyHostModule = {
+        imports = allOf "nixosModules" [
+          features.legacy
+          presets
+          users
+        ];
+        hjem.extraModules = allOf "hjemModules" [
+          features.legacy
+          presets
+        ];
+      };
       nixosModules = modulesOf "nixosModules" // {
         default = {
           _file = "${toString ./flake.nix}#nixosModules.default";
-          imports = allOf "nixosModules" [
-            features
-            presets
-            users
-          ];
-          hjem.extraModules = [ hjemModules.default ];
+          imports = [ legacyHostModule ] ++ map (file: (import file).config or { }) featureFiles;
         };
       };
       inherit (features) configPaths;
       localPackages = import ./lib/packages.nix {
-        inherit lib inputs;
-        inherit (features) packages;
+        inherit lib inputs featureFiles;
+        inherit (features.legacy) packages;
       };
       packageOverlay = lib.composeManyExtensions [
         localPackages.overlay
@@ -76,7 +83,8 @@
         inherit
           self
           inputs
-          nixosModules
+          legacyHostModule
+          featureFiles
           ;
       };
       overlays.default = packageOverlay;

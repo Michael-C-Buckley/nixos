@@ -8,6 +8,7 @@
     "fast-abbr-highlighting": "git+https://github.com/5A6F65/fast-abbr-highlighting.git",
     "helium": "git+https://github.com/amaanq/helium-flake.git",
     "hjem": "git+https://github.com/feel-co/hjem.git",
+    "lamina": "git+https://github.com/iynaix/lamina.git",
     "lanzaboote": "git+https://github.com/nix-community/lanzaboote.git",
     "nixos-core": "git+https://github.com/manic-systems/nixos-core.git",
     "nixpkgs": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst",
@@ -82,6 +83,14 @@
     "rev": "1b32026163d76a9a4c7825aaf0f1a350babb21d3",
     "narHash": "sha256-Mg1C5oy6BBuDm9rPtVSLp0MtwaAvqhRV6kK5SMXQ1MU=",
     "lastModified": 1796609731
+  },
+  "lamina": {
+    "type": "git",
+    "url": "https://github.com/iynaix/lamina.git",
+    "ref": "HEAD",
+    "rev": "3e6820f0f42a5cc96ea7fa7474ea2c9e92c926a8",
+    "narHash": "sha256-qG5XCSDuiLf4AzgrJ890aayWwVe92tPds9QN6FADnAU=",
+    "lastModified": 1788571747
   },
   "lanzaboote": {
     "type": "git",

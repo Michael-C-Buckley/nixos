@@ -9,6 +9,13 @@ Invariably, I'll continue that trend as each iteration lets me experiments.
 
 ## Major Frameworks
 
+### [Lamina](https://github.com/iynaix/lamina)
+
+This is a project about the composing output from modules that drew some inspiration from
+Flake-Parts and Dendritic patterns without the extra bulk or boilerplate.
+
+I'm using it as intended to compose just tags for hosts.
+
 ### Native Wrappers
 
 I do use `pkgs.symlinkJoin` on occasion for wrapping my own packages.
@@ -46,8 +53,8 @@ Everything is grouped by the thing it configures rather than by module type.
 - `presets/`: compositions of features, laid out the same way
 - `users/`: per-user modules, laid out the same way
 - `hosts/`: one directory per machine, with `nixos.nix` as its entry point.
-  Every module is imported, and hosts turn on presets and
-  features through options; see
-  [features/README.md](features/README.md#options)
+  Hosts turn on shared presets and features through
+  [options](features/README.md#options). Lamina loads shared features from
+  `features/<name>/feature.nix`. Each host imports its own hardware and services.
 - `lib/`: the loader that turns these directories into flake outputs, and the
   package overlay

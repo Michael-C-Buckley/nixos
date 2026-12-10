@@ -8,6 +8,7 @@ module refers to its own files with a short relative path.
 
 | File | Exported as |
 | --------------------- | ------------------------------------------------------------- |
+| `feature.nix` | Lamina entry point for the feature's NixOS configuration and flake packages |
 | `nixos.nix` | `nixosModules.<name>` |
 | `system.nix` | `nixosModules.<name>` when `nixos.nix` is absent |
 | `hjem.nix` | `hjemModules.<name>` |
@@ -20,15 +21,21 @@ module refers to its own files with a short relative path.
 same conventions and are exported under `presets.<name>` and `users.<name>`,
 e.g. `hjemModules.presets.desktop`.
 
+For a migrated feature, `feature.nix` imports the NixOS module, registers
+the home module through `hjem.extraModules`, and defines its packages.
+Cursor uses this pattern. Its `nixos.nix` and `hjem.nix` also provide the
+individual flake exports for consumers that import just one module.
+
 A `nixos.nix` that uses its sibling `system.nix` imports it explicitly.
 Packages are called with the final package set plus `inputs`, so one package
 can take another, such as `localGit`.
 
 ## Options
 
-`nixosModules.default` imports every feature, preset and user module, and adds
-`hjemModules.default` to every Hjem home. That module imports every feature
-and preset Hjem module. Hosts get these through `hosts/default.nix`.
+`nixosModules.default` includes every feature, preset and user module, along
+with the feature and preset Hjem modules. `hjemModules.default` exposes the
+same home modules for standalone use. Hosts compose the shared features
+through Lamina in `hosts/default.nix`.
 A module does nothing until its gate is on, so hosts and presets set options
 instead of importing paths.
 
