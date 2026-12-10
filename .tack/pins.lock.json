@@ -18,8 +18,6 @@
     "rummage": "git+https://github.com/barrulus/rummage.git",
     "rust-overlay": "git+https://github.com/oxalica/rust-overlay.git",
     "sops-nix": "git+https://github.com/mic92/sops-nix.git",
-    "tack-aarch64-linux": "https://github.com/manic-systems/tack/releases/download/{tag}/tack-linux-arm64",
-    "tack-x86_64-linux": "https://github.com/manic-systems/tack/releases/download/{tag}/tack-linux-amd64",
     "zsh-git-tab": "git+https://github.com/michael-c-buckley/zsh-git-tab.git",
     "zsh-transient-prompt": "git+https://github.com/olets/zsh-transient-prompt.git"
   },
@@ -83,17 +81,17 @@
     "type": "git",
     "url": "https://github.com/finix-community/finix.git",
     "ref": "HEAD",
-    "rev": "0650c9446d55b36a52e762b05810ed3cf6938ff3",
-    "narHash": "sha256-h/PEMhHgOz+CFMgNR11efeOBIe0q74LYCN8V3KvQifs=",
-    "lastModified": 1796421206
+    "rev": "2d3d3ca35e060c4b067808168e082e0613182434",
+    "narHash": "sha256-v5RH+g0SpTIQGRbg92sXOn0QWRARf9gWMadwexXMOYg=",
+    "lastModified": 1796864239
   },
   "helium": {
     "type": "git",
     "url": "https://github.com/amaanq/helium-flake.git",
     "ref": "HEAD",
-    "rev": "c4f105d22c60281f85e7216cebaa02a5e87dd6d7",
-    "narHash": "sha256-N7XkU95H/JrHk9S2lSTLhXFYAfSGQJrTyXiuZWdvm8M=",
-    "lastModified": 1796659217
+    "rev": "1cab9b68441242e32a29826f747f5e79c9b6bdf8",
+    "narHash": "sha256-fonU3Wf/C0FskaMFWG8Q8gPTANEzv6ULoIVxlEQkLKg=",
+    "lastModified": 1796830873
   },
   "hjem": {
     "type": "git",
@@ -121,40 +119,40 @@
   },
   "nixpkgs": {
     "type": "tarball",
-    "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1133805.c555305170f8/nixexprs.tar.zst?lastModified=1796087880&rev=c555305170f8bdcc9d420912c04cdf3d6d61d08c",
-    "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
-    "narHash": "sha256-F5k2iGWFHyuGmoT591I+1h26ZbdInh3jETd62cCn8W4=",
-    "lastModified": 1796087880
+    "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1137158.f13cc2263db2/nixexprs.tar.zst?lastModified=1796541329&rev=f13cc2263db2091fb4650f8029eb334455cbde33",
+    "rev": "f13cc2263db2091fb4650f8029eb334455cbde33",
+    "narHash": "sha256-JrxHJS0a3/yfWFvNxtZHtzHxy4xkAbDoJtRHNwe8sEE=",
+    "lastModified": 1796541329
   },
   "oxwc": {
     "type": "git",
     "url": "https://github.com/tonybanters/oxwc.git",
     "ref": "HEAD",
-    "rev": "56c6abcfeaee9dd9fd7ba0d378557764bb4f050f",
-    "narHash": "sha256-iP7xk3XINaRA0atdmPfnWkk+AIkcw3+oNxdHfj6WnA4=",
-    "lastModified": 1796340041
+    "rev": "5b44fa7aff28213b85b35ba06ddf2a39ed47b4a0",
+    "narHash": "sha256-Q3/TmUbOETS0DACuAhWTRgdKFcyTgrXGDyDaDQ6DzF8=",
+    "lastModified": 1796853964
   },
   "rex": {
     "type": "tarball",
-    "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.0.2-snapshot.3081.tar.gz",
-    "narHash": "sha256-9GeUbUN1qlgY+wAe/iUeZG51pPDvzmdm6//7/PdfTuw=",
-    "lastModified": 1796693651
+    "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.0.2-snapshot.3117.tar.gz",
+    "narHash": "sha256-Wny5ZOjN7vxZ7WN9esP6kwKgQ1Q8/6NVwAueVVrlixE=",
+    "lastModified": 1796879446
   },
   "rummage": {
     "type": "git",
     "url": "https://github.com/barrulus/rummage.git",
     "ref": "HEAD",
-    "rev": "ec7fb2de78457c4708f3542138982ddbfa00b8a1",
-    "narHash": "sha256-c/mjE4+MQ4HWDYXwhcHn6dr7ZKPFs660uw7ums98/D0=",
-    "lastModified": 1796646268
+    "rev": "4a8a012ed330313d31b1bd95838107e5944d8cf2",
+    "narHash": "sha256-WgB3VNFOhKsCkP60RHtr//91v3xxnzCj5z/+MYo/h/E=",
+    "lastModified": 1796894174
   },
   "rust-overlay": {
     "type": "git",
     "url": "https://github.com/oxalica/rust-overlay.git",
     "ref": "HEAD",
-    "rev": "d1fd66043cfadc7c1ab50a42772ca4db7a4aa2c0",
-    "narHash": "sha256-xqmqQpn59SI0rEhMilFce3E66eqO1F4sJ2bLVlA5X0I=",
-    "lastModified": 1796642130
+    "rev": "0e754f122e4ba67a11066ca5e6c469e421a083cc",
+    "narHash": "sha256-YDaJSc5ZB3oIet8ib5qS0VUgVzPXY9R96CQ+pA+VtP0=",
+    "lastModified": 1796826847
   },
   "sops-nix": {
     "type": "git",
@@ -163,22 +161,6 @@
     "rev": "c60841d57ffe90c58b845298e873b63cca15afdd",
     "narHash": "sha256-FvrkC+tXHYwaAMUzBfKDwbQIvxBHfwhRmUEOt8Tr8gc=",
     "lastModified": 1796436265
-  },
-  "tack-aarch64-linux": {
-    "type": "fixed",
-    "url": "https://github.com/manic-systems/tack/releases/download/v2.0.0/tack-linux-arm64",
-    "sha256": "sha256-j/aX2tL6rPFRphhLmcTwffbA45hmsQZhtw+j77nx0bg=",
-    "unpack": "file",
-    "tag": "v2.0.0",
-    "version": "2.0.0"
-  },
-  "tack-x86_64-linux": {
-    "type": "fixed",
-    "url": "https://github.com/manic-systems/tack/releases/download/v2.0.0/tack-linux-amd64",
-    "sha256": "sha256-yv7vsGRsnwYOVlGop8ZdK8EroY2qQoqeW9stsild9NQ=",
-    "unpack": "file",
-    "tag": "v2.0.0",
-    "version": "2.0.0"
   },
   "zsh-git-tab": {
     "type": "git",
