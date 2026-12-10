@@ -1,6 +1,5 @@
 {
   "$declared": {
-    "adios-flake": "git+https://github.com/mic92/adios-flake.git",
     "agent-sandbox": "git+https://github.com/archie-judd/agent-sandbox.nix.git",
     "comview-aarch64-darwin": "https://github.com/rockorager/comview/releases/download/{tag}/comview_{version}_darwin_arm64.tar.gz",
     "comview-aarch64-linux": "https://github.com/rockorager/comview/releases/download/{tag}/comview_{version}_linux_arm64.tar.gz",
@@ -20,14 +19,6 @@
     "sops-nix": "git+https://github.com/mic92/sops-nix.git",
     "zsh-git-tab": "git+https://github.com/michael-c-buckley/zsh-git-tab.git",
     "zsh-transient-prompt": "git+https://github.com/olets/zsh-transient-prompt.git"
-  },
-  "adios-flake": {
-    "type": "git",
-    "url": "https://github.com/mic92/adios-flake.git",
-    "ref": "HEAD",
-    "rev": "8617ee1c4dd5bfad7a3ea5a3aec7cb0dbd82551d",
-    "narHash": "sha256-tPaJU3F4mshoSnp2x5ArlepBNBFniNNOugT7mWIIz5g=",
-    "lastModified": 1793308264
   },
   "agent-sandbox": {
     "type": "git",

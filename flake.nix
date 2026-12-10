@@ -59,50 +59,45 @@
           rex-attach = final.localRexAttach;
         })
       ];
+      # Share one overlaid package set per system across hosts, packages and shells.
+      legacyPackages = lib.genAttrs systems (
+        system:
+        import inputs.nixpkgs {
+          inherit system;
+          config.allowUnfree = true;
+          overlays = [ packageOverlay ];
+        }
+      );
     in
-    inputs.adios-flake.lib.mkFlake {
-      inherit self inputs systems;
-
-      flake = {
-        # Exposed so it is available for any downstreams that use this flake as an input
-        lib.tackInputs = inputs;
+    {
+      # Exposed so it is available for any downstreams that use this flake as an input
+      lib.tackInputs = inputs;
+      inherit
+        configPaths
+        hjemModules
+        nixosModules
+        finixModules
+        legacyPackages
+        ;
+      nixosConfigurations = import ./hosts {
         inherit
-          configPaths
-          hjemModules
+          self
+          inputs
           nixosModules
           finixModules
           ;
-        nixosConfigurations = import ./hosts {
-          inherit
-            self
-            inputs
-            nixosModules
-            finixModules
-            ;
-        };
-        overlays.default = packageOverlay;
       };
+      overlays.default = packageOverlay;
 
-      perSystem =
-        { system, ... }:
-        let
-          pkgs = import inputs.nixpkgs {
-            inherit system;
-            config.allowUnfree = true;
-            overlays = [
-              packageOverlay
-            ];
-          };
-        in
-        {
-          # This instance is reused everywhere so that no other nixpkgs has to be imported or reimported
-          legacyPackages = pkgs;
-          devShells.default = import ./shell.nix { inherit pkgs; };
-          packages =
-            localPackages.forPkgs pkgs
-            // lib.optionalAttrs (system == "x86_64-linux") {
-              finix-vm = self.nixosConfigurations.finix-vm.config.system.build.vm;
-            };
-        };
+      devShells = builtins.mapAttrs (_: pkgs: {
+        default = import ./shell.nix { inherit pkgs; };
+      }) legacyPackages;
+      packages = builtins.mapAttrs (
+        system: pkgs:
+        localPackages.forPkgs pkgs
+        // lib.optionalAttrs (system == "x86_64-linux") {
+          finix-vm = self.nixosConfigurations.finix-vm.config.system.build.vm;
+        }
+      ) legacyPackages;
     };
 }
