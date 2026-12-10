@@ -12,6 +12,7 @@
       featureFiles = builtins.attrValues features.featureFiles;
       presets = loadThings ./presets;
       users = loadThings ./users;
+      configurationFiles = featureFiles ++ builtins.attrValues presets.featureFiles;
       # Features at the top level, presets and users in their own namespaces
       modulesOf =
         kind:
@@ -34,17 +35,22 @@
           ];
         };
       };
-      presetAndUserModules = {
-        imports = allOf "nixosModules" [
-          presets
-          users
-        ];
-        hjem.extraModules = builtins.attrValues presets.hjemModules;
+      userModules = {
+        imports = builtins.attrValues users.nixosModules;
+        hjem.extraModules = [ hjemModules.default ];
       };
       nixosModules = modulesOf "nixosModules" // {
-        default = {
+        default = args: {
           _file = "${toString ./flake.nix}#nixosModules.default";
-          imports = [ presetAndUserModules ] ++ lib.catAttrs "config" (map import featureFiles);
+          imports = [
+            userModules
+          ]
+          ++ inputs.lamina.lib.mkHost (args.host or "") {
+            tags = args.tags or [ ];
+            system = args.system or "x86_64-linux";
+            modules = configurationFiles;
+            nixosSystem = { modules, ... }: modules;
+          };
         };
       };
       inherit (features) configPaths;
@@ -78,8 +84,8 @@
         inherit
           self
           inputs
-          presetAndUserModules
-          featureFiles
+          userModules
+          configurationFiles
           ;
       };
       overlays.default = packageOverlay;

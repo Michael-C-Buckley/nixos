@@ -1,4 +1,6 @@
 {
+  tags = [ "desktop" ];
+
   packages = { callPackage, ... }: {
     cursor = callPackage ./package.nix { };
   };

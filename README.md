@@ -53,8 +53,8 @@ Everything is grouped by the thing it configures rather than by module type.
 - `presets/`: compositions of features, laid out the same way
 - `users/`: per-user modules, laid out the same way
 - `hosts/`: one directory per machine, with `nixos.nix` as its entry point.
-  Hosts turn on shared presets and features through
-  [options](features/README.md#options). Lamina loads shared features from
-  `features/<name>/feature.nix`. Each host imports its own hardware and services.
+  Lamina selects shared features and NixOS presets by
+  [host role](features/README.md#options). Each host imports its own hardware
+  and services.
 - `lib/`: the loader that turns these directories into flake outputs, and the
   package overlay

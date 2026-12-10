@@ -1,4 +1,4 @@
-{
+args@{
   config,
   pkgs,
   lib,
@@ -63,7 +63,7 @@ in
       imports = [ ./hjem.nix ];
       custom.presets = {
         base.enable = lib.mkDefault true;
-        desktop-managed.enable = lib.mkDefault config.custom.presets.desktop.enable;
+        desktop-managed.enable = lib.mkDefault (lib.elem "desktop" (args.tags or [ ]));
       };
     };
 
@@ -80,7 +80,7 @@ in
       ]
       ++ lib.optional config.virtualisation.libvirtd.enable "libvirtd"
       ++ lib.optional config.virtualisation.docker.enable "docker"
-      ++ lib.optional config.custom.containerlab.enable "clab_admins"
+      ++ lib.optional (lib.elem pkgs.containerlab config.environment.systemPackages) "clab_admins"
       ++ lib.optional config.security.tpm2.enable "tss";
       isNormalUser = true;
     };

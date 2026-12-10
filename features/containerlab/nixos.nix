@@ -1,17 +1,12 @@
 {
-  config,
-  lib,
   pkgs,
   ...
 }:
 {
-  options.custom.containerlab.enable = lib.mkEnableOption "containerlab on Docker";
+  environment.systemPackages = with pkgs; [
+    containerlab
+  ];
 
-  config = lib.mkIf config.custom.containerlab.enable {
-    environment.systemPackages = with pkgs; [
-      containerlab
-    ];
+  virtualisation.docker.enable = true;
 
-    virtualisation.docker.enable = true;
-  };
 }

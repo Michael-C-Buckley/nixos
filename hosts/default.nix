@@ -4,8 +4,8 @@
 {
   self,
   inputs,
-  presetAndUserModules,
-  featureFiles,
+  userModules,
+  configurationFiles,
   ...
 }:
 let
@@ -20,14 +20,14 @@ let
     inputs.lamina.lib.mkHost hostname {
       inherit system tags;
       specialArgs = { inherit inputs; };
-      modules = featureFiles;
+      modules = configurationFiles;
       nixosSystem =
         laminaArgs:
         inputs.nixpkgs.lib.nixosSystem {
           inherit (laminaArgs) specialArgs;
           pkgs = self.legacyPackages.${system};
           modules = [
-            presetAndUserModules
+            userModules
             (./. + "/${dir}/nixos.nix")
             {
               networking.hostName = hostname;
@@ -43,11 +43,26 @@ let
     };
 in
 builtins.mapAttrs mkNixosHost {
-  x570.tags = [ "desktop" ];
+  x570.tags = [
+    "base"
+    "metal"
+    "desktop"
+  ];
   t14 = {
     dir = "t14g5";
-    tags = [ "desktop" ];
+    tags = [
+      "base"
+      "metal"
+      "desktop"
+    ];
   };
-  b550.tags = [ "server" ];
-  tungsten = { };
+  b550.tags = [
+    "base"
+    "metal"
+    "server"
+  ];
+  tungsten.tags = [
+    "base"
+    "libvirt-machine"
+  ];
 }

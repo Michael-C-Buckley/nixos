@@ -4,5 +4,4 @@
     ./network.nix
   ];
 
-  custom.presets.server.enable = true;
 }

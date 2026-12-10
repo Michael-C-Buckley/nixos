@@ -7,7 +7,6 @@
     ./night-led/nixos.nix
   ];
 
-  custom.presets.desktop.enable = true;
   custom.rex.users = [ "michael" ];
 
   hjem.users.michael = {

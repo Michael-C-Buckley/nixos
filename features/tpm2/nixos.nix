@@ -1,7 +1,7 @@
 let
   socket = "/run/ssh-tpm-agent.sock";
 in
-{
+args@{
   config,
   lib,
   pkgs,
@@ -14,6 +14,11 @@ in
   imports = [ (import ./_ssh-host-agent.nix "/etc/ssh") ];
 
   config = lib.mkMerge [
+    (lib.mkIf (lib.elem "desktop" (args.tags or [ ])) {
+      security.tpm2.enable = lib.mkDefault true;
+      services.ssh-host-tpm-agent.enable = false;
+    })
+
     (lib.mkIf config.security.tpm2.enable {
       environment.systemPackages = with pkgs; [
         ssh-tpm-agent

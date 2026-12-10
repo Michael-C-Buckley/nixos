@@ -16,7 +16,7 @@
       ]
       ++ lib.optional config.virtualisation.libvirtd.enable "libvirtd"
       ++ lib.optional config.virtualisation.docker.enable "docker"
-      ++ lib.optional config.custom.containerlab.enable "clab_admins"
+      ++ lib.optional (lib.elem pkgs.containerlab config.environment.systemPackages) "clab_admins"
       ++ lib.optional config.security.tpm2.enable "tss";
       isNormalUser = true;
       openssh.authorizedKeys.keys = [ ];
