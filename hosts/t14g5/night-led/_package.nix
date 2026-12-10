@@ -1,6 +1,4 @@
-# Status LEDs off from 20:00 to 08:00, shared by T14g5's NixOS timer and Finix
-# service. `apply` sets the current period; `watch` reapplies only when the
-# period changes, including after suspend.
+# Set the status LEDs to match the current day or night period.
 {
   coreutils,
   lib,
@@ -42,19 +40,8 @@ in
 
       case "''${1:-apply}" in
         apply) apply "$(period)" ;;
-        watch)
-          last=""
-          while :; do
-            current=$(period)
-            if [[ "$current" != "$last" ]]; then
-              apply "$current"
-              last=$current
-            fi
-            sleep 60
-          done
-          ;;
         *)
-          echo "usage: night-led [apply|watch]" >&2
+          echo "usage: night-led [apply]" >&2
           exit 2
           ;;
       esac

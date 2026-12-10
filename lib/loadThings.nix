@@ -2,8 +2,7 @@
 #
 # Each <thing>/ directory may hold:
 #   nixos.nix   → nixosModules.<thing>
-#   finix.nix   → finixModules.<thing>
-#   system.nix  → nixosModules/finixModules.<thing> when the OS-specific file is absent
+#   system.nix  → nixosModules.<thing> when nixos.nix is absent
 #   hjem.nix    → hjemModules.<thing>
 #   package.nix → packages.<thing>
 #   config/     → configPaths.<thing>, raw dotfiles without Nix
@@ -15,7 +14,6 @@ root:
 let
   kinds = [
     "nixos"
-    "finix"
     "system"
     "hjem"
     "package"
@@ -57,7 +55,6 @@ let
 in
 {
   nixosModules = collect "system" // collect "nixos";
-  finixModules = collect "system" // collect "finix";
   hjemModules = collect "hjem";
   packages = collect "package";
   configPaths =

@@ -1,4 +1,4 @@
-# Shared multi-boot disk which has nixos, finix, and debian
+# Storage layout for the Debian installation on T14g5.
 {
   systemUUID = "7f3b175a-eef0-47aa-9ddf-aa9b387d2edd";
   luksUUID = "71a0b8e0-efe1-4471-849a-4abe3edeafb9";

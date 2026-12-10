@@ -81,16 +81,6 @@ in
     "/home" = btrfs "nixos-home";
     "/var" = btrfs "nixos-var";
 
-    # The inactive installation supplies substitutes, including its store DB.
-    "/var/lib/machines/finix/nix" = {
-      inherit (btrfs "finix-nix") device fsType;
-      options = (btrfs "finix-nix").options ++ [
-        "ro"
-        "nodev"
-        "nosuid"
-      ];
-    };
-
     # Shared keys I use for the multiboot host
     "/var/lib/sbctl/keys" = btrfs "sbctl-keys";
     "/home/michael/.config/keys" = btrfs "user-keys";

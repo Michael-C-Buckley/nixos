@@ -29,7 +29,7 @@ in
           lanzaboote = {
             pkiBundle = "/var/lib/sbctl";
             configurationLimit = 3;
-            # Group NixOS generations under its distro name, after Finix.
+            # Group NixOS generations under their distro name.
             sortKey = latest.generationSortKey cfg;
           };
         };

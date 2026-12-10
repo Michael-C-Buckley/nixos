@@ -1,5 +1,4 @@
-# Shared by the NixOS and Finix Lanzaboote modules: a "latest" boot menu entry
-# per installation, with that installation's generations sorted below it.
+# A "latest" boot menu entry with individual generations sorted below it.
 {
   lib,
   pkgs,

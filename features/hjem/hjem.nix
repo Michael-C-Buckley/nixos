@@ -32,7 +32,7 @@
       useSystemd = lib.mkOption {
         type = lib.types.bool;
         default = pkgs.stdenv.hostPlatform.isLinux;
-        description = "Whether the home has a systemd user manager. Disabled on Finix.";
+        description = "Whether the home has a systemd user manager.";
       };
     };
   };

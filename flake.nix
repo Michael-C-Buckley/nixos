@@ -33,20 +33,16 @@
           ];
         };
       };
-      systemDefault = kind: {
-        _file = "${toString ./flake.nix}#${kind}.default";
-        imports = allOf kind [
-          features
-          presets
-          users
-        ];
-        hjem.extraModules = [ hjemModules.default ];
-      };
       nixosModules = modulesOf "nixosModules" // {
-        default = systemDefault "nixosModules";
-      };
-      finixModules = modulesOf "finixModules" // {
-        default = systemDefault "finixModules";
+        default = {
+          _file = "${toString ./flake.nix}#nixosModules.default";
+          imports = allOf "nixosModules" [
+            features
+            presets
+            users
+          ];
+          hjem.extraModules = [ hjemModules.default ];
+        };
       };
       inherit (features) configPaths;
       localPackages = import ./lib/packages.nix {
@@ -74,7 +70,6 @@
         configPaths
         hjemModules
         nixosModules
-        finixModules
         legacyPackages
         ;
       nixosConfigurations = import ./hosts {
@@ -82,7 +77,6 @@
           self
           inputs
           nixosModules
-          finixModules
           ;
       };
       overlays.default = packageOverlay;
@@ -91,13 +85,10 @@
         default = import ./shell.nix { inherit pkgs; };
       }) legacyPackages;
       packages = builtins.mapAttrs (
-        system: pkgs:
+        _: pkgs:
         localPackages.forPkgs pkgs
         // lib.optionalAttrs (lib.meta.availableOn pkgs.stdenv.hostPlatform pkgs.age-1_3_2) {
           inherit (pkgs) age-1_3_2 age-plugin-tpm;
-        }
-        // lib.optionalAttrs (system == "x86_64-linux") {
-          finix-vm = self.nixosConfigurations.finix-vm.config.system.build.vm;
         }
       ) legacyPackages;
     };

@@ -29,7 +29,7 @@ in
     assertions = [
       {
         assertion = cfg.systemd.enable -> config.environment.useSystemd;
-        message = "Noctalia's systemd service requires a systemd user manager; use Hyprland execOnce on Finix.";
+        message = "Noctalia's systemd service requires a systemd user manager.";
       }
     ];
     packages = lib.optional (cfg.package != null) cfg.package;

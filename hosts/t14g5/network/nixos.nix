@@ -1,6 +1,6 @@
 {
   # NetworkManager is the common network stack across T14g5's installations
-  # (NixOS, Finix, Debian, Gentoo). Its defaults (DHCPv4/DHCPv6/RA everywhere,
+  # (NixOS, Debian, Gentoo). Its defaults (DHCPv4/DHCPv6/RA everywhere,
   # route metric 100 for Ethernet and 600 for Wi-Fi) match the former netplan
   # setup. Connection profiles live on the shared @networkmanager subvolume.
   networking = {

@@ -1,4 +1,3 @@
-{ lib, ... }:
 {
   imports = [
     ./_boot.nix
@@ -34,17 +33,4 @@
     enable = true;
     enableSSHSupport = true;
   };
-
-  nix.settings = {
-    experimental-features = lib.mkAfter [ "read-only-local-store" ];
-    # Trust only the other local installation's unsigned builds for now.
-    extra-substituters = [
-      "local?root=/var/lib/machines/finix&read-only=true&trusted=true&priority=10"
-    ];
-    always-allow-substitutes = true;
-  };
-
-  systemd.services.nix-daemon.unitConfig.RequiresMountsFor = [
-    "/var/lib/machines/finix/nix"
-  ];
 }

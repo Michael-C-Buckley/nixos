@@ -1,4 +1,4 @@
-# Session utilities installed system-wide on both NixOS and Finix
+# Session utilities installed system-wide by the NixOS module.
 pkgs: with pkgs; [
   hyprland-guiutils
   hyprcursor

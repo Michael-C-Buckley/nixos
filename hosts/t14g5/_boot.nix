@@ -7,12 +7,10 @@
 
     lanzaboote = {
       enable = true;
-      # Both installations mount @sbctl-keys here; do not generate new keys.
+      # Use the existing Secure Boot keys on the shared @sbctl-keys subvolume.
       pkiBundle = "/var/lib/sbctl";
-      # Each installer keeps a "<ns>-latest.conf" entry on the shared ESP
-      # pointing at its current generation; generations sink as z<ns>.
+      # Keep a nixos-latest.conf entry above individual NixOS generations.
       latestEntry.enable = true;
-      # Either installer writes loader.conf on the shared ESP.
       settings = {
         timeout = 10;
         console-mode = "max";

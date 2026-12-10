@@ -6,7 +6,6 @@
     "comview-x86_64-linux": "https://github.com/rockorager/comview/releases/download/{tag}/comview_{version}_linux_amd64.tar.gz",
     "crane": "git+https://github.com/ipetkov/crane.git",
     "fast-abbr-highlighting": "git+https://github.com/5A6F65/fast-abbr-highlighting.git",
-    "finix": "git+https://github.com/finix-community/finix.git",
     "helium": "git+https://github.com/amaanq/helium-flake.git",
     "hjem": "git+https://github.com/feel-co/hjem.git",
     "lanzaboote": "git+https://github.com/nix-community/lanzaboote.git",
@@ -67,14 +66,6 @@
     "rev": "5160a2decb9851768cc746b55d82769424580988",
     "narHash": "sha256-QOgg4DNE7DL+ZP2AsZdeEuFmDQyMKjWiRpcio6Sr1W0=",
     "lastModified": 1765555643
-  },
-  "finix": {
-    "type": "git",
-    "url": "https://github.com/finix-community/finix.git",
-    "ref": "HEAD",
-    "rev": "2d3d3ca35e060c4b067808168e082e0613182434",
-    "narHash": "sha256-v5RH+g0SpTIQGRbg92sXOn0QWRARf9gWMadwexXMOYg=",
-    "lastModified": 1796864239
   },
   "helium": {
     "type": "git",
