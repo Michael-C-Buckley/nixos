@@ -1,10 +1,10 @@
 # Each host directory holds its nixos.nix entry point.
 #
-# Lamina composes migrated features alongside the legacy modules.
+# Lamina composes shared features alongside the presets and users.
 {
   self,
   inputs,
-  legacyHostModule,
+  presetAndUserModules,
   featureFiles,
   ...
 }:
@@ -15,9 +15,10 @@ let
     {
       modules ? [ ],
       dir ? hostname,
+      tags ? [ ],
     }:
     inputs.lamina.lib.mkHost hostname {
-      inherit system;
+      inherit system tags;
       specialArgs = { inherit inputs; };
       modules = featureFiles;
       nixosSystem =
@@ -26,7 +27,7 @@ let
           inherit (laminaArgs) specialArgs;
           pkgs = self.legacyPackages.${system};
           modules = [
-            legacyHostModule
+            presetAndUserModules
             (./. + "/${dir}/nixos.nix")
             {
               networking.hostName = hostname;
@@ -42,8 +43,11 @@ let
     };
 in
 builtins.mapAttrs mkNixosHost {
-  x570 = { };
-  t14.dir = "t14g5";
-  b550 = { };
+  x570.tags = [ "desktop" ];
+  t14 = {
+    dir = "t14g5";
+    tags = [ "desktop" ];
+  };
+  b550.tags = [ "server" ];
   tungsten = { };
 }

@@ -5,7 +5,6 @@
 #   nixos.nix   → nixosModules.<thing>
 #   system.nix  → nixosModules.<thing> when nixos.nix is absent
 #   hjem.nix    → hjemModules.<thing>
-#   package.nix → packages.<thing>
 #   config/     → configPaths.<thing>, raw dotfiles without Nix
 # A file named <kind>-<variant>.nix is exported as <thing>-<variant>, e.g.
 # yubikey/hjem-linux.nix → hjemModules.yubikey-linux. Names starting with _ are
@@ -17,7 +16,6 @@ let
     "nixos"
     "system"
     "hjem"
-    "package"
   ];
   pattern = "(${lib.concatStringsSep "|" kinds})(-[a-z0-9-]+)?\\.nix";
 
@@ -44,7 +42,6 @@ let
           variant = builtins.elemAt match 1;
         in
         {
-          inherit thing;
           kind = builtins.head match;
           name = thing + lib.optionalString (variant != null) variant;
           path = root + "/${thing}/${file}";
@@ -54,22 +51,17 @@ let
     |> lib.concatLists;
 
   collect =
-    files: kind:
-    files
+    kind:
+    entries
     |> lib.filter (entry: entry.kind == kind)
     |> map (entry: lib.nameValuePair entry.name entry.path)
     |> lib.listToAttrs;
 
-  index = files: {
-    nixosModules = collect files "system" // collect files "nixos";
-    hjemModules = collect files "hjem";
-    packages = collect files "package";
-  };
 in
-index entries
-// {
+{
+  nixosModules = collect "system" // collect "nixos";
+  hjemModules = collect "hjem";
   inherit featureFiles;
-  legacy = index (lib.filter (entry: !(featureFiles ? ${entry.thing})) entries);
   configPaths =
     things
     |> lib.filterAttrs (thing: _: builtins.pathExists (root + "/${thing}/config"))

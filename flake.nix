@@ -34,27 +34,22 @@
           ];
         };
       };
-      legacyHostModule = {
+      presetAndUserModules = {
         imports = allOf "nixosModules" [
-          features.legacy
           presets
           users
         ];
-        hjem.extraModules = allOf "hjemModules" [
-          features.legacy
-          presets
-        ];
+        hjem.extraModules = builtins.attrValues presets.hjemModules;
       };
       nixosModules = modulesOf "nixosModules" // {
         default = {
           _file = "${toString ./flake.nix}#nixosModules.default";
-          imports = [ legacyHostModule ] ++ map (file: (import file).config or { }) featureFiles;
+          imports = [ presetAndUserModules ] ++ lib.catAttrs "config" (map import featureFiles);
         };
       };
       inherit (features) configPaths;
       localPackages = import ./lib/packages.nix {
         inherit lib inputs featureFiles;
-        inherit (features.legacy) packages;
       };
       packageOverlay = lib.composeManyExtensions [
         localPackages.overlay
@@ -83,7 +78,7 @@
         inherit
           self
           inputs
-          legacyHostModule
+          presetAndUserModules
           featureFiles
           ;
       };

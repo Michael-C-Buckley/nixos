@@ -1,13 +1,11 @@
-# Every features/<name>/package.nix becomes `pkgs.local<Name>` through the
-# overlay, and a flake package under its plain name. The `local` prefix keeps
-# them distinct from nixpkgs, so they can be more explicitly identified.
+# Feature packages are exposed through the overlay as `pkgs.local<Name>` and
+# through the flake under their declared names.
 #
 # Packages are called from the final package set plus `inputs`, so one can
 # depend on another, e.g. claudebox takes `localGit`.
 {
   lib,
   inputs,
-  packages,
   featureFiles,
 }:
 let
@@ -22,11 +20,10 @@ let
 
   packagesFor =
     pkgs:
-    let
+    inputs.lamina.lib.mkPackages pkgs featureFiles {
+      inherit inputs;
       callPackage = pkgs.newScope { inherit inputs; };
-    in
-    lib.mapAttrs (_: path: callPackage path { }) packages
-    // inputs.lamina.lib.mkPackages pkgs featureFiles { inherit inputs; };
+    };
 in
 {
   overlay =

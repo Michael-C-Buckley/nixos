@@ -20,7 +20,6 @@ in
       mango.enable = on;
 
       # Packages
-      network-tools.enable = on;
       fonts.enable = on;
 
       # Security

@@ -1,6 +1,6 @@
 {
-  packages = { pkgs, ... }: {
-    cursor = pkgs.callPackage ./package.nix { };
+  packages = { callPackage, ... }: {
+    cursor = callPackage ./package.nix { };
   };
 
   config = {

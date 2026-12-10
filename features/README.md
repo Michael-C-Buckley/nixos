@@ -12,7 +12,7 @@ module refers to its own files with a short relative path.
 | `nixos.nix` | `nixosModules.<name>` |
 | `system.nix` | `nixosModules.<name>` when `nixos.nix` is absent |
 | `hjem.nix` | `hjemModules.<name>` |
-| `package.nix` | `packages.<name>`, and `pkgs.local<Name>` through the overlay |
+| `package.nix` | Package recipe called by the feature entry point |
 | `<kind>-<variant>.nix` | `<name>-<variant>`, e.g. `yubikey/hjem-linux.nix` |
 | `config/` | `configPaths.<name>` |
 | `_*.nix` | nothing: private to the directory |
@@ -21,10 +21,11 @@ module refers to its own files with a short relative path.
 same conventions and are exported under `presets.<name>` and `users.<name>`,
 e.g. `hjemModules.presets.desktop`.
 
-For a migrated feature, `feature.nix` imports the NixOS module, registers
-the home module through `hjem.extraModules`, and defines its packages.
-Cursor uses this pattern. Its `nixos.nix` and `hjem.nix` also provide the
-individual flake exports for consumers that import just one module.
+`feature.nix` imports the NixOS module when present, registers any home modules
+through `hjem.extraModules`, and declares packages under `packages`.
+Each declared package is available under its declared name in the flake and
+through `pkgs.local<Name>` in the overlay. Raw configs can live in a feature
+directory with just a `config/` subdirectory.
 
 A `nixos.nix` that uses its sibling `system.nix` imports it explicitly.
 Packages are called with the final package set plus `inputs`, so one package
@@ -36,6 +37,11 @@ can take another, such as `localGit`.
 with the feature and preset Hjem modules. `hjemModules.default` exposes the
 same home modules for standalone use. Hosts compose the shared features
 through Lamina in `hosts/default.nix`.
+
+Host tags select features by role. For example, `network-tools` loads on
+hosts tagged `desktop` or `server` and defaults to enabled on those hosts.
+The enable option lets a host override that default.
+
 A module does nothing until its gate is on, so hosts and presets set options
 instead of importing paths.
 

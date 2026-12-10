@@ -11,7 +11,6 @@
     custom = {
       presets.metal.enable = lib.mkDefault true;
       sops.enable = lib.mkDefault true;
-      network-tools.enable = lib.mkDefault true;
     };
 
     environment.systemPackages = [ pkgs.cage ];
