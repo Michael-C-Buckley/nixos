@@ -55,9 +55,7 @@
       };
       packageOverlay = lib.composeManyExtensions [
         localPackages.overlay
-        (final: _: {
-          rex-attach = final.localRexAttach;
-        })
+        (import ./features/tpm2/_overlay.nix)
       ];
       # Share one overlaid package set per system across hosts, packages and shells.
       legacyPackages = lib.genAttrs systems (
@@ -95,6 +93,9 @@
       packages = builtins.mapAttrs (
         system: pkgs:
         localPackages.forPkgs pkgs
+        // lib.optionalAttrs (lib.meta.availableOn pkgs.stdenv.hostPlatform pkgs.age-1_3_2) {
+          inherit (pkgs) age-1_3_2 age-plugin-tpm;
+        }
         // lib.optionalAttrs (system == "x86_64-linux") {
           finix-vm = self.nixosConfigurations.finix-vm.config.system.build.vm;
         }
