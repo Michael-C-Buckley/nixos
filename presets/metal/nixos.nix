@@ -18,6 +18,10 @@
 
     environment.systemPackages = import ./_packages.nix pkgs;
 
+    # The linker is giving me consistent trouble with manifests not matching
+    # despite specifically not touching anything
+    hjem.linker = null;
+
     boot.loader = {
       timeout = 10;
       # Systemd unless lanzaboote or something else is used
