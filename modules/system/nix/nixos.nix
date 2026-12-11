@@ -36,7 +36,14 @@ let
 
           nix-path = config.nix.nixPath;
 
-          substituters = [ ];
+          trusted-substituters = [
+            "https://michael-buckley.snowstead.com/nix"
+          ];
+
+          trusted-public-keys = [
+            "snowstead-1-156-01a25afb-55e9-715c-949d-5298230146d8:4vVfWF09Re6jiUsRARawa5bcrS+GMNXuDF7QQAI/6CY="
+            "snowstead-1-156-01a2631a-d8b1-71b2-9083-db6ef9afde3b:0u7IzAeVE8PPpUvxOz2vedt26F9lCyg0giy3b358lAw="
+          ];
         };
       };
 
