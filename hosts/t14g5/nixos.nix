@@ -11,14 +11,6 @@
 
   hjem.users.michael = {
     imports = [ ./hjem.nix ];
-    gnupg = {
-      enable = true;
-      agent = {
-        enable = true;
-        enableSSHSupport = true;
-      };
-    };
-
   };
 
   services.greetd.settings.initial_session = {
@@ -27,9 +19,4 @@
   };
 
   users.users.michael.uid = 1000;
-
-  programs.gnupg.agent = {
-    enable = true;
-    enableSSHSupport = true;
-  };
 }
