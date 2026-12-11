@@ -5,7 +5,8 @@
   ...
 }:
 let
-  pinned = import ../../lib/pinned-nix.nix { inherit lib; } inputs;
+  # TODO: fix relative pathing
+  pinned = import ../../../lib/pinned-nix.nix { inherit lib; } inputs;
 in
 {
   options.custom.nix.enable = lib.mkEnableOption "the pinned flake registry and NIX_PATH";

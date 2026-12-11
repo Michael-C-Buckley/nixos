@@ -9,7 +9,6 @@ let
     {
       _file = __curPos.file;
       key = __curPos.file;
-      imports = [ (import ../hjem/nixos.nix).nixosModule ];
 
       options.custom.wayland-shell.enable = lib.mkEnableOption "desktop tools for compositors without a shell";
 

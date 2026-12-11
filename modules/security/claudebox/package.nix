@@ -49,7 +49,8 @@ let
 
   # Swap the plain git in commonTools for the configured one
   commonTools = lib.filter (p: lib.getName p != "git") sandbox.commonTools;
-  flakeShell = import ../../lib/flake-shell-packages.nix pkgs;
+  # TODO: fix this
+  flakeShell = import ../../../lib/flake-shell-packages.nix pkgs;
 
   allowedDomains = lib.filterAttrs (_: v: v != null) (
     {

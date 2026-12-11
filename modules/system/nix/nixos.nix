@@ -13,7 +13,8 @@ let
         "flakes"
         "pipe-operators"
       ];
-      pinnedNix = import ../../lib/pinned-nix.nix { inherit lib; };
+      # TODO: fix relative pathing
+      pinnedNix = import ../../../lib/pinned-nix.nix { inherit lib; };
     in
     {
       _file = __curPos.file;

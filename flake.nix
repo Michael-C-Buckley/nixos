@@ -56,7 +56,8 @@
 
       packageOverlay = lib.composeManyExtensions [
         localPackages.overlay
-        (import ./modules/tpm2/_overlay.nix)
+        # TODO: fix relative pathing
+        (import ./modules/security/tpm2/_overlay.nix)
       ];
 
       # Share one overlaid package set per system across hosts, packages and shells.
