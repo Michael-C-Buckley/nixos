@@ -8,16 +8,16 @@
       inputs = (import ./.tack) { overrides = args.tackOverrides or { }; };
       systems = args.systemOverrides or (import ./systems.nix);
 
-      features = import ./lib/findFeatures.nix { inherit lib; };
-      inherit (features) configPaths;
-      featureFiles = builtins.attrValues features.featureFiles;
+      modules = import ./lib/findModules.nix { inherit lib; };
+      inherit (modules) configPaths;
+      featureFiles = builtins.attrValues modules.featureFiles;
 
-      hjemModules = features.hjemModules // {
+      hjemModules = modules.hjemModules // {
         default = {
           _file = "${toString ./flake.nix}#hjemModules.default";
           # Personal home modules are imported by their user's NixOS module.
-          imports = lib.filter (path: !lib.path.hasPrefix ./features/users path) (
-            builtins.attrValues features.hjemModules
+          imports = lib.filter (path: !lib.path.hasPrefix ./modules/users path) (
+            builtins.attrValues modules.hjemModules
           );
         };
       };
@@ -26,7 +26,7 @@
         hjem.extraModules = [ hjemModules.default ];
       };
 
-      nixosModules = features.nixosModules // {
+      nixosModules = modules.nixosModules // {
         default = args: {
           _file = "${toString ./flake.nix}#nixosModules.default";
           imports = [
@@ -47,7 +47,7 @@
 
       packageOverlay = lib.composeManyExtensions [
         localPackages.overlay
-        (import ./features/tpm2/_overlay.nix)
+        (import ./modules/tpm2/_overlay.nix)
       ];
 
       # Share one overlaid package set per system across hosts, packages and shells.
