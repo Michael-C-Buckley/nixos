@@ -12,6 +12,7 @@
     "lanzaboote": "git+https://github.com/nix-community/lanzaboote.git",
     "nixos-core": "git+https://github.com/manic-systems/nixos-core.git",
     "nixpkgs": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst",
+    "openpgp-card-ssh-agent": "git+https://codeberg.org/openpgp-card/ssh-agent.git",
     "oxwc": "git+https://github.com/tonybanters/oxwc.git",
     "rex": "https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz",
     "rummage": "git+https://github.com/barrulus/rummage.git",
@@ -114,6 +115,16 @@
     "rev": "f13cc2263db2091fb4650f8029eb334455cbde33",
     "narHash": "sha256-JrxHJS0a3/yfWFvNxtZHtzHxy4xkAbDoJtRHNwe8sEE=",
     "lastModified": 1796541329
+  },
+  "openpgp-card-ssh-agent": {
+    "type": "git",
+    "url": "https://codeberg.org/openpgp-card/ssh-agent.git",
+    "ref": "refs/tags/v0.3.10",
+    "rev": "6f72ad5af6fc693ac5b6f18bf5f3abbf31da5e26",
+    "narHash": "sha256-MXo3Jr/b1JJOX8uNbkqi0RPTVlLErPoAfCyUSAN79Qk=",
+    "lastModified": 1796662297,
+    "tag": "v0.3.10",
+    "version": "0.3.10"
   },
   "oxwc": {
     "type": "git",

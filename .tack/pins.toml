@@ -26,6 +26,7 @@ agent-sandbox.url = "gh:archie-judd/agent-sandbox.nix"
 rummage.url = "gh:barrulus/rummage"
 oxwc.url = "gh:tonybanters/oxwc"
 rex.url = "https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz"
+lamina.url = "gh:iynaix/lamina"
 
 # Common items to ensure follows
 rust-overlay.url = "gh:oxalica/rust-overlay"
@@ -44,6 +45,11 @@ type = "fetch"
 url = "gh:5A6F65/fast-abbr-highlighting"
 type = "fetch"
 
+[inputs.openpgp-card-ssh-agent]
+url = "git+https://codeberg.org/openpgp-card/ssh-agent.git"
+type = "fetch"
+tag = "v{version}"
+
 [groups.comview]
 type = "fixed"
 unpack = "file"
@@ -53,12 +59,6 @@ tag = "v{version}"
 comview-aarch64-darwin.url = "comview:darwin_arm64"
 comview-aarch64-linux.url = "comview:linux_arm64"
 comview-x86_64-linux.url = "comview:linux_amd64"
-
-[inputs.lamina]
-url = "gh:iynaix/lamina"
-
-[inputs.lamina.follows]
-nixpkgs = "nixpkgs"
 
 [tack]
 recomposable = true
