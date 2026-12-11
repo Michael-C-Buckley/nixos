@@ -3,5 +3,5 @@
     "desktop"
     "server"
   ];
-  config = ./system.nix;
+  config = ./nixos.nix;
 }

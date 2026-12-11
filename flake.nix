@@ -7,60 +7,49 @@
       inherit (inputs.nixpkgs) lib;
       inputs = (import ./.tack) { overrides = args.tackOverrides or { }; };
       systems = args.systemOverrides or (import ./systems.nix);
-      loadThings = import ./lib/loadThings.nix { inherit lib; };
-      features = loadThings ./features;
+
+      features = import ./lib/findFeatures.nix { inherit lib; };
+      inherit (features) configPaths;
       featureFiles = builtins.attrValues features.featureFiles;
-      presets = loadThings ./presets;
-      users = loadThings ./users;
-      configurationFiles = featureFiles ++ builtins.attrValues presets.featureFiles;
-      # Features at the top level, presets and users in their own namespaces
-      modulesOf =
-        kind:
-        features.${kind}
-        // {
-          presets = presets.${kind};
-          users = users.${kind};
-        };
-      allOf = kind: lib.concatMap (things: builtins.attrValues things.${kind});
-      # `default` imports every module of its kind. Each one does nothing until
-      # its option is set, so hosts set options instead of importing paths.
-      # Users' Hjem modules say whose home it is, so each user's system module
-      # imports its own instead.
-      hjemModules = modulesOf "hjemModules" // {
+
+      hjemModules = features.hjemModules // {
         default = {
           _file = "${toString ./flake.nix}#hjemModules.default";
-          imports = allOf "hjemModules" [
-            features
-            presets
-          ];
+          # Personal home modules are imported by their user's NixOS module.
+          imports = lib.filter (path: !lib.path.hasPrefix ./features/users path) (
+            builtins.attrValues features.hjemModules
+          );
         };
       };
-      userModules = {
-        imports = builtins.attrValues users.nixosModules;
+
+      hjemDefaults = {
         hjem.extraModules = [ hjemModules.default ];
       };
-      nixosModules = modulesOf "nixosModules" // {
+
+      nixosModules = features.nixosModules // {
         default = args: {
           _file = "${toString ./flake.nix}#nixosModules.default";
           imports = [
-            userModules
+            hjemDefaults
           ]
           ++ inputs.lamina.lib.mkHost (args.host or "") {
             tags = args.tags or [ ];
             system = args.system or "x86_64-linux";
-            modules = configurationFiles;
+            modules = featureFiles;
             nixosSystem = { modules, ... }: modules;
           };
         };
       };
-      inherit (features) configPaths;
+
       localPackages = import ./lib/packages.nix {
         inherit lib inputs featureFiles;
       };
+
       packageOverlay = lib.composeManyExtensions [
         localPackages.overlay
         (import ./features/tpm2/_overlay.nix)
       ];
+
       # Share one overlaid package set per system across hosts, packages and shells.
       legacyPackages = lib.genAttrs systems (
         system:
@@ -80,19 +69,22 @@
         nixosModules
         legacyPackages
         ;
+
       nixosConfigurations = import ./hosts {
         inherit
           self
           inputs
-          userModules
-          configurationFiles
+          hjemDefaults
+          featureFiles
           ;
       };
+
       overlays.default = packageOverlay;
 
       devShells = builtins.mapAttrs (_: pkgs: {
         default = import ./shell.nix { inherit pkgs; };
       }) legacyPackages;
+
       packages = builtins.mapAttrs (
         _: pkgs:
         localPackages.forPkgs pkgs

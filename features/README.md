@@ -1,8 +1,9 @@
 # Features
 
-Each directory here is one thing: an app, a shell, or a system component. Its
-Nix modules, its package, and its raw config files all live together, so a
-module refers to its own files with a short relative path.
+Each feature directory holds its Nix modules, packages, and raw config files
+together, so a module refers to its own files with a short relative path.
+Features can be grouped in subdirectories at any depth, including `presets/`
+and `users/`.
 
 ## File conventions
 
@@ -10,16 +11,15 @@ module refers to its own files with a short relative path.
 | --------------------- | ------------------------------------------------------------- |
 | `feature.nix` | Lamina entry point for the feature's NixOS configuration and flake packages |
 | `nixos.nix` | `nixosModules.<name>` |
-| `system.nix` | `nixosModules.<name>` when `nixos.nix` is absent |
 | `hjem.nix` | `hjemModules.<name>` |
 | `package.nix` | Package recipe called by the feature entry point |
-| `<kind>-<variant>.nix` | `<name>-<variant>`, e.g. `yubikey/hjem-linux.nix` |
 | `config/` | `configPaths.<name>` |
-| `_*.nix` | nothing: private to the directory |
 
-`lib/loadThings.nix` builds these attributes. `presets/` and `users/` follow the
-same conventions and are exported under `presets.<name>` and `users.<name>`,
-e.g. `hjemModules.presets.desktop`.
+`lib/findFeatures.nix` discovers these entries recursively. Each export uses
+the name of its immediate parent directory, so `presets/desktop/hjem.nix`
+is `hjemModules.desktop` and `users/michael/nixos.nix` is `nixosModules.michael`.
+Use distinct directory names for entries of the same kind. A variant can have
+its own directory, as in `yubikey/yubikey-linux/hjem.nix`.
 
 `feature.nix` imports the NixOS module when present, registers any home modules
 through `hjem.extraModules`, and declares packages under `packages`.

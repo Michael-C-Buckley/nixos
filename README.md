@@ -48,10 +48,10 @@ to take these dots and use them anywhere.
 Everything is grouped by the thing it configures rather than by module type.
 [features/README.md](features/README.md) has the file conventions.
 
-- `features/`: one directory per app or system component, holding its NixOS
-  and Hjem modules, its package, and its raw config files
-- `presets/`: compositions of features, laid out the same way
-- `users/`: per-user modules, laid out the same way
+- `features/`: directories for apps and system components, holding their NixOS
+  and Hjem modules, packages, and raw config files
+- `features/presets/`: compositions of features
+- `features/users/`: per-user modules
 - `hosts/`: one directory per machine, with `nixos.nix` as its entry point.
   Lamina selects shared features and NixOS presets by
   [host role](features/README.md#options). Each host imports its own hardware

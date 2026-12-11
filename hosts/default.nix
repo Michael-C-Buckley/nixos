@@ -4,8 +4,8 @@
 {
   self,
   inputs,
-  userModules,
-  configurationFiles,
+  hjemDefaults,
+  featureFiles,
   ...
 }:
 let
@@ -20,14 +20,14 @@ let
     inputs.lamina.lib.mkHost hostname {
       inherit system tags;
       specialArgs = { inherit inputs; };
-      modules = configurationFiles;
+      modules = featureFiles;
       nixosSystem =
         laminaArgs:
         inputs.nixpkgs.lib.nixosSystem {
           inherit (laminaArgs) specialArgs;
           pkgs = self.legacyPackages.${system};
           modules = [
-            userModules
+            hjemDefaults
             (./. + "/${dir}/nixos.nix")
             {
               networking.hostName = hostname;

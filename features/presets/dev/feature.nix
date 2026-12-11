@@ -1,4 +1,4 @@
 {
   tags = [ "desktop" ];
-  config = ./system.nix;
+  config = ./nixos.nix;
 }
