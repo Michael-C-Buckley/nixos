@@ -18,8 +18,7 @@ and `users/`.
 `lib/findFeatures.nix` discovers these entries recursively. Each export uses
 the name of its immediate parent directory, so `presets/desktop/hjem.nix`
 is `hjemModules.desktop` and `users/michael/nixos.nix` is `nixosModules.michael`.
-Use distinct directory names for entries of the same kind. A variant can have
-its own directory, as in `yubikey/yubikey-linux/hjem.nix`.
+Use distinct directory names for entries of the same kind.
 
 `feature.nix` imports the NixOS module when present, registers any home modules
 through `hjem.extraModules`, and declares packages under `packages`.
