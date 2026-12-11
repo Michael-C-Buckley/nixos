@@ -7,25 +7,21 @@ The hosts and tags keys within a lamina module is how this is accomplished.
 ## My Architecture
 
 I split out most of my individual components by features.
-Each `feature/<NAME>` has a standard layout which may consist of files for:
-
-- `feature.nix`
-
-The base lamina module where tags and imports of the other local modules are defined.
+Each `modules/<NAME>` has a standard layout which may consist of these files.
 
 - `nixos.nix`
 
-A standard nixos compatible module which works without any external dependencies.
-All external framework segments are held in other modules.
-Exceptions to external imports as part of my systems like Hjem or Sops-nix, etc.
+The Lamina entry point contains host selection tags, package declarations, and
+the NixOS module under `config`. When `config` also registers a Hjem module,
+named flake exports use `nixosModule` for the system configuration.
 
 - `hjem.nix`
 
 Modules that are additional hjem modules, do not require external frameworks.
 
-- `darwin.nix`
+- `packages.nix`
 
-Similar pattern as above but for nix-darwin.
+Lamina declarations for packages in directories without NixOS configuration.
 
 - `config/`
 

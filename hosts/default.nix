@@ -5,7 +5,7 @@
   self,
   inputs,
   hjemDefaults,
-  featureFiles,
+  nixosFiles,
   ...
 }:
 let
@@ -20,7 +20,7 @@ let
     inputs.lamina.lib.mkHost hostname {
       inherit system tags;
       specialArgs = { inherit inputs; };
-      modules = featureFiles;
+      modules = nixosFiles;
       nixosSystem =
         laminaArgs:
         inputs.nixpkgs.lib.nixosSystem {

@@ -39,7 +39,7 @@
   config = {
     _module.args.configPaths =
       lib.mkDefault
-        (import ../../lib/findFeatures.nix { inherit lib; }).configPaths;
+        (import ../../lib/findModules.nix { inherit lib; }).configPaths;
     environment.sessionVariables.PATH = lib.mkDefault "${config.environment.profileDirectory}/bin:\${PATH}";
     # loadEnv only reaches shells; systemd user units read environment.d instead.
     xdg.config.files."environment.d/10-hjem.conf" = lib.mkIf config.environment.useSystemd {

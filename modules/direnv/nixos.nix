@@ -1,12 +1,27 @@
-{ config, lib, ... }:
+let
+  nixosModule =
+    { config, lib, ... }:
+    {
+      _file = __curPos.file;
+      key = __curPos.file;
+      config = lib.mkMerge [
+        { programs.direnv.enable = lib.mkDefault true; }
+        (lib.mkIf config.programs.direnv.enable {
+          programs.direnv = {
+            silent = true;
+            nix-direnv.enable = true;
+          };
+        })
+      ];
+    };
+in
 {
-  config = lib.mkMerge [
-    { programs.direnv.enable = lib.mkDefault true; }
-    (lib.mkIf config.programs.direnv.enable {
-      programs.direnv = {
-        silent = true;
-        nix-direnv.enable = true;
-      };
-    })
-  ];
+  tags = [ "base" ];
+
+  inherit nixosModule;
+
+  config = {
+    imports = [ nixosModule ];
+    hjem.extraModules = [ ./hjem.nix ];
+  };
 }

@@ -26,7 +26,7 @@ systems, like home files.
 
 The flake exports reusable Hjem modules as paths under `hjemModules`, and
 `hjemModules.default` imports all feature and preset Hjem modules. The NixOS
-adapter in `features/hjem` provides the activation hook.
+adapter in `modules/hjem` provides the activation hook.
 
 ### Portability
 
@@ -46,15 +46,15 @@ to take these dots and use them anywhere.
 ## Layout
 
 Everything is grouped by the thing it configures rather than by module type.
-[features/README.md](features/README.md) has the file conventions.
+[modules/README.md](modules/README.md) has the file conventions.
 
-- `features/`: directories for apps and system components, holding their NixOS
+- `modules/`: directories for apps and system components, holding their NixOS
   and Hjem modules, packages, and raw config files
-- `features/presets/`: compositions of features
-- `features/users/`: per-user modules
+- `modules/presets/`: compositions of features
+- `modules/users/`: per-user modules
 - `hosts/`: one directory per machine, with `nixos.nix` as its entry point.
   Lamina selects shared features and NixOS presets by
-  [host role](features/README.md#options). Each host imports its own hardware
+  [host role](modules/README.md#options). Each host imports its own hardware
   and services.
 - `lib/`: the loader that turns these directories into flake outputs, and the
   package overlay

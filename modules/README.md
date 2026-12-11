@@ -9,22 +9,25 @@ and `users/`.
 
 | File | Exported as |
 | --------------------- | ------------------------------------------------------------- |
-| `feature.nix` | Lamina entry point for the feature's NixOS configuration and flake packages |
-| `nixos.nix` | `nixosModules.<name>` |
+| `nixos.nix` | Lamina entry point for `nixosModules.<name>` |
 | `hjem.nix` | `hjemModules.<name>` |
-| `package.nix` | Package recipe called by the feature entry point |
+| `packages.nix` | Lamina package declarations for a directory without NixOS configuration |
+| `package.nix` | Package recipe called by `nixos.nix` or `packages.nix` |
 | `config/` | `configPaths.<name>` |
 
-`lib/findFeatures.nix` discovers these entries recursively. Each export uses
+`lib/findModules.nix` discovers these entries recursively. Each module export uses
 the name of its immediate parent directory, so `presets/desktop/hjem.nix`
 is `hjemModules.desktop` and `users/michael/nixos.nix` is `nixosModules.michael`.
 Use distinct directory names for entries of the same kind.
 
-`feature.nix` imports the NixOS module when present, registers any home modules
-through `hjem.extraModules`, and declares packages under `packages`.
-Each declared package is available under its declared name in the flake and
-through `pkgs.local<Name>` in the overlay. Raw configs can live in a feature
-directory with just a `config/` subdirectory.
+In `nixos.nix`, `tags` selects host roles, `config` contains the NixOS module,
+and `packages` declares any companion packages. Where `config` also registers
+a Hjem module, `nixosModule` exposes the system module for direct imports and
+the named flake export. Set `_file` and `key` inside that system module to
+`__curPos.file` so Nix keeps source locations and deduplicates direct imports
+and Lamina selections. Each declared package is available under its declared
+name in the flake and through `pkgs.local<Name>` in the overlay. Raw configs
+can live in a feature directory with just a `config/` subdirectory.
 
 A `nixos.nix` that uses its sibling `system.nix` imports it explicitly.
 Packages are called with the final package set plus `inputs`, so one package
@@ -88,14 +91,14 @@ it.
 The `fish` package loads `fish/config/config.fish` and supplies the prompt switcher
 and fzf widgets. With a system-installed Fish, you can source the shared file
 from your own `config.fish`. Set `SHELL_COMMON_DIR` to the checkout's
-`features/shell/config` directory to load its aliases and abbreviations.
+`modules/shell/config` directory to load its aliases and abbreviations.
 
 Set overrides in the login environment or in a local Fish `conf.d` file, which
 runs before the shared startup. This example uses checkouts under `~/src`.
 
 ```fish
 set -gx NH_FLAKE "$HOME/src/flake"
-set -gx SHELL_COMMON_DIR "$HOME/src/new-flake/features/shell/config"
+set -gx SHELL_COMMON_DIR "$HOME/src/new-flake/modules/shell/config"
 ```
 
 Fish inherits the session's `SSH_AUTH_SOCK`. On Linux, if that socket is

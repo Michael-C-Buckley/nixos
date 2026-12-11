@@ -1,23 +1,29 @@
 {
-  inputs,
-  pkgs,
-  ...
-}:
-{
-  imports = [
-    inputs.nixos-core.nixosModules.default
-    ./system.nix
-  ];
+  tags = [ "base" ];
+  config =
+    {
+      inputs,
+      pkgs,
+      ...
+    }:
+    {
+      _file = __curPos.file;
+      key = __curPos.file;
+      imports = [
+        inputs.nixos-core.nixosModules.default
+        ./system.nix
+      ];
 
-  boot.initrd.systemd = {
-    emergencyAccess = "$y$j9T$nLo0vU4Q0O5n0Co3nWLsB1$/3nIIizcrSTcnkw.28CTn6pvuhaoMmJNVMUW4Ulx0g5";
-    packages = [ pkgs.busybox ];
-  };
+      boot.initrd.systemd = {
+        emergencyAccess = "$y$j9T$nLo0vU4Q0O5n0Co3nWLsB1$/3nIIizcrSTcnkw.28CTn6pvuhaoMmJNVMUW4Ulx0g5";
+        packages = [ pkgs.busybox ];
+      };
 
-  time = {
-    timeZone = "America/New_York";
-    hardwareClockInLocalTime = false;
-  };
+      time = {
+        timeZone = "America/New_York";
+        hardwareClockInLocalTime = false;
+      };
 
-  system.nixos-core.enable = true;
+      system.nixos-core.enable = true;
+    };
 }

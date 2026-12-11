@@ -1,32 +1,47 @@
-{
-  pkgs,
-  ...
-}:
-{
-  # My own implementation since I don't like the upstream opinionation
-  custom.wayland-shell.enable = true;
+let
+  nixosModule =
+    {
+      pkgs,
+      ...
+    }:
+    {
+      _file = __curPos.file;
+      key = __curPos.file;
+      # My own implementation since I don't like the upstream opinionation
+      custom.wayland-shell.enable = true;
 
-  environment.systemPackages = with pkgs; [
-    mango
-    waybar
-  ];
+      environment.systemPackages = with pkgs; [
+        mango
+        waybar
+      ];
 
-  xdg.portal = {
-    enable = true;
+      xdg.portal = {
+        enable = true;
 
-    extraPortals = with pkgs; [
-      xdg-desktop-portal-luminous
-      xdg-desktop-portal-gtk
-    ];
+        extraPortals = with pkgs; [
+          xdg-desktop-portal-luminous
+          xdg-desktop-portal-gtk
+        ];
 
-    config.mango = {
-      default = [ "gtk" ];
-      "org.freedesktop.impl.portal.Secret" = [ "oo7" ];
-      "org.freedesktop.impl.portal.ScreenCast" = [ "luminous" ];
-      "org.freedesktop.impl.portal.ScreenShot" = [ "luminous" ];
+        config.mango = {
+          default = [ "gtk" ];
+          "org.freedesktop.impl.portal.Secret" = [ "oo7" ];
+          "org.freedesktop.impl.portal.ScreenCast" = [ "luminous" ];
+          "org.freedesktop.impl.portal.ScreenShot" = [ "luminous" ];
+        };
+      };
+
+      services.displayManager.sessionPackages = [ pkgs.mango ];
+
     };
+in
+{
+  tags = [ "desktop" ];
+
+  inherit nixosModule;
+
+  config = {
+    imports = [ nixosModule ];
+    hjem.extraModules = [ ./hjem.nix ];
   };
-
-  services.displayManager.sessionPackages = [ pkgs.mango ];
-
 }

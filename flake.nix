@@ -10,7 +10,8 @@
 
       modules = import ./lib/findModules.nix { inherit lib; };
       inherit (modules) configPaths;
-      featureFiles = builtins.attrValues modules.featureFiles;
+      nixosFiles = builtins.attrValues modules.nixosFiles;
+      packageFiles = nixosFiles ++ builtins.attrValues modules.packageFiles;
 
       hjemModules = modules.hjemModules // {
         default = {
@@ -26,23 +27,31 @@
         hjem.extraModules = [ hjemModules.default ];
       };
 
-      nixosModules = modules.nixosModules // {
-        default = args: {
-          _file = "${toString ./flake.nix}#nixosModules.default";
-          imports = [
-            hjemDefaults
-          ]
-          ++ inputs.lamina.lib.mkHost (args.host or "") {
-            tags = args.tags or [ ];
-            system = args.system or "x86_64-linux";
-            modules = featureFiles;
-            nixosSystem = { modules, ... }: modules;
+      nixosModules =
+        lib.mapAttrs (
+          _: path:
+          let
+            entry = import path;
+          in
+          entry.nixosModule or entry.config
+        ) modules.nixosFiles
+        // {
+          default = args: {
+            _file = "${toString ./flake.nix}#nixosModules.default";
+            imports = [
+              hjemDefaults
+            ]
+            ++ inputs.lamina.lib.mkHost (args.host or "") {
+              tags = args.tags or [ ];
+              system = args.system or "x86_64-linux";
+              modules = nixosFiles;
+              nixosSystem = { modules, ... }: modules;
+            };
           };
         };
-      };
 
       localPackages = import ./lib/packages.nix {
-        inherit lib inputs featureFiles;
+        inherit lib inputs packageFiles;
       };
 
       packageOverlay = lib.composeManyExtensions [
@@ -75,7 +84,7 @@
           self
           inputs
           hjemDefaults
-          featureFiles
+          nixosFiles
           ;
       };
 

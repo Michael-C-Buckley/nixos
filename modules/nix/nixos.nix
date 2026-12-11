@@ -1,38 +1,53 @@
-{
-  config,
-  inputs,
-  lib,
-  pkgs,
-  ...
-}:
 let
-  experimental-features = [
-    "nix-command"
-    "flakes"
-    "pipe-operators"
-  ];
-  pinnedNix = import ../../lib/pinned-nix.nix { inherit lib; };
+  nixosModule =
+    {
+      config,
+      inputs,
+      lib,
+      pkgs,
+      ...
+    }:
+    let
+      experimental-features = [
+        "nix-command"
+        "flakes"
+        "pipe-operators"
+      ];
+      pinnedNix = import ../../lib/pinned-nix.nix { inherit lib; };
+    in
+    {
+      _file = __curPos.file;
+      key = __curPos.file;
+      nix = pinnedNix inputs // {
+        package = pkgs.nixVersions.latest;
+        channel.enable = false;
+
+        settings = {
+          inherit experimental-features;
+          trusted-users = [
+            "@wheel"
+            "root"
+          ];
+          allowed-users = [
+            "@wheel"
+            "root"
+          ];
+
+          nix-path = config.nix.nixPath;
+
+          substituters = [ ];
+        };
+      };
+
+    };
 in
 {
-  nix = pinnedNix inputs // {
-    package = pkgs.nixVersions.latest;
-    channel.enable = false;
+  tags = [ "base" ];
 
-    settings = {
-      inherit experimental-features;
-      trusted-users = [
-        "@wheel"
-        "root"
-      ];
-      allowed-users = [
-        "@wheel"
-        "root"
-      ];
+  inherit nixosModule;
 
-      nix-path = config.nix.nixPath;
-
-      substituters = [ ];
-    };
+  config = {
+    imports = [ nixosModule ];
+    hjem.extraModules = [ ./hjem.nix ];
   };
-
 }

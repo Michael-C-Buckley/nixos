@@ -6,7 +6,7 @@
 {
   lib,
   inputs,
-  featureFiles,
+  packageFiles,
 }:
 let
   # `local` and the name in upper camel case: git-credential-sops →
@@ -20,7 +20,7 @@ let
 
   packagesFor =
     pkgs:
-    inputs.lamina.lib.mkPackages pkgs featureFiles {
+    inputs.lamina.lib.mkPackages pkgs packageFiles {
       inherit inputs;
       callPackage = pkgs.newScope { inherit inputs; };
     };
