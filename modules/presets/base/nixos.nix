@@ -4,6 +4,7 @@
     {
       inputs,
       pkgs,
+      lib,
       ...
     }:
     {
@@ -25,5 +26,7 @@
       };
 
       system.nixos-core.enable = true;
+
+      services.openssh.enable = lib.mkDefault true;
     };
 }

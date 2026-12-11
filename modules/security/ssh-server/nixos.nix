@@ -1,4 +1,6 @@
 {
+  tags = [ "base" ];
+
   config =
     { lib, ... }:
     {
@@ -11,7 +13,15 @@
             path = "/etc/ssh/ssh_host_mldsa44_ed25519_key";
             type = "mldsa44-ed25519";
           }
+          {
+            path = "/etc/ssh/ssh_host_ecdsa_key";
+            type = "ecdsa";
+            bits = "521";
+          }
         ];
+
+        openFirewall = lib.mkDefault true;
+
         settings = {
           KexAlgorithms = [
             "mlkem768x25519-sha256"
@@ -39,6 +49,12 @@
             "chacha20-poly1305@openssh.com"
           ];
         };
+      };
+
+      systemd = {
+        generators.systemd-ssh-generator = "/dev/null";
+        sockets.sshd-unix-local.enable = lib.mkForce false;
+        sockets.sshd-vsock.enable = lib.mkForce false;
       };
     };
 }
