@@ -6,6 +6,7 @@
     {
       environment.systemPackages = with pkgs; [
         openpgp-card-tools
+        sequoia-sq
         localOpenpgpCardSshAgent
       ];
     };

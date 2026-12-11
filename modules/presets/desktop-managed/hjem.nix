@@ -19,7 +19,6 @@ in
       yubikey.enable = on;
     };
     programs.hyprland.enable = on;
-    services.ssh-agent.enable = on;
 
     packages = [
       # Local Overlay
