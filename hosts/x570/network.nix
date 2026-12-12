@@ -8,6 +8,11 @@
     dhcpcd.enable = false;
     networkmanager.enable = false;
     netplan.configurations."70-x570.yaml" = import ./netplan.nix;
+
+    wireless.iwd = {
+      enable = true;
+      settings.General.EnableNetworkConfiguration = false;
+    };
   };
 
   virtualisation.libvirtd.allowedBridges = [
