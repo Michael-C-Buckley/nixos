@@ -4,6 +4,7 @@
   pcsclite,
   pkg-config,
   rustPlatform,
+  stdenv,
 }:
 
 rustPlatform.buildRustPackage {
@@ -13,8 +14,9 @@ rustPlatform.buildRustPackage {
 
   cargoHash = "sha256-7cEVDG5IVysQ0GyMqV7i+BWam2GTrotUpS5MO+wE4iY=";
 
-  nativeBuildInputs = [ pkg-config ];
-  buildInputs = [ pcsclite ];
+  # On macOS, pcsc-sys links against the SDK's PCSC framework.
+  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [ pkg-config ];
+  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [ pcsclite ];
 
   meta = {
     description = "SSH agent backed by OpenPGP card authentication keys";
@@ -24,6 +26,6 @@ rustPlatform.buildRustPackage {
       mit
     ];
     mainProgram = "openpgp-card-ssh-agent";
-    platforms = lib.platforms.linux;
+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
   };
 }
