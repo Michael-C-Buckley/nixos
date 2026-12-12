@@ -91,8 +91,8 @@ trackpad_natural_scrolling = 0
 "XF86AudioLowerVolume" = "spawn,wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
 "XF86AudioMute" = "spawn,wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
 "XF86AudioMicMute" = "spawn,wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"
-"XF86MonBrightnessUp" = "spawn,noctalia msg brightness-up 10"
-"XF86MonBrightnessDown" = "spawn,noctalia msg brightness-down 10"
+"XF86MonBrightnessUp" = "spawn,brightnessctl -q -c backlight set +10%"
+"XF86MonBrightnessDown" = "spawn,brightnessctl -q -c backlight set 10%-"
 
 [bind.default.sym.lock.norepeat]
 "XF86AudioNext" = "spawn,playerctl next"
