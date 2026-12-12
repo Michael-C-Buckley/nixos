@@ -101,7 +101,8 @@ set -gx NH_FLAKE "$HOME/src/flake"
 set -gx SHELL_COMMON_DIR "$HOME/src/new-flake/modules/shell/config"
 ```
 
-Fish inherits the session's `SSH_AUTH_SOCK`. On Linux, if that socket is
+On macOS, Fish uses the OpenPGP card agent at `~/.ssh/agent/openpgp.sock`.
+On Linux, Fish inherits the session's `SSH_AUTH_SOCK`. If that socket is
 unavailable, Fish tries `~/.ssh/agent/custom.sock`, then
 `$XDG_RUNTIME_DIR/ssh-agent.sock`, then `~/.ssh/agent/internal.sock`. For that
 lookup, `XDG_RUNTIME_DIR` defaults to `/run/user/<uid>`.

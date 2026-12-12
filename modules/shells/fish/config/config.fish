@@ -29,18 +29,14 @@ if set -q REX_BIN_DIR
     fish_add_path --path --prepend --move $REX_BIN_DIR
 end
 # ── SSH  ─────────────────────────────────────────────────────────────────────
-# Inherit the session agent, including agents forwarded by SSH. Look up a
-# local agent only when the session has no usable socket.
-if not test -S "$SSH_AUTH_SOCK"
-    set -l agent_sockets
-    switch (uname -s)
-        case Darwin
-            set agent_sockets (/bin/launchctl getenv SSH_AUTH_SOCK 2>/dev/null) "$HOME/.ssh/agent/openssh.sock"
-        case Linux
-            set -l runtime_dir "$XDG_RUNTIME_DIR"
-            test -n "$runtime_dir"; or set runtime_dir /run/user/(id -u)
-            set agent_sockets "$HOME/.ssh/agent/custom.sock" "$runtime_dir/ssh-agent.sock" "$HOME/.ssh/agent/internal.sock"
-    end
+set -l ssh_platform (uname -s)
+if test "$ssh_platform" = Darwin
+    # Use the OpenPGP card agent even when a parent process supplies another socket.
+    set -gx SSH_AUTH_SOCK "$HOME/.ssh/agent/openpgp.sock"
+else if test "$ssh_platform" = Linux; and not test -S "$SSH_AUTH_SOCK"
+    set -l runtime_dir "$XDG_RUNTIME_DIR"
+    test -n "$runtime_dir"; or set runtime_dir /run/user/(id -u)
+    set -l agent_sockets "$HOME/.ssh/agent/custom.sock" "$runtime_dir/ssh-agent.sock" "$HOME/.ssh/agent/internal.sock"
     for agent_sock in $agent_sockets
         if test -S "$agent_sock"
             set -gx SSH_AUTH_SOCK "$agent_sock"

@@ -34,10 +34,9 @@ do --env {
 }
 
 # ── SSH ──────────────────────────────────────────────────────────────────────
-# macOS ships OpenSSH without libfido2 support. Nix-darwin owns this fixed
-# socket with a nixpkgs OpenSSH agent; do not fall back to Apple's agent.
+# Nix-darwin runs the OpenPGP card agent at this socket on macOS.
 if $nu.os-info.name == "macos" {
-    $env.SSH_AUTH_SOCK = ($nu.home-dir | path join ".ssh/agent/nix-fido.sock")
+    $env.SSH_AUTH_SOCK = ($nu.home-dir | path join ".ssh/agent/openpgp.sock")
 } else if ($env.SSH_AUTH_SOCK? | default "" | path type) != "socket" {
     let runtime_dir = $env.XDG_RUNTIME_DIR? | default $"/run/user/(^id -u | str trim)"
     let agent = [
