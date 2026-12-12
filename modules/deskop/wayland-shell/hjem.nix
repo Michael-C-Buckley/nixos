@@ -11,6 +11,8 @@
     custom.rio.enable = lib.mkDefault true;
 
     packages = with pkgs; [
+      brightnessctl
+      playerctl
       fuzzel
       mako
       awww
@@ -18,6 +20,7 @@
       slurp
       wl-clipboard
       btop
+      luciole
     ];
   };
 }

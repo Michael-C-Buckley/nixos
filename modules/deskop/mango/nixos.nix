@@ -1,18 +1,20 @@
 let
   nixosModule =
     {
+      inputs,
       pkgs,
       ...
     }:
     {
       _file = __curPos.file;
       key = __curPos.file;
+
       # My own implementation since I don't like the upstream opinionation
       custom.wayland-shell.enable = true;
 
-      environment.systemPackages = with pkgs; [
-        mango
-        waybar
+      environment.systemPackages = [
+        pkgs.mango
+        inputs.mangobar.packages.${pkgs.stdenv.hostPlatform.system}.default
       ];
 
       xdg.portal = {

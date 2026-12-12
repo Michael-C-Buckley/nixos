@@ -1,0 +1,156 @@
+# Not Included in this base config
+# Under global:
+# - exec-once
+# - cursor_{theme,size}
+# Any env
+
+[global]
+# Layout and appearance. Mango keeps its own set of tags on each output.
+tag_num = 10
+dwindle_preserve_split = 1
+gap_inner_horizontal = 5
+gap_inner_vertical = 5
+gap_outer_horizontal = 10
+gap_outer_vertical = 10
+smart_gaps = 0
+special_gap_inner_horizontal = 5
+special_gap_inner_vertical = 5
+special_gap_outer_horizontal = 10
+special_gap_outer_vertical = 10
+border_px = 0
+border_radius = 0
+enable_border_resize = 1
+allow_tearing = 0
+
+# No blur, shadows, or animations currently
+blur = 0
+blur_layer = 0
+shadows = 0
+layer_shadows = 0
+animations = 0
+layer_animations = 0
+
+# Input
+xkb_rules_layout = "us"
+sloppy_focus = 1
+warp_cursor = 0
+mouse_accel_speed = 0
+trackpad_accel_speed = 0
+trackpad_natural_scrolling = 0
+
+[bind.default]
+# Workspaces. Super+0 selects tag 10. Tag 0 is the special workspace.
+"SUPER+1" = "view,1"
+"SUPER+2" = "view,2"
+"SUPER+3" = "view,3"
+"SUPER+4" = "view,4"
+"SUPER+5" = "view,5"
+"SUPER+6" = "view,6"
+"SUPER+7" = "view,7"
+"SUPER+8" = "view,8"
+"SUPER+9" = "view,9"
+"SUPER+0" = "view,10"
+"SUPER+SHIFT+1" = "tagsilent,1"
+"SUPER+SHIFT+2" = "tagsilent,2"
+"SUPER+SHIFT+3" = "tagsilent,3"
+"SUPER+SHIFT+4" = "tagsilent,4"
+"SUPER+SHIFT+5" = "tagsilent,5"
+"SUPER+SHIFT+6" = "tagsilent,6"
+"SUPER+SHIFT+7" = "tagsilent,7"
+"SUPER+SHIFT+8" = "tagsilent,8"
+"SUPER+SHIFT+9" = "tagsilent,9"
+"SUPER+SHIFT+0" = "tagsilent,10"
+
+# Applications and window management
+"SUPER+Return" = "spawn,rio"
+"SUPER+b" = "spawn,helium --profile-directory=Default"
+"SUPER+CTRL+b" = 'spawn_shell,exec helium --profile-directory="Profile 1"'
+"SUPER+ALT+b" = 'spawn_shell,exec helium --incognito --ozone-platform=wayland --class=helium-incognito --user-data-dir="${XDG_CONFIG_HOME:-$HOME/.config}/helium-incognito"'
+"SUPER+e" = "spawn,luciole"
+"SUPER+q" = "killclient"
+"SUPER+Escape" = "quit"
+"SUPER+v" = "togglefloating"
+"SUPER+j" = "dwindle_toggle_current_split"
+"SUPER+Left" = "focusdir,left"
+"SUPER+Right" = "focusdir,right"
+"SUPER+Up" = "focusdir,up"
+"SUPER+Down" = "focusdir,down"
+"SUPER+space" = "spawn,fuzzel"
+
+# MISSING
+# screenshot
+# Lock
+
+# Power
+# TODO: change the variable name
+"SUPER+CTRL+semicolon" = 'spawn_shell,exec "${HYPRLAND_POWER_COMMAND:-systemctl}" poweroff'
+"SUPER+CTRL+ALT+semicolon" = 'spawn_shell,exec "${HYPRLAND_POWER_COMMAND:-systemctl}" reboot'
+
+[bind.default.sym.lock]
+"XF86AudioRaiseVolume" = "spawn,wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"
+"XF86AudioLowerVolume" = "spawn,wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
+"XF86AudioMute" = "spawn,wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+"XF86AudioMicMute" = "spawn,wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"
+"XF86MonBrightnessUp" = "spawn,noctalia msg brightness-up 10"
+"XF86MonBrightnessDown" = "spawn,noctalia msg brightness-down 10"
+
+[bind.default.sym.lock.norepeat]
+"XF86AudioNext" = "spawn,playerctl next"
+"XF86AudioPause" = "spawn,playerctl play-pause"
+"XF86AudioPlay" = "spawn,playerctl play-pause"
+"XF86AudioPrev" = "spawn,playerctl previous"
+
+[gesturebind.default]
+"none+left+3" = "viewtoright"
+"none+right+3" = "viewtoleft"
+
+[axisbind.default]
+"SUPER+UP" = "viewtoleft"
+"SUPER+DOWN" = "viewtoright"
+
+[mousebind.default]
+"SUPER+btn_left" = "moveresize,curmove"
+"SUPER+btn_right" = "moveresize,curresize"
+
+[[rule.tag_rule]]
+id = "*"
+layout_name = "dwindle"
+no_hide = 1
+
+[[rule.tag_rule]]
+id = 0
+layout_name = "dwindle"
+no_hide = 0
+
+[[rule.window_rule]]
+app_id = "^[Kk][Ii][Tt][Tt][Yy]$"
+is_floating = 0
+is_fullscreen = 0
+ignore_maximize = 1
+force_tiled_state = 1
+
+[[rule.window_rule]]
+app_id = "^chrome-nngceckbapebfimnlniiiahkandclblb-Default$"
+is_floating = 1
+
+[[rule.window_rule]]
+app_id = "^dev[.]noctalia[.]Noctalia$"
+is_floating = 1
+width = 1080
+height = 920
+
+# Tag 10 itself provides no capture privacy. Shield Helium on all tags
+# to retain the workspace-1 protection.
+[[rule.window_rule]]
+app_id = "^([Hh][Ee][Ll][Ii][Uu][Mm]|helium-incognito)$"
+shield_when_capture = 1
+
+[[rule.window_rule]]
+app_id = "^([Ss]ignal|[Ss]ignal-desktop|[Oo]rg[.][Ss]ignal[.][Ss]ignal|[Tt]elegram-[Dd]esktop|[Tt]elegram[Dd]esktop|[Oo]rg[.][Tt]elegram[.][Dd]esktop)$"
+shield_when_capture = 1
+
+# TODO: change this for whatever daemon I use
+[[rule.layer_rule]]
+layer_name = "^noctalia-notification$"
+shield_when_capture = 1
+no_animation = 1

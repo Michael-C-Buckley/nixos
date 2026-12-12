@@ -27,6 +27,7 @@ rummage.url = "gh:barrulus/rummage"
 oxwc.url = "gh:tonybanters/oxwc"
 rex.url = "https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz"
 lamina.url = "gh:iynaix/lamina"
+mangobar.url = "gh:mangowm/mangobar"
 
 # Common items to ensure follows
 rust-overlay.url = "gh:oxalica/rust-overlay"

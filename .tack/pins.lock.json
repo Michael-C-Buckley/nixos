@@ -10,6 +10,7 @@
     "hjem": "git+https://github.com/feel-co/hjem.git",
     "lamina": "git+https://github.com/iynaix/lamina.git",
     "lanzaboote": "git+https://github.com/nix-community/lanzaboote.git",
+    "mangobar": "git+https://github.com/mangowm/mangobar.git",
     "nixos-core": "git+https://github.com/manic-systems/nixos-core.git",
     "nixpkgs": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst",
     "openpgp-card-ssh-agent": "git+https://codeberg.org/openpgp-card/ssh-agent.git",
@@ -25,9 +26,9 @@
     "type": "git",
     "url": "https://github.com/archie-judd/agent-sandbox.nix.git",
     "ref": "HEAD",
-    "rev": "86f23d67f47edcaa6d8e6926f7bdedbf5d6bf014",
-    "narHash": "sha256-1HJBzzKZ4j2kVm4qKgCfZD4Rcbni+Xtm3ExNgZYdwJY=",
-    "lastModified": 1796551792
+    "rev": "ee7f36e84cd22cbd93eac65014d4225cb2bad632",
+    "narHash": "sha256-Laof4Dpmmz5Fwj1VjoCQfNaGi299Wd057/QmSTmE1ro=",
+    "lastModified": 1797022324
   },
   "comview-aarch64-darwin": {
     "type": "fixed",
@@ -73,9 +74,9 @@
     "type": "git",
     "url": "https://github.com/amaanq/helium-flake.git",
     "ref": "HEAD",
-    "rev": "1cab9b68441242e32a29826f747f5e79c9b6bdf8",
-    "narHash": "sha256-fonU3Wf/C0FskaMFWG8Q8gPTANEzv6ULoIVxlEQkLKg=",
-    "lastModified": 1796830873
+    "rev": "1f35bf550d7416f6ce593dfc116f4728b11ab971",
+    "narHash": "sha256-ksdN067di8A+iNAeo9kk+qK6xcIVGfNq0x3HMjarAP8=",
+    "lastModified": 1797010493
   },
   "hjem": {
     "type": "git",
@@ -89,9 +90,9 @@
     "type": "git",
     "url": "https://github.com/iynaix/lamina.git",
     "ref": "HEAD",
-    "rev": "3e6820f0f42a5cc96ea7fa7474ea2c9e92c926a8",
-    "narHash": "sha256-qG5XCSDuiLf4AzgrJ890aayWwVe92tPds9QN6FADnAU=",
-    "lastModified": 1788571747
+    "rev": "b252bfc72df186e759c5f23a12144d19f237d3f4",
+    "narHash": "sha256-KgShHnyxh05VSHK4vinMFyGYsGXqo8LauRbBY+s1zEQ=",
+    "lastModified": 1796954801
   },
   "lanzaboote": {
     "type": "git",
@@ -100,6 +101,14 @@
     "rev": "69c7f74b872aae4f360bdd0050106e0fddfed7aa",
     "narHash": "sha256-Yb47Gb1KlSGsedQuAqdDz/NNr9goz9PI+uCBDybN9Cs=",
     "lastModified": 1794657966
+  },
+  "mangobar": {
+    "type": "git",
+    "url": "https://github.com/mangowm/mangobar.git",
+    "ref": "HEAD",
+    "rev": "56b5468b1115eda2b9549d2fcec6a81c82359d74",
+    "narHash": "sha256-FOMZbBW7gHSUJwADW4FS/5x7nCRCeAKuMfCZZBb9Wtw=",
+    "lastModified": 1796211069
   },
   "nixos-core": {
     "type": "git",
@@ -111,10 +120,10 @@
   },
   "nixpkgs": {
     "type": "tarball",
-    "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1137158.f13cc2263db2/nixexprs.tar.zst?lastModified=1796541329&rev=f13cc2263db2091fb4650f8029eb334455cbde33",
-    "rev": "f13cc2263db2091fb4650f8029eb334455cbde33",
-    "narHash": "sha256-JrxHJS0a3/yfWFvNxtZHtzHxy4xkAbDoJtRHNwe8sEE=",
-    "lastModified": 1796541329
+    "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1139489.a349d4b3ce42/nixexprs.tar.zst?lastModified=1796840808&rev=a349d4b3ce421fa2a68b233bf13609665ebf0884",
+    "rev": "a349d4b3ce421fa2a68b233bf13609665ebf0884",
+    "narHash": "sha256-/BtPGTioJrhfoKmAmXocXl74Wx/yhWGm0HCiJ/Fvmmk=",
+    "lastModified": 1796840808
   },
   "openpgp-card-ssh-agent": {
     "type": "git",
@@ -136,9 +145,9 @@
   },
   "rex": {
     "type": "tarball",
-    "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.0.2-snapshot.3117.tar.gz",
-    "narHash": "sha256-Wny5ZOjN7vxZ7WN9esP6kwKgQ1Q8/6NVwAueVVrlixE=",
-    "lastModified": 1796879446
+    "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.0.2-snapshot.3166.tar.gz",
+    "narHash": "sha256-e0bl7/5G/20zthMu3nu4iEBELS9WFjySbhBMOzo9e6Y=",
+    "lastModified": 1797030904
   },
   "rummage": {
     "type": "git",
@@ -152,9 +161,9 @@
     "type": "git",
     "url": "https://github.com/oxalica/rust-overlay.git",
     "ref": "HEAD",
-    "rev": "0e754f122e4ba67a11066ca5e6c469e421a083cc",
-    "narHash": "sha256-YDaJSc5ZB3oIet8ib5qS0VUgVzPXY9R96CQ+pA+VtP0=",
-    "lastModified": 1796826847
+    "rev": "50e7fb59e4cb12a3371e42eebfb392fe9ffc963d",
+    "narHash": "sha256-KXEAssYuJ2WRdhxEYNBnWWFpcAk7MFJwJxNb5y35FHc=",
+    "lastModified": 1797011676
   },
   "sops-nix": {
     "type": "git",

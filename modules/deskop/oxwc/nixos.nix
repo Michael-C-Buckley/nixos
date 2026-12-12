@@ -71,7 +71,6 @@ let
       _file = __curPos.file;
       key = __curPos.file;
       imports = [
-        inputs.rummage.nixosModules.default
         (import ../wayland-shell/nixos.nix).nixosModule
       ];
 
@@ -117,14 +116,7 @@ let
       };
 
       # These are my defaults
-      programs = {
-        xwayland.enable = mkDefault true;
-        rummage = {
-          enable = true;
-          filePicker.enable = true;
-          filePicker.desktops = [ "oxwc" ];
-        };
-      };
+      programs.xwayland.enable = mkDefault true;
       hardware.graphics.enable = mkDefault true;
       security.polkit.enable = mkDefault true;
       services.oo7.enable = true;
