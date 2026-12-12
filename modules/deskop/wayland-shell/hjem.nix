@@ -16,8 +16,6 @@
       fuzzel
       mako
       awww
-      grim
-      slurp
       wl-clipboard
       btop
       luciole

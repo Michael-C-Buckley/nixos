@@ -76,6 +76,8 @@ trackpad_natural_scrolling = 0
 "SUPER+Up" = "focusdir,up"
 "SUPER+Down" = "focusdir,down"
 "SUPER+space" = "spawn,fuzzel"
+"SUPER+s" = "spawn,wayshot -g --clipboard"
+"SUPER+ALT+s" = "spawn,wayshot --choose-toplevel --clipboard"
 
 # MISSING
 # screenshot
