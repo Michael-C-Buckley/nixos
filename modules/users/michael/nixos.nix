@@ -80,7 +80,6 @@
           uid = lib.mkDefault 1000;
           extraGroups = [
             "wheel"
-            "rex"
           ]
           ++ lib.optional config.virtualisation.libvirtd.enable "libvirtd"
           ++ lib.optional config.virtualisation.docker.enable "docker"

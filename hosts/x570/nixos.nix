@@ -5,7 +5,6 @@
     ./filesystems.nix
   ];
 
-  custom.rex.users = [ "michael" ];
   boot.loader.limine.enable = true;
 
   hjem.users.michael.imports = [ ./hjem.nix ];

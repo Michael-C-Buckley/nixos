@@ -6,11 +6,14 @@ rust-overlay = "rust-overlay"
 [shorturls]
 # Nixpkgs is better fetched directly from the NixOS Foundation
 nixpkgs = "https://channels.nixos.org/{path}/nixexprs.tar.zst"
+
 # This makes it work with my git credential helper
 gh = "git+https://github.com/{path}.git"
 mine = "git+https://github.com/michael-c-buckley/{path}.git"
+
 # For pins fetched with a repository deploy key.
 gh-ssh = "git+ssh://git@github.com/{path}.git"
+
 # Bins I fetch from the official upstream
 comview = "https://github.com/rockorager/comview/releases/download/{tag}/comview_{version}_{path}.tar.gz"
 tack = "https://github.com/manic-systems/tack/releases/download/{tag}/tack-linux-{path}"
@@ -23,9 +26,7 @@ helium.url = "gh:amaanq/helium-flake"
 nixos-core.url = "gh:manic-systems/nixos-core"
 sops-nix.url = "gh:mic92/sops-nix"
 agent-sandbox.url = "gh:archie-judd/agent-sandbox.nix"
-rummage.url = "gh:barrulus/rummage"
 oxwc.url = "gh:tonybanters/oxwc"
-rex.url = "https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz"
 lamina.url = "gh:iynaix/lamina"
 mangobar.url = "gh:mangowm/mangobar"
 

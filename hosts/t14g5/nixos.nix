@@ -7,8 +7,6 @@
     ./night-led/nixos.nix
   ];
 
-  custom.rex.users = [ "michael" ];
-
   hjem.users.michael = {
     imports = [ ./hjem.nix ];
   };

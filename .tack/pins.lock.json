@@ -15,8 +15,6 @@
     "nixpkgs": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst",
     "openpgp-card-ssh-agent": "git+https://codeberg.org/openpgp-card/ssh-agent.git",
     "oxwc": "git+https://github.com/tonybanters/oxwc.git",
-    "rex": "https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz",
-    "rummage": "git+https://github.com/barrulus/rummage.git",
     "rust-overlay": "git+https://github.com/oxalica/rust-overlay.git",
     "sops-nix": "git+https://github.com/mic92/sops-nix.git",
     "zsh-git-tab": "git+https://github.com/michael-c-buckley/zsh-git-tab.git",
@@ -142,20 +140,6 @@
     "rev": "5b44fa7aff28213b85b35ba06ddf2a39ed47b4a0",
     "narHash": "sha256-Q3/TmUbOETS0DACuAhWTRgdKFcyTgrXGDyDaDQ6DzF8=",
     "lastModified": 1796853964
-  },
-  "rex": {
-    "type": "tarball",
-    "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.0.2-snapshot.3166.tar.gz",
-    "narHash": "sha256-e0bl7/5G/20zthMu3nu4iEBELS9WFjySbhBMOzo9e6Y=",
-    "lastModified": 1797030904
-  },
-  "rummage": {
-    "type": "git",
-    "url": "https://github.com/barrulus/rummage.git",
-    "ref": "HEAD",
-    "rev": "4a8a012ed330313d31b1bd95838107e5944d8cf2",
-    "narHash": "sha256-WgB3VNFOhKsCkP60RHtr//91v3xxnzCj5z/+MYo/h/E=",
-    "lastModified": 1796894174
   },
   "rust-overlay": {
     "type": "git",
