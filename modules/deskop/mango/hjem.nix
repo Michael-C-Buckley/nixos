@@ -7,7 +7,6 @@ let
       cursor_size = 24;
       exec_once = [
         "dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE XDG_SESSION_ID SSH_AUTH_SOCK QT_PLUGIN_PATH QT_QPA_PLATFORMTHEME XCURSOR_THEME XCURSOR_SIZE"
-        "mangobar"
         "kanshi -c /home/michael/.config/kanshi/config"
       ];
     };
