@@ -109,7 +109,7 @@ hide_timeout_ms = 1000
 "Mod+Shift+down" = "window-move-or-workspace-down"
 
 "Mod+B" = "spawn helium"
-"Mod+Return" = "spawn rio"
+"Mod+Return" = "spawn beer"
 "Mod+E" = "spawn luciole"
 
 "Mod+1" = "workspace-switch 1"

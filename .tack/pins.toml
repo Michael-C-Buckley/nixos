@@ -27,6 +27,7 @@ nixos-core.url = "gh:manic-systems/nixos-core"
 sops-nix.url = "gh:mic92/sops-nix"
 agent-sandbox.url = "gh:archie-judd/agent-sandbox.nix"
 oxwc.url = "gh:tonybanters/oxwc"
+beer.url = "git+https://git.notashelf.dev/notashelf/beer.git"
 lamina.url = "gh:iynaix/lamina"
 mangobar.url = "gh:mangowm/mangobar"
 

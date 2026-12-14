@@ -1,6 +1,7 @@
 {
   "$declared": {
     "agent-sandbox": "git+https://github.com/archie-judd/agent-sandbox.nix.git",
+    "beer": "git+https://git.notashelf.dev/notashelf/beer.git",
     "comview-aarch64-darwin": "https://github.com/rockorager/comview/releases/download/{tag}/comview_{version}_darwin_arm64.tar.gz",
     "comview-aarch64-linux": "https://github.com/rockorager/comview/releases/download/{tag}/comview_{version}_linux_arm64.tar.gz",
     "comview-x86_64-linux": "https://github.com/rockorager/comview/releases/download/{tag}/comview_{version}_linux_amd64.tar.gz",
@@ -27,6 +28,14 @@
     "rev": "ee7f36e84cd22cbd93eac65014d4225cb2bad632",
     "narHash": "sha256-Laof4Dpmmz5Fwj1VjoCQfNaGi299Wd057/QmSTmE1ro=",
     "lastModified": 1797022324
+  },
+  "beer": {
+    "type": "git",
+    "url": "https://git.notashelf.dev/notashelf/beer.git",
+    "ref": "HEAD",
+    "rev": "d706cf881f3b55519c41a23bf662da1cf53a73dd",
+    "narHash": "sha256-MruMnRtmRp54nJxdruktlw2b4fwxm9S9Te+ZzfFfGcc=",
+    "lastModified": 1795854097
   },
   "comview-aarch64-darwin": {
     "type": "fixed",

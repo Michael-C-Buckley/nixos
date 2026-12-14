@@ -34,5 +34,7 @@ in
   forPkgs =
     pkgs:
     lib.mapAttrs (name: _: pkgs.${localName name}) (packagesFor pkgs)
-    |> lib.filterAttrs (_: lib.meta.availableOn pkgs.stdenv.hostPlatform);
+    |> lib.filterAttrs (
+      _: package: package != null && lib.meta.availableOn pkgs.stdenv.hostPlatform package
+    );
 }
