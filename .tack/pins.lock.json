@@ -1,7 +1,7 @@
 {
   "$declared": {
     "agent-sandbox": "git+https://github.com/archie-judd/agent-sandbox.nix.git",
-    "beer": "git+https://git.notashelf.dev/notashelf/beer.git",
+    "beer": "git+https://github.com/michael-c-buckley/beer.git",
     "comview-aarch64-darwin": "https://github.com/rockorager/comview/releases/download/{tag}/comview_{version}_darwin_arm64.tar.gz",
     "comview-aarch64-linux": "https://github.com/rockorager/comview/releases/download/{tag}/comview_{version}_linux_arm64.tar.gz",
     "comview-x86_64-linux": "https://github.com/rockorager/comview/releases/download/{tag}/comview_{version}_linux_amd64.tar.gz",
@@ -25,17 +25,17 @@
     "type": "git",
     "url": "https://github.com/archie-judd/agent-sandbox.nix.git",
     "ref": "HEAD",
-    "rev": "ee7f36e84cd22cbd93eac65014d4225cb2bad632",
-    "narHash": "sha256-Laof4Dpmmz5Fwj1VjoCQfNaGi299Wd057/QmSTmE1ro=",
-    "lastModified": 1797022324
+    "rev": "1afd4ad803c6128f752f93b1660a4b406598e297",
+    "narHash": "sha256-ARvhQhgKmLeW5jGqgEKW4QOxOcusvWaLW/K78xKqvWY=",
+    "lastModified": 1797244438
   },
   "beer": {
     "type": "git",
-    "url": "https://git.notashelf.dev/notashelf/beer.git",
+    "url": "https://github.com/michael-c-buckley/beer.git",
     "ref": "HEAD",
-    "rev": "d706cf881f3b55519c41a23bf662da1cf53a73dd",
-    "narHash": "sha256-MruMnRtmRp54nJxdruktlw2b4fwxm9S9Te+ZzfFfGcc=",
-    "lastModified": 1795854097
+    "rev": "e29c944d75c6f3038992079d89ceb3fc0e01b180",
+    "narHash": "sha256-OLXvL02yeXtqjanLlu0vIN014oMPFDWDtbK2b2ncwdA=",
+    "lastModified": 1797165700
   },
   "comview-aarch64-darwin": {
     "type": "fixed",
@@ -89,9 +89,9 @@
     "type": "git",
     "url": "https://github.com/feel-co/hjem.git",
     "ref": "HEAD",
-    "rev": "1b32026163d76a9a4c7825aaf0f1a350babb21d3",
-    "narHash": "sha256-Mg1C5oy6BBuDm9rPtVSLp0MtwaAvqhRV6kK5SMXQ1MU=",
-    "lastModified": 1796609731
+    "rev": "c16b1c02a27e93e6102c2b4814c521bc5127c652",
+    "narHash": "sha256-Np6rVRWsKrhy4C3B97fC1Ru7dQ7I7QHRWbiB+uVxj60=",
+    "lastModified": 1797214812
   },
   "lamina": {
     "type": "git",
@@ -121,9 +121,9 @@
     "type": "git",
     "url": "https://github.com/manic-systems/nixos-core.git",
     "ref": "HEAD",
-    "rev": "046d5338bae9630f0a0122b186199b31452e96bf",
-    "narHash": "sha256-lCpC81+kYJAHnHtaKAmMhqV8DKYeXU4qRiDQPwXOZVM=",
-    "lastModified": 1796444701
+    "rev": "af636334b10427b8829ee450901990faafc07b11",
+    "narHash": "sha256-VMCszva2Pq9gFK3cN27JQgV48V65sFFI6YDMLlG0Cf0=",
+    "lastModified": 1797049464
   },
   "nixpkgs": {
     "type": "tarball",
@@ -154,9 +154,9 @@
     "type": "git",
     "url": "https://github.com/oxalica/rust-overlay.git",
     "ref": "HEAD",
-    "rev": "50e7fb59e4cb12a3371e42eebfb392fe9ffc963d",
-    "narHash": "sha256-KXEAssYuJ2WRdhxEYNBnWWFpcAk7MFJwJxNb5y35FHc=",
-    "lastModified": 1797011676
+    "rev": "620b6d10bec8609fc1978eeab96076a56cbf8221",
+    "narHash": "sha256-1UCh4V8vr2l/OrYeVgwVdDHORYG0XsY0PHi1rqJRqpg=",
+    "lastModified": 1797176844
   },
   "sops-nix": {
     "type": "git",
