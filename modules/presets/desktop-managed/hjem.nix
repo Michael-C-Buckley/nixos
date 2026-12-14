@@ -14,10 +14,7 @@ in
     lib.mkEnableOption "the desktop home preset on a Nix-managed system";
 
   config = lib.mkIf config.custom.presets.desktop-managed.enable {
-    custom = {
-      presets.desktop.enable = on;
-      yubikey.enable = on;
-    };
+    custom.presets.desktop.enable = on;
     programs.hyprland.enable = on;
 
     packages = [

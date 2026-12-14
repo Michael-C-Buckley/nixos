@@ -10,6 +10,7 @@ let
       cursor = pkgs.localCursor;
       cursor_name = "Nordzy-cursors-white";
       cursor_size = 24;
+      theme = "${cursor}/share/icons/${cursor_name}";
       inherit (config.environment.sessionVariables) XCURSOR_THEME XCURSOR_SIZE;
       gtkSettings = ''
         [Settings]
@@ -62,6 +63,27 @@ let
         HYPRCURSOR_SIZE = toString cursor_size;
       };
 
+      hjem.users = lib.mkIf (config.custom.users.michael.enable or false) {
+        michael = {
+          environment.sessionVariables = {
+            XCURSOR_THEME = cursor_name;
+            XCURSOR_SIZE = toString cursor_size;
+            HYPRCURSOR_THEME = "Nordzy-hyprcursors-white";
+            HYPRCURSOR_SIZE = toString cursor_size;
+          };
+          files = {
+            ".icons/default/index.theme".text = "[Icon Theme]\nInherits=${cursor_name}\n";
+            ".Xresources".text = "Xcursor.theme: ${cursor_name}\nXcursor.size: ${toString cursor_size}\n";
+            ".icons/${cursor_name}".source = theme;
+          };
+          xdg.data.files = {
+            "icons/default/index.theme".text =
+              config.hjem.users.michael.files.".icons/default/index.theme".text;
+            "icons/${cursor_name}".source = theme;
+          };
+        };
+      };
+
       xdg.icons.fallbackCursorThemes = [ cursor_name ];
     };
 in
@@ -74,8 +96,5 @@ in
 
   inherit nixosModule;
 
-  config = {
-    imports = [ nixosModule ];
-    hjem.extraModules = [ ./hjem.nix ];
-  };
+  config.imports = [ nixosModule ];
 }

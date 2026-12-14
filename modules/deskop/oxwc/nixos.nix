@@ -77,10 +77,12 @@ let
       # Automatically enable the basic wayland piecewise shell preset
       custom.wayland-shell.enable = mkDefault true;
 
-      hjem.extraModules = [
-        ./hjem.nix
-        { custom.oxwc.enable = mkDefault true; }
-      ];
+      hjem.users = lib.mkIf (config.custom.users.michael.enable or false) {
+        michael.xdg.config.files = {
+          "oxwc/config.lua".source = ./config/config.lua;
+          "oxwc/oxwc.lua".source = ./config/oxwc.lua;
+        };
+      };
 
       environment.systemPackages = builtins.attrValues {
         # The actual oxwc session items
@@ -128,8 +130,5 @@ in
 
   inherit nixosModule;
 
-  config = {
-    imports = [ nixosModule ];
-    hjem.extraModules = [ ./hjem.nix ];
-  };
+  config.imports = [ nixosModule ];
 }

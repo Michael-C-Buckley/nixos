@@ -56,12 +56,13 @@ Hjem presets use `custom.presets.<name>.enable` and set their defaults with
 `mkDefault`, so a home can override a setting:
 
 ```nix
-hjem.users.michael.custom.cursor.enable = false;
+hjem.users.michael.custom.lazygit.enable = true;
 ```
 
 Each user module declares `custom.users.<name>.enable`, imports its own
 `hjem.nix` into its home, and joins the groups of the features that are on.
-Features never name users.
+Tagged NixOS features can set Michael's Hjem configuration directly when his
+user module is enabled.
 
 Upstream modules such as sops-nix and Lanzaboote load whenever Lamina selects
 their feature. Hjem consumers on nix-darwin need declarations for gated
@@ -115,6 +116,5 @@ Enable `programs.gnupg.agent.enable` on NixOS for the `gpg` command and a
 per-user agent. For terminal passphrase prompts, set `GPG_TTY` to the output
 of `tty` in the interactive shell.
 
-For a YubiKey with its OpenPGP application enabled, also set
-`custom.yubikey.enable = true;` on the host. The desktop presets already
-enable that option. Run `gpg --card-status` to check the card.
+The `desktop` tag enables YubiKey support. Run `gpg --card-status` to check
+the card.
