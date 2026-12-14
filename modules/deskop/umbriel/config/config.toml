@@ -64,7 +64,6 @@ repeat_delay = 600
 
 [input.mouse]
 sensitivity = 0.4
-scroll_wheel_step = 60
 
 [input.cursor]
 theme = "Nordzy-cursors-white"
@@ -82,7 +81,7 @@ hide_timeout_ms = 1000
 "Mod+T" = "window-toggle-floating"
 "Mod+P" = "window-toggle-pinned"
 "Mod+F" = "window-toggle-maximize-to-edges"
-"Mod+Shift+Q" = "window-close"
+"Mod+Q" = "window-close"
 "Mod+O" = "overview-toggle"
 "Mod+Space" = "spawn noctalia msg panel-toggle launcher"
 "Mod+Ctrl+Space" = "spawn noctalia msg bar-toggle"
@@ -111,6 +110,7 @@ hide_timeout_ms = 1000
 
 "Mod+B" = "spawn helium"
 "Mod+Return" = "spawn rio"
+"Mod+E" = "spawn luciole"
 
 "Mod+1" = "workspace-switch 1"
 "Mod+2" = "workspace-switch 2"
@@ -158,9 +158,26 @@ default_floating = true
 [window_rule.match]
 app_id = "^dev.noctalia.UmbrielSharePicker$"
 
+# Umbriel 1.0 matches app IDs, so include Helium on every workspace.
+[[window_rule]]
+block_capture = true
+
+[window_rule.match]
+app_id = [
+  "^[Hh]elium(-incognito)?$",
+  "^([Ss]ignal(-desktop)?|org[.]signal[.][Ss]ignal)$",
+  "^(telegram-desktop|TelegramDesktop|org[.]telegram[.]desktop)$",
+]
+
 [[layer_rule]]
 blur = true
 blur_ignore_alpha = 0.5
 
 [layer_rule.match]
 namespace = '^noctalia-(bar-[^"]+|notification|dock|panel|attached-panel|osd)$'
+
+[[layer_rule]]
+block_capture = true
+
+[layer_rule.match]
+namespace = "^noctalia-notification$"
