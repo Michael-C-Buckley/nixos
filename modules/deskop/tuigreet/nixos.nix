@@ -9,12 +9,14 @@
       ...
     }:
     let
+      inherit (config.services.displayManager.sessionData) desktops sessionNames;
       command =
-        if lib.elem "oxwc" config.services.displayManager.sessionData.sessionNames then
+        if lib.elem "umbriel" sessionNames then
+          "start-umbriel"
+        else if lib.elem "oxwc" sessionNames then
           "oxwc-session"
         else
           "start-hyprland";
-      inherit (config.services.displayManager.sessionData) desktops;
     in
     {
       _file = __curPos.file;

@@ -17,7 +17,7 @@
 
   services.greetd.settings.initial_session = {
     user = "michael";
-    command = "start-hyprland";
+    command = "start-umbriel";
   };
 
   users.users.michael.uid = 1000;
