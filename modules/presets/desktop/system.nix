@@ -35,7 +35,6 @@ in
       curl
       zathura
       ;
-    beer = pkgs.localBeer;
     ns = pkgs.localNs;
     # Use the appropriate password store
     helium-widevine = inputs.helium.packages.${system}.helium-widevine.override {
