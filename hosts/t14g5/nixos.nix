@@ -1,6 +1,7 @@
 {
   imports = [
     ./_boot.nix
+    ./hardware/cachyos.nix
     ./hardware/system.nix
     ./hardware/nixos.nix
     ./network/nixos.nix

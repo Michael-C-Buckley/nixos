@@ -1,4 +1,5 @@
-{ pkgs, ... }: {
+{ lib, pkgs, ... }:
+{
   boot = {
     initrd = {
       availableKernelModules = [
@@ -20,7 +21,7 @@
         "hid_generic"
       ];
     };
-    kernelPackages = pkgs.linuxPackages_xanmod_stable;
+    supportedFilesystems.zfs = true;
     kernelParams = [ "amd_pstate=active" ];
     kernelModules = [
       "kvm"
@@ -33,6 +34,13 @@
       "dm_mod"
       "btrfs"
     ];
+  };
+
+  # I have a custom kernel that I tweak and exclude modules from
+  # So it is prudent to have a dist kernel backup
+  specialisation.nixpkgs-lts.configuration = {
+    disabledModules = [ ./cachyos.nix ];
+    boot.kernelPackages = lib.mkForce pkgs.linuxPackages;
   };
 
   hardware.cpu.amd.updateMicrocode = true;

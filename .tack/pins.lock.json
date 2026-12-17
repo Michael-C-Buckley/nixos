@@ -2,6 +2,7 @@
   "$declared": {
     "agent-sandbox": "git+https://github.com/archie-judd/agent-sandbox.nix.git",
     "beer": "git+https://github.com/michael-c-buckley/beer.git",
+    "cachyos": "git+https://github.com/xddxdd/nix-cachyos-kernel.git",
     "comview-aarch64-darwin": "https://github.com/rockorager/comview/releases/download/{tag}/comview_{version}_darwin_arm64.tar.gz",
     "comview-aarch64-linux": "https://github.com/rockorager/comview/releases/download/{tag}/comview_{version}_linux_arm64.tar.gz",
     "comview-x86_64-linux": "https://github.com/rockorager/comview/releases/download/{tag}/comview_{version}_linux_amd64.tar.gz",
@@ -36,6 +37,14 @@
     "rev": "e29c944d75c6f3038992079d89ceb3fc0e01b180",
     "narHash": "sha256-OLXvL02yeXtqjanLlu0vIN014oMPFDWDtbK2b2ncwdA=",
     "lastModified": 1797165700
+  },
+  "cachyos": {
+    "type": "git",
+    "url": "https://github.com/xddxdd/nix-cachyos-kernel.git",
+    "ref": "HEAD",
+    "rev": "bd6bee82c917133a4992ed83e11306806a46a274",
+    "narHash": "sha256-aVvBHSNFqc5Ggk5usLnYr8c6/yUx3BW1ckhZNSoGUcs=",
+    "lastModified": 1797232957
   },
   "comview-aarch64-darwin": {
     "type": "fixed",
