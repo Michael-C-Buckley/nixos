@@ -20,4 +20,5 @@ extend-exclude = [
   "**/*.age",
   "secrets/**",
   "features/nvim/config/nvim-pack-lock.json",
+  "**/modprobed.db",
 ]
