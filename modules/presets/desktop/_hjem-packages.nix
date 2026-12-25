@@ -5,6 +5,6 @@ pkgs: with pkgs; [
   localHelix
   imv
   mpv
-  xarchiver
+  luciole
   zathura
 ]

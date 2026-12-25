@@ -26,25 +26,25 @@
     "type": "git",
     "url": "https://github.com/archie-judd/agent-sandbox.nix.git",
     "ref": "HEAD",
-    "rev": "1afd4ad803c6128f752f93b1660a4b406598e297",
-    "narHash": "sha256-ARvhQhgKmLeW5jGqgEKW4QOxOcusvWaLW/K78xKqvWY=",
-    "lastModified": 1797244438
+    "rev": "317dc14cda8695367bc272b760e1da4b1ce38c21",
+    "narHash": "sha256-AjkAtttwen97QRyOKRCAKMiChh70Im0Hrzn/4XraEvk=",
+    "lastModified": 1797962255
   },
   "beer": {
     "type": "git",
     "url": "https://github.com/michael-c-buckley/beer.git",
     "ref": "HEAD",
-    "rev": "e29c944d75c6f3038992079d89ceb3fc0e01b180",
-    "narHash": "sha256-OLXvL02yeXtqjanLlu0vIN014oMPFDWDtbK2b2ncwdA=",
-    "lastModified": 1797165700
+    "rev": "0c72a35b4d8e35cfe3ea909b082b9c8efe7cd14f",
+    "narHash": "sha256-QY/+Zxu4jcOTjMOR9O1v22dFyp/ARGU4i/IvaNWjvY4=",
+    "lastModified": 1797610339
   },
   "cachyos": {
     "type": "git",
     "url": "https://github.com/xddxdd/nix-cachyos-kernel.git",
     "ref": "HEAD",
-    "rev": "bd6bee82c917133a4992ed83e11306806a46a274",
-    "narHash": "sha256-aVvBHSNFqc5Ggk5usLnYr8c6/yUx3BW1ckhZNSoGUcs=",
-    "lastModified": 1797232957
+    "rev": "70bd3dadd8a7f919029743463e5256865c00b23d",
+    "narHash": "sha256-2liMWpyZrp/mq1OVZ93TomMK7CzCnGRvG+BHn9dKmiM=",
+    "lastModified": 1798150888
   },
   "comview-aarch64-darwin": {
     "type": "fixed",
@@ -74,9 +74,9 @@
     "type": "git",
     "url": "https://github.com/ipetkov/crane.git",
     "ref": "HEAD",
-    "rev": "5b11710bb76ad7a97764dc630775a89d34d8c019",
-    "narHash": "sha256-YWX0RjFUUEPLpV0YAtHc9YNWkcR8Y7RDJ97E5Dmo5gE=",
-    "lastModified": 1796168165
+    "rev": "d34be037e76a38deabf3b0e5605781e667f806f0",
+    "narHash": "sha256-nyuiKlVSUR0uSPxoChkjRiOyr9zib9OAqIDFeCLYntU=",
+    "lastModified": 1797626930
   },
   "fast-abbr-highlighting": {
     "type": "git",
@@ -90,17 +90,17 @@
     "type": "git",
     "url": "https://github.com/amaanq/helium-flake.git",
     "ref": "HEAD",
-    "rev": "1f35bf550d7416f6ce593dfc116f4728b11ab971",
-    "narHash": "sha256-ksdN067di8A+iNAeo9kk+qK6xcIVGfNq0x3HMjarAP8=",
-    "lastModified": 1797010493
+    "rev": "f58b0dc0c9992b3221124fc5216e05e8ca0e420c",
+    "narHash": "sha256-zPakfVd5gYHDEdW4VhDPxrS8ElPaA7fSk5qnPjEyH8A=",
+    "lastModified": 1797855445
   },
   "hjem": {
     "type": "git",
     "url": "https://github.com/feel-co/hjem.git",
     "ref": "HEAD",
-    "rev": "c16b1c02a27e93e6102c2b4814c521bc5127c652",
-    "narHash": "sha256-Np6rVRWsKrhy4C3B97fC1Ru7dQ7I7QHRWbiB+uVxj60=",
-    "lastModified": 1797214812
+    "rev": "30de372598c69d4e9e60d8dc475b94ade5374f6d",
+    "narHash": "sha256-olKRa9I/qbBn7Al2xLxLUNc4Bv+vYikOXwHlxkswUTw=",
+    "lastModified": 1797908924
   },
   "lamina": {
     "type": "git",
@@ -114,32 +114,32 @@
     "type": "git",
     "url": "https://github.com/nix-community/lanzaboote.git",
     "ref": "HEAD",
-    "rev": "69c7f74b872aae4f360bdd0050106e0fddfed7aa",
-    "narHash": "sha256-Yb47Gb1KlSGsedQuAqdDz/NNr9goz9PI+uCBDybN9Cs=",
-    "lastModified": 1794657966
+    "rev": "0780d2a09dc4b658c0a18194533eea1458a18e9a",
+    "narHash": "sha256-8A1nNzhiSSPnWYsQ56PP+N3tlScZNPmRMj/E1y8bkTo=",
+    "lastModified": 1797969804
   },
   "mangobar": {
     "type": "git",
     "url": "https://github.com/mangowm/mangobar.git",
     "ref": "HEAD",
-    "rev": "56b5468b1115eda2b9549d2fcec6a81c82359d74",
-    "narHash": "sha256-FOMZbBW7gHSUJwADW4FS/5x7nCRCeAKuMfCZZBb9Wtw=",
-    "lastModified": 1796211069
+    "rev": "87c17102b74d219146b687e2fdbe1fa0494e6f1f",
+    "narHash": "sha256-cP81I/R4wAgMpAfjmJNILpb/P/AacCDz7OwC2i8BOZk=",
+    "lastModified": 1798126310
   },
   "nixos-core": {
     "type": "git",
     "url": "https://github.com/manic-systems/nixos-core.git",
     "ref": "HEAD",
-    "rev": "af636334b10427b8829ee450901990faafc07b11",
-    "narHash": "sha256-VMCszva2Pq9gFK3cN27JQgV48V65sFFI6YDMLlG0Cf0=",
-    "lastModified": 1797049464
+    "rev": "39094835860332893ee529b84b9e128aec5cae91",
+    "narHash": "sha256-tOHehBcRADpYrsPnTYvXP2P0vNgNcKlPsv6oatq4pJE=",
+    "lastModified": 1797654461
   },
   "nixpkgs": {
     "type": "tarball",
-    "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1139489.a349d4b3ce42/nixexprs.tar.zst?lastModified=1796840808&rev=a349d4b3ce421fa2a68b233bf13609665ebf0884",
-    "rev": "a349d4b3ce421fa2a68b233bf13609665ebf0884",
-    "narHash": "sha256-/BtPGTioJrhfoKmAmXocXl74Wx/yhWGm0HCiJ/Fvmmk=",
-    "lastModified": 1796840808
+    "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1151249.cdaea047fcab/nixexprs.tar.zst?lastModified=1798133650&rev=cdaea047fcab9e534ffff5011e32872ec500665d",
+    "rev": "cdaea047fcab9e534ffff5011e32872ec500665d",
+    "narHash": "sha256-ejmD5mC0S2N2E7mJDaY4AW9CZSJ1CThjysHPc/swVrg=",
+    "lastModified": 1798133650
   },
   "openpgp-card-ssh-agent": {
     "type": "git",
@@ -155,25 +155,25 @@
     "type": "git",
     "url": "https://github.com/tonybanters/oxwc.git",
     "ref": "HEAD",
-    "rev": "5b44fa7aff28213b85b35ba06ddf2a39ed47b4a0",
-    "narHash": "sha256-Q3/TmUbOETS0DACuAhWTRgdKFcyTgrXGDyDaDQ6DzF8=",
-    "lastModified": 1796853964
+    "rev": "b26c366be5310f7daeebb971555ab9ebfec5e595",
+    "narHash": "sha256-m1NbYKy0e5CaAEpxaJssH09h5odTwhQFr0xnOGr8gTI=",
+    "lastModified": 1797550190
   },
   "rust-overlay": {
     "type": "git",
     "url": "https://github.com/oxalica/rust-overlay.git",
     "ref": "HEAD",
-    "rev": "620b6d10bec8609fc1978eeab96076a56cbf8221",
-    "narHash": "sha256-1UCh4V8vr2l/OrYeVgwVdDHORYG0XsY0PHi1rqJRqpg=",
-    "lastModified": 1797176844
+    "rev": "cd348bd66904e06aa4b086710f02488146d47b65",
+    "narHash": "sha256-zR9G53h4TAvsmN52sMBS+rL/vtlmomckxqg9Fj0D1aY=",
+    "lastModified": 1798188568
   },
   "sops-nix": {
     "type": "git",
     "url": "https://github.com/mic92/sops-nix.git",
     "ref": "HEAD",
-    "rev": "c60841d57ffe90c58b845298e873b63cca15afdd",
-    "narHash": "sha256-FvrkC+tXHYwaAMUzBfKDwbQIvxBHfwhRmUEOt8Tr8gc=",
-    "lastModified": 1796436265
+    "rev": "031cadb3ecf121a36c6808fd920bc7475e4215e7",
+    "narHash": "sha256-aE8NIdGrZ/b9c6htSyYU7kl9tEXyLayCduCYMewX1Yw=",
+    "lastModified": 1796704025
   },
   "zsh-git-tab": {
     "type": "git",

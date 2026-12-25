@@ -111,6 +111,10 @@ let
         ];
         config.oxwc = {
           default = "gtk";
+          "org.freedesktop.impl.portal.FileChooser" = [
+            "luciole"
+            "gtk"
+          ];
           "org.freedesktop.impl.portal.ScreenCast" = [ "luminous" ];
           "org.freedesktop.impl.portal.Screenshot" = [ "luminous" ];
           "org.freedesktop.impl.portal.Secret" = [ "oo7-portal" ];

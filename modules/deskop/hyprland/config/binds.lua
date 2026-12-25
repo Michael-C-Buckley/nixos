@@ -6,7 +6,7 @@ local browser = "helium --profile-directory=Default"
 local browser2 = "gtk-launch helium-incognito"
 local personalBrowser = 'helium --profile-directory="Profile 1"'
 local menu = "noctalia msg panel-toggle launcher"
-local fileManager = "pcmanfm"
+local fileManager = "luciole"
 local powerCommand = os.getenv("HYPRLAND_POWER_COMMAND") or "systemctl"
 
 for i = 1, 10 do

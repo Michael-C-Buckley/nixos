@@ -1,7 +1,7 @@
 {
   lib,
   browser ? "helium.desktop",
-  files ? "pcmanfm",
+  files ? "dev.noctalia.luciole",
 }:
 let
   textTypes = lib.genAttrs [
@@ -61,6 +61,7 @@ let
     "image/qoi"
   ] (_: "imv.desktop");
 
+  # Match the archive formats advertised by Luciole's desktop entry.
   archiveTypes = lib.genAttrs [
     "application/zip"
     "application/x-7z-compressed"
@@ -69,16 +70,15 @@ let
     "application/x-rar-compressed"
     "application/x-tar"
     "application/x-compressed-tar"
+    "application/x-bzip2-compressed-tar"
     "application/x-bzip-compressed-tar"
     "application/x-xz-compressed-tar"
-    "application/x-lzma-compressed-tar"
     "application/x-zstd-compressed-tar"
     "application/gzip"
-    "application/x-gzip"
     "application/x-bzip2"
     "application/x-xz"
     "application/zstd"
-  ] (_: "xarchiver.desktop");
+  ] (_: "dev.noctalia.luciole.desktop");
 
   documentTypes = lib.genAttrs [
     "application/vnd.oasis.opendocument.text"

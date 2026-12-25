@@ -9,10 +9,13 @@ let
   pwStore = if config.services.oo7.enable then "gnome-libsecret" else "basic";
 in
 {
+  services.gvfs.enable = true;
+  xdg.portal.extraPortals = [ pkgs.luciole ];
+
   environment.systemPackages = builtins.attrValues {
     inherit (pkgs)
       cage
-      pcmanfm
+      luciole
       pavucontrol
       wavemon
       gparted
@@ -27,7 +30,6 @@ in
       mpv
       rio
       imv
-      xarchiver
       ffmpegthumbnailer
       nix-tree
       jq

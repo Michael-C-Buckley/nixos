@@ -25,6 +25,9 @@
         hardwareClockInLocalTime = false;
       };
 
+      # Python's docs are currently failing at time of writing
+      documentation.doc.enable = false;
+
       system.nixos-core.enable = true;
 
       services.openssh.enable = lib.mkDefault true;

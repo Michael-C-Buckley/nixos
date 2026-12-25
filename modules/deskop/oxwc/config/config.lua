@@ -111,7 +111,7 @@ local key = wm.key
 key.bind({ modkey }, "Return", wm.spawn_terminal(), "Open terminal")
 key.bind({ modkey }, "D", wm.spawn("rofi -show drun"), "Launcher")
 key.bind({ modkey }, "R", wm.spawn("fuzzel"), "Open fuzzel")
-key.bind({ modkey }, "E", wm.spawn("pcmanfm"), "Open file manager")
+key.bind({ modkey }, "E", wm.spawn("luciole"), "Open file manager")
 key.bind({ modkey }, "B", wm.spawn("helium --profile-directory=Default"), "Open Helium")
 key.bind(
   { modkey, "Mod1" },

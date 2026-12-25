@@ -23,12 +23,12 @@
         iperf3
 
         # Layer 2
-        bridge-utils
         cdpr
         lldpd
         vlan
 
         # Layer 3
+        iproute2
         dhcpcd
         frr
         inetutils

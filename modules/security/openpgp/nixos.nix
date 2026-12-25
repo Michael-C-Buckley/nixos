@@ -6,7 +6,7 @@
     {
       environment.systemPackages = with pkgs; [
         openpgp-card-tools
-        sequoia-sq
+        #sequoia-sq # Failing to build
         localOpenpgpCardSshAgent
       ];
     };
