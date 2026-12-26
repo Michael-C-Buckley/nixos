@@ -22,8 +22,9 @@ is `hjemModules.desktop` and `users/michael/nixos.nix` is `nixosModules.michael`
 Use distinct directory names for entries of the same kind.
 
 Rootbeer uses explicit Lua imports. The [base preset](presets/base/rootbeer.lua)
-selects features and general CLI tools. Each feature declares its own packages
-and links individual files from its `config/` directory. See the
+selects features and general CLI tools. The optional
+[desktop preset](presets/desktop/rootbeer.lua) configures host-installed
+graphical applications using the same package lock. See the
 [Rootbeer setup](../docs/rootbeer.md) for the deployment conventions.
 
 In `nixos.nix`, `tags` selects host roles, `config` contains the NixOS module,

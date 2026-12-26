@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-# writeShellApplication supplies Bash strict mode and the required tools.
+set -euo pipefail
 : "${XDG_RUNTIME_DIR:?Hyprland needs an XDG runtime directory}"
 : "${HYPRLAND_INSTANCE_SIGNATURE:?Run this from a Hyprland session}"
 umask 077

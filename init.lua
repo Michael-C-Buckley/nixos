@@ -8,7 +8,7 @@ assert(distro, "Could not identify the Linux distribution")
 assert(distro ~= "nixos", "NixOS homes are managed by Hjem")
 
 rb.profile.define({
-  profiles = { base = {} },
+  profiles = { base = {}, linux_desktop = { "linux_desktop" } },
   strategy = function(ctx)
     local cli = ctx.cli()
     if cli then
@@ -24,6 +24,7 @@ rb.profile.define({
   end,
 })
 
-rb.profile.when("base", function()
-  require("modules/presets/base/rootbeer")
+require("modules/presets/base/rootbeer")
+rb.profile.when("linux_desktop", function()
+  require("modules/presets/desktop/rootbeer")
 end)

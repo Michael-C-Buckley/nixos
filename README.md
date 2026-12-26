@@ -32,6 +32,8 @@ adapter in `modules/hjem` provides the activation hook.
 
 On Debian and other non-NixOS Linux machines, [Rootbeer](docs/rootbeer.md)
 installs my CLI tools and links the same raw configs from this checkout.
+The optional [Linux desktop profile](docs/rootbeer.md#linux-desktop)
+configures Umbriel, Hyprland, Noctalia and Kitty.
 The [Lua entry point](init.lua) runs independently of the flake.
 
 ### Portability

@@ -4,12 +4,12 @@
 # The region is picked while redaction is still active; the rules are lifted
 # only for the grim capture, so a running screen share sees them for at most
 # that one frame.
-# writeShellApplication supplies Bash strict mode and the required tools.
+set -euo pipefail
 
 geometry=$(slurp) || exit 0 # selection cancelled
 
 umask 077 # the image may contain private windows
-file="/tmp/screenshot-private-$(date +%Y%m%d-%H%M%S).png"
+file=$(mktemp "/tmp/screenshot-private-$(date +%Y%m%d-%H%M%S)-XXXXXXXX.png")
 
 set_private_rules() {
 	[[ $(hyprctl eval "PrivateCapture.set_enabled($1)") == ok ]]

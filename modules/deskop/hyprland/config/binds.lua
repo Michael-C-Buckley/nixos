@@ -1,12 +1,12 @@
 -- Based heavily on the default config
 
 local mainMod = "SUPER"
-local terminal = "rio"
-local browser = "helium --profile-directory=Default"
+local terminal = os.getenv("HYPRLAND_TERMINAL") or "rio"
+local browser = os.getenv("HYPRLAND_BROWSER") or "helium --profile-directory=Default"
 local browser2 = "gtk-launch helium-incognito"
 local personalBrowser = 'helium --profile-directory="Profile 1"'
 local menu = "noctalia msg panel-toggle launcher"
-local fileManager = "luciole"
+local fileManager = os.getenv("HYPRLAND_FILE_MANAGER") or "luciole"
 local powerCommand = os.getenv("HYPRLAND_POWER_COMMAND") or "systemctl"
 
 for i = 1, 10 do
