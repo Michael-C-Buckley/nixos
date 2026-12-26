@@ -32,10 +32,11 @@ let
       '';
 
   config = pkgs.runCommand "git-config" { nativeBuildInputs = [ git ]; } ''
-    install -Dm644 ${./config/config} "$out/defaults"
+    # Flatten the shared defaults so overrides can also remove shared keys.
+    mkdir -p "$out"
+    cat ${./config/common.inc} ${./config/config} > "$out/defaults"
+    git config --file "$out/defaults" --unset-all include.path
     ${applySetting "core.excludesfile" ./config/ignore}
-    # Only the portable user config can find local.inc beside itself.
-    git config --file "$out/defaults" --fixed-value --unset-all include.path local.inc || [ "$?" -eq 5 ]
     ${lib.concatStrings (lib.mapAttrsToList applySetting settings)}
 
     # Keep Git's platform system config ahead of the package defaults.

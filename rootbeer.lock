@@ -1,0 +1,210 @@
+{
+  "schema": 5,
+  "packages": {
+    "age": {
+      "x86_64-linux": {
+        "version": "1.4.0",
+        "key": "gkxrvcnlrkbwxqmnkw44tncg5dxqarqz",
+        "manifest": "sha256:4a852297b87af3fd68f28b5177b17528f9bb3e7964acd6b4ee2ead6ddb468d55",
+        "bins": [
+          "age",
+          "age-keygen"
+        ]
+      }
+    },
+    "bat": {
+      "x86_64-linux": {
+        "version": "0.27.0",
+        "key": "g3fpplajjq2oleehmxbhcckxnpuxpwvv",
+        "manifest": "sha256:7ffb9cf0e136194376b9e9a7999a117a1eb79f6f4083f8b07fd02d0269efcd77",
+        "bins": [
+          "bat"
+        ]
+      }
+    },
+    "delta": {
+      "x86_64-linux": {
+        "version": "0.25.0",
+        "key": "mz7pmz4fz7ktrfwjfyx5b5kwysbuon7q",
+        "manifest": "sha256:19de50f800d56af8dae323008eb5abcaa4d03e07e18b26d437702d82b89e7f81",
+        "bins": [
+          "delta"
+        ]
+      }
+    },
+    "direnv": {
+      "x86_64-linux": {
+        "version": "2.38.2",
+        "key": "xerxnkcsxkf357qp2w4wtvfkvqviploa",
+        "manifest": "sha256:b2f3c78560e5fcf598ce6303d32c66594585ea1c84b601ad72af0801463860f7",
+        "bins": [
+          "direnv"
+        ]
+      }
+    },
+    "dust": {
+      "x86_64-linux": {
+        "version": "1.2.8",
+        "key": "qlxcj26xzhsr2aoqw4mls75vdf6ogmsu",
+        "manifest": "sha256:287cc2ebe16e6b488d1e3abd01451cb3744d94d02c7eb94afe5c113d0555ed60",
+        "bins": [
+          "dust"
+        ]
+      }
+    },
+    "eza": {
+      "x86_64-linux": {
+        "version": "0.23.5",
+        "key": "zuqfehxjjdwwfqkuldgom5q7shjjs3i4",
+        "manifest": "sha256:d0a0193aeacbe3ff8684fd52cd3a37d50c7eb460c03df116b093ff17c281a7d1",
+        "bins": [
+          "eza"
+        ]
+      }
+    },
+    "fd": {
+      "x86_64-linux": {
+        "version": "10.5.2",
+        "key": "punyzihks7rd25sf2i2mrekmyfz7bmmv",
+        "manifest": "sha256:f882d0ee326f68456e7a149d516fb98025d206de06cd609529182c832878a22a",
+        "bins": [
+          "fd"
+        ]
+      }
+    },
+    "fzf": {
+      "x86_64-linux": {
+        "version": "0.76.0",
+        "key": "zy7lxdwttgggywo6b6jrwpstplojllhm",
+        "manifest": "sha256:4b3b2ebf0422c4d180ef6be58882bb760bc64b08e948993f3717d2d6cc8dddbc",
+        "bins": [
+          "fzf"
+        ]
+      }
+    },
+    "git": {
+      "x86_64-linux": {
+        "version": "2.98.0",
+        "key": "kr43ffqg2aaw2lkentcbs36dagf54ij6",
+        "manifest": "sha256:c97721007d12cb33a0ed79e76cc3105d44d7cf412f6afc6f381f114b0de8b674",
+        "bins": [
+          "git",
+          "git-receive-pack",
+          "git-upload-archive",
+          "git-upload-pack"
+        ]
+      }
+    },
+    "jq": {
+      "x86_64-linux": {
+        "version": "1.8.2",
+        "key": "vhe6wmvlfupt34gceu5mdqfnheywtybw",
+        "manifest": "sha256:44a4bf844bd017281373913635b5e829ed271c4192c62c52c05eb37e50b9815a",
+        "bins": [
+          "jq"
+        ]
+      }
+    },
+    "lazygit": {
+      "x86_64-linux": {
+        "version": "0.69.0",
+        "key": "cdu53aei7cjwg44yzdr34dghm2yqqzcj",
+        "manifest": "sha256:04faa278b0e97368c5d004451286e392eb32207f898fe66df69f43c68021f938",
+        "bins": [
+          "lazygit"
+        ]
+      }
+    },
+    "neovim": {
+      "x86_64-linux": {
+        "version": "0.13.0",
+        "key": "qljcodligb7tienio4fe3ph5qgwknr3u",
+        "manifest": "sha256:0e549e0ccd096809d3b84d933dd683d8742e6db0bf06b6768c8eae57ee49679f",
+        "bins": [
+          "nvim"
+        ]
+      }
+    },
+    "ripgrep": {
+      "x86_64-linux": {
+        "version": "16.0.0",
+        "key": "kbox3qiprj5wllvs6lkzwbntlewjpj77",
+        "manifest": "sha256:c9be7a271d2faf9193dafe386f32889c344683bf4466e2df26151d893c148fed",
+        "bins": [
+          "rg"
+        ]
+      }
+    },
+    "rsync": {
+      "x86_64-linux": {
+        "version": "3.5.2",
+        "key": "phdwl6mbhsz3sj6wd2w67k3pcdcjfouv",
+        "manifest": "sha256:d6a9ab39a39ba487f5ef6ea85828cb2dbf06e8d2433b798d3f998ce75bc6bc62",
+        "bins": [
+          "rsync"
+        ]
+      }
+    },
+    "starship": {
+      "x86_64-linux": {
+        "version": "1.28.1",
+        "key": "kibrnjt6todgvun4f76uyt57let7xq4h",
+        "manifest": "sha256:0573717b954f901808c9d982fae87713a96e9de1da7d107367f31f8ad29341bd",
+        "bins": [
+          "starship"
+        ]
+      }
+    },
+    "tree-sitter": {
+      "x86_64-linux": {
+        "version": "0.27.3",
+        "key": "f2txihz2lt6mk5sjtfdt5c5jyuvjwjd2",
+        "manifest": "sha256:eedca573c5ec4767abcd2c14ffd0e7225d44f30a38c990893b26dfb89cc11528",
+        "bins": [
+          "tree-sitter"
+        ]
+      }
+    },
+    "uv": {
+      "x86_64-linux": {
+        "version": "0.14.0",
+        "key": "tofndjlecfgxxwlbx4tnx43lkzzpcqcc",
+        "manifest": "sha256:519d692dc261292113b9276b0707a567a7476337f2f7ee6fe85b35b4659b655c",
+        "bins": [
+          "uv",
+          "uvx"
+        ]
+      }
+    },
+    "zig": {
+      "x86_64-linux": {
+        "version": "0.17.1",
+        "key": "76fch7gvf22n2qmiqgylywktk52r4jon",
+        "manifest": "sha256:8d412c2923cf753ab7ae136a5b128662f663db61acbb7de6675a1976b0b69038",
+        "bins": [
+          "zig"
+        ]
+      }
+    },
+    "zoxide": {
+      "x86_64-linux": {
+        "version": "0.11.0",
+        "key": "zfvhypp2vcpq3mmgvb66qhytdkho4tzj",
+        "manifest": "sha256:6205da139bee3a0b43f3b922eaecaebbde716951694e7a8ccd0b72b54f0e3b0e",
+        "bins": [
+          "zoxide"
+        ]
+      }
+    },
+    "zsh": {
+      "x86_64-linux": {
+        "version": "5.9.3",
+        "key": "h3l3wliaeile62l6c45572yjngldveny",
+        "manifest": "sha256:490dcb8b0710780a213c33f2186a72c21bf67da9024c6affb035a568523fe603",
+        "bins": [
+          "zsh"
+        ]
+      }
+    }
+  }
+}

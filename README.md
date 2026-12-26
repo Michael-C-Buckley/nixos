@@ -28,6 +28,12 @@ The flake exports reusable Hjem modules as paths under `hjemModules`, and
 `hjemModules.default` imports all feature and preset Hjem modules. The NixOS
 adapter in `modules/hjem` provides the activation hook.
 
+### Rootbeer
+
+On Debian and other non-NixOS Linux machines, [Rootbeer](docs/rootbeer.md)
+installs my CLI tools and links the same raw configs from this checkout.
+The [Lua entry point](init.lua) runs independently of the flake.
+
 ### Portability
 
 This is an implicit one, though I want my computing experience to be durable as I progress.

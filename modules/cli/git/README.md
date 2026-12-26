@@ -3,11 +3,19 @@
 I ship a wrapped git which can be useful.
 The wrapped `git` package loads the shared defaults after the platform's system
 config. Git still reads user and repository configuration as usual. Put
-machine-local settings in `~/.gitconfig` or `$XDG_CONFIG_HOME/git/config`.
+machine-local settings in `~/.gitconfig` or, with Hjem or Rootbeer, in
+`~/.config/git/local.inc`.
 
 ## Design
 
-The wrapper reads the [shared Git config](config/config). You can override its settings with Nix attributes.
+[Shared defaults](config/common.inc) cover editing, branches, merges and
+rebases. [Nix settings](config/config) add my personal identity, signing,
+Comview and SOPS. [Rootbeer settings](config/rootbeer.inc) use Delta and
+leave identity, credentials and signing to the machine. Both home configs
+include `local.inc` last.
+
+The Nix wrapper combines the shared and Nix settings at build time. You can
+override its settings with Nix attributes.
 
 ```nix
 flake.packages.${system}.git.override {

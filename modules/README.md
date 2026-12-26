@@ -11,6 +11,7 @@ and `users/`.
 | --------------------- | ------------------------------------------------------------- |
 | `nixos.nix` | Lamina entry point for `nixosModules.<name>` |
 | `hjem.nix` | `hjemModules.<name>` |
+| `rootbeer.lua` | Optional Linux home feature loaded by a Rootbeer preset |
 | `packages.nix` | Lamina package declarations for a directory without NixOS configuration |
 | `package.nix` | Package recipe called by `nixos.nix` or `packages.nix` |
 | `config/` | `configPaths.<name>` |
@@ -19,6 +20,11 @@ and `users/`.
 the name of its immediate parent directory, so `presets/desktop/hjem.nix`
 is `hjemModules.desktop` and `users/michael/nixos.nix` is `nixosModules.michael`.
 Use distinct directory names for entries of the same kind.
+
+Rootbeer uses explicit Lua imports. The [base preset](presets/base/rootbeer.lua)
+selects features and general CLI tools. Each feature declares its own packages
+and links individual files from its `config/` directory. See the
+[Rootbeer setup](../docs/rootbeer.md) for the deployment conventions.
 
 In `nixos.nix`, `tags` selects host roles, `config` contains the NixOS module,
 and `packages` declares any companion packages. Where `config` also registers

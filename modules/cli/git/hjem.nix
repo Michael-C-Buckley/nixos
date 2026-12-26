@@ -20,6 +20,7 @@ in
     environment.sessionVariables.PATH = lib.mkIf cfg.deployKeys.enable "${pkgs.localGitSshDeploy}/bin:${config.environment.profileDirectory}/bin:\${PATH}";
     xdg.config.files = {
       "git/config".source = ./config/config;
+      "git/common.inc".source = ./config/common.inc;
       "git/ignore".source = ./config/ignore;
     };
   };

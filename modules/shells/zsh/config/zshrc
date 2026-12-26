@@ -56,6 +56,11 @@ alias nix='noglob nix'
 # Basic prompt for when no starship
 PROMPT='%F{cyan}%~%f %# '
 
+# Make Rootbeer commands visible before testing aliases and loading plugins.
+if [[ -x /opt/rb/profiles/$UID/user/bin/rb ]]; then
+  eval "$(/opt/rb/profiles/$UID/user/bin/rb env)"
+fi
+
 # Shared aliases apply only when the command they run is available, so ls stays
 # plain ls without eza.
 _shell_alias() {
@@ -70,11 +75,6 @@ HISTFILE=$ZDOTDIR/.zsh_history
 HISTSIZE=10000
 SAVEHIST=10000
 HISTORY_IGNORE='(ls|ls *)'
-
-# Activate a rootbeer profile if it exists
-if [[ -x /opt/rb/profiles/$UID/user/bin/rb ]]; then
-  eval "$(/opt/rb/profiles/$UID/user/bin/rb env)"
-fi
 
 # Plugins load from ZSH_PLUGIN_DIR (one directory per repository, provided by
 # Nix) when it is set, and through zcomet otherwise. `ZSH_PLUGIN_DIR= zsh`
