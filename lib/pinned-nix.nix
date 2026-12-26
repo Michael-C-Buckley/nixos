@@ -2,8 +2,9 @@
 inputs:
 let
   # Tack also exposes a __functor; only register actual flake inputs.
+  # Keep the standalone Home Manager input out of the NixOS and Hjem registries.
   flakes = lib.filterAttrs (
-    _: input: builtins.isAttrs input && input._type or null == "flake"
+    name: input: name != "home-manager" && builtins.isAttrs input && input._type or null == "flake"
   ) inputs;
 in
 {

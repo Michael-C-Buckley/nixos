@@ -10,6 +10,7 @@
     "fast-abbr-highlighting": "git+https://github.com/5A6F65/fast-abbr-highlighting.git",
     "helium": "git+https://github.com/amaanq/helium-flake.git",
     "hjem": "git+https://github.com/feel-co/hjem.git",
+    "home-manager": "git+https://github.com/nix-community/home-manager.git",
     "lamina": "git+https://github.com/iynaix/lamina.git",
     "lanzaboote": "git+https://github.com/nix-community/lanzaboote.git",
     "mangobar": "git+https://github.com/mangowm/mangobar.git",
@@ -101,6 +102,14 @@
     "rev": "30de372598c69d4e9e60d8dc475b94ade5374f6d",
     "narHash": "sha256-olKRa9I/qbBn7Al2xLxLUNc4Bv+vYikOXwHlxkswUTw=",
     "lastModified": 1797908924
+  },
+  "home-manager": {
+    "type": "git",
+    "url": "https://github.com/nix-community/home-manager.git",
+    "ref": "HEAD",
+    "rev": "b6cc56a63aff4bbf35f9b147820d3ff55a4acdce",
+    "narHash": "sha256-yM6W4sQ/zq3zhPxuGWHf+3YWEmdH2kLDiOzrBLToFt4=",
+    "lastModified": 1798249372
   },
   "lamina": {
     "type": "git",

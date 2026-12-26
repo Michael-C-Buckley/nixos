@@ -9,7 +9,7 @@
       systems = args.systemOverrides or (import ./systems.nix);
 
       modules = import ./lib/findModules.nix { inherit lib; };
-      inherit (modules) configPaths;
+      inherit (modules) configPaths homeModules;
       nixosFiles = builtins.attrValues modules.nixosFiles;
       packageFiles = nixosFiles ++ builtins.attrValues modules.packageFiles;
 
@@ -76,9 +76,20 @@
       inherit
         configPaths
         hjemModules
+        homeModules
         nixosModules
         legacyPackages
         ;
+
+      homeConfigurations.michael = inputs.home-manager.lib.homeManagerConfiguration {
+        pkgs = legacyPackages.x86_64-linux;
+        extraSpecialArgs = { inherit homeModules; };
+        modules = [
+          homeModules.base
+          homeModules.michael
+          { nix = import ./lib/pinned-nix.nix { inherit lib; } { inherit (inputs) nixpkgs; }; }
+        ];
+      };
 
       nixosConfigurations = import ./hosts {
         inherit

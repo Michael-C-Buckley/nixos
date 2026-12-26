@@ -11,6 +11,7 @@ and `users/`.
 | --------------------- | ------------------------------------------------------------- |
 | `nixos.nix` | Lamina entry point for `nixosModules.<name>` |
 | `hjem.nix` | `hjemModules.<name>` |
+| `home.nix` | `homeModules.<name>` for standalone Home Manager |
 | `rootbeer.lua` | Optional Linux home feature loaded by a Rootbeer preset |
 | `packages.nix` | Lamina package declarations for a directory without NixOS configuration |
 | `package.nix` | Package recipe called by `nixos.nix` or `packages.nix` |
@@ -54,10 +55,16 @@ pass roles through `specialArgs.tags` to select tagged modules. For a desktop
 on bare metal, pass `[ "base" "metal" "desktop" ]`. Named
 exports such as `nixosModules.cursor` import the feature directly.
 
-`hjemModules.default` provides the home modules for independent per-user
-selection, including standalone homes. Hjem presets set their own enable
-options. In NixOS, modules that respond to settings such as
-`boot.supportedFilesystems.btrfs` continue to use those settings.
+`homeModules.base` imports the Home Manager features for non-NixOS Linux.
+Combine it with `homeModules.michael` for the user defaults. When building
+a separate home, pass `extraSpecialArgs = { inherit (personal) homeModules; };`
+and use `personal.legacyPackages.<system>` for `pkgs`. See the
+[standalone home](../README.md#home-manager) for how to extend it.
+
+`hjemModules.default` provides the home modules for per-user selection
+on NixOS. Hjem presets set their own enable options. Modules that respond
+to settings such as `boot.supportedFilesystems.btrfs` continue to use those
+settings.
 
 Hjem presets use `custom.presets.<name>.enable` and set their defaults with
 `mkDefault`, so a home can override a setting:

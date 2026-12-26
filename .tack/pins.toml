@@ -21,6 +21,7 @@ tack = "https://github.com/manic-systems/tack/releases/download/{tag}/tack-linux
 [inputs]
 nixpkgs.url = "nixpkgs:nixos-unstable"
 hjem.url = "gh:feel-co/hjem"
+home-manager.url = "gh:nix-community/home-manager"
 lanzaboote.url = "gh:nix-community/lanzaboote"
 helium.url = "gh:amaanq/helium-flake"
 nixos-core.url = "gh:manic-systems/nixos-core"

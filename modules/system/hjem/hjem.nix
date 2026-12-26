@@ -22,7 +22,7 @@
       profileDirectory = lib.mkOption {
         type = lib.types.path;
         default = "/etc/profiles/per-user/${config.user}";
-        description = "Package profile exposed to the home. Standalone configurations override this.";
+        description = "Package profile exposed to the home.";
       };
       genericLinux = lib.mkOption {
         type = lib.types.bool;
@@ -37,6 +37,7 @@
     };
   };
   config = {
+    warnings = lib.optional config.environment.genericLinux "Standalone Hjem homes are deprecated. Use homeConfigurations.michael or homeModules.base with Home Manager.";
     _module.args.configPaths =
       lib.mkDefault
         # TODO: fix relative pathing

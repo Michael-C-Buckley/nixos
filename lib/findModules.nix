@@ -25,5 +25,6 @@ in
   nixosFiles = getModules "nixos";
   packageFiles = getModules "packages";
   hjemModules = getModules "hjem";
+  homeModules = getModules "home";
   configPaths = findConfigs ../modules;
 }

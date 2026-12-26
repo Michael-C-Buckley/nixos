@@ -24,13 +24,47 @@ systems, like home files.
 
 ### Hjem
 
-The flake exports reusable Hjem modules as paths under `hjemModules`, and
-`hjemModules.default` imports all feature and preset Hjem modules. The NixOS
-adapter in `modules/hjem` provides the activation hook.
+NixOS homes use Hjem. The flake exports reusable modules under `hjemModules`,
+and `hjemModules.default` imports all feature and preset Hjem modules. The
+NixOS adapter in `modules/system/hjem` provides the activation hook.
+Standalone Hjem homes are deprecated.
+
+### Home Manager
+
+Debian and AerynOS share `homeConfigurations.michael` on x86-64 Linux.
+The [base preset](modules/presets/base/home.nix) supplies the CLI packages,
+Neovim, Zsh with Starship, Git and direnv. The host keeps its login shell
+and graphics drivers. Git reads the shared defaults and then
+`~/.config/git/local.inc` for local identity, signing and credentials.
+
+From this checkout, use Nix with `nix-command`, `flakes` and `pipe-operators`
+enabled. Build first and inspect the files before activating.
+
+```sh
+generation=$(nix build --no-link --print-out-paths .#homeConfigurations.michael.activationPackage)
+find -H "$generation/home-files" -type l
+```
+
+Back up conflicting dotfiles and retire any Hjem or Rootbeer links to the
+same files. Then run `"$generation/activate"` and start a new Zsh session.
+For subsequent updates, run `home-manager switch --flake .#michael`.
+`nh home` defaults to the checkout at `~/.config/nixos`.
+
+A private flake can extend the public home with its own modules. With
+this flake as the `personal` input, use the following in its outputs.
+
+```nix
+homeConfigurations.michael = personal.homeConfigurations.michael.extendModules {
+  modules = [
+    ./work.nix
+    { programs.nh.homeFlake = "/home/michael/.config/work"; }
+  ];
+};
+```
 
 ### Rootbeer
 
-On Debian and other non-NixOS Linux machines, [Rootbeer](docs/rootbeer.md)
+On non-NixOS Linux machines without Nix, [Rootbeer](docs/rootbeer.md)
 installs my CLI tools and links the same raw configs from this checkout.
 The optional [Linux desktop profile](docs/rootbeer.md#linux-desktop)
 configures Umbriel, Hyprland, Noctalia and Kitty.
@@ -56,8 +90,8 @@ to take these dots and use them anywhere.
 Everything is grouped by the thing it configures rather than by module type.
 [modules/README.md](modules/README.md) has the file conventions.
 
-- `modules/`: directories for apps and system components, holding their NixOS
-  and Hjem modules, packages, and raw config files
+- `modules/`: directories for apps and system components, holding their NixOS,
+  Hjem and Home Manager modules, packages, and raw config files
 - `modules/presets/`: compositions of features
 - `modules/users/`: per-user modules
 - `hosts/`: one directory per machine, with `nixos.nix` as its entry point.

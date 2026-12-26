@@ -3,16 +3,17 @@
 I ship a wrapped git which can be useful.
 The wrapped `git` package loads the shared defaults after the platform's system
 config. Git still reads user and repository configuration as usual. Put
-machine-local settings in `~/.gitconfig` or, with Hjem or Rootbeer, in
-`~/.config/git/local.inc`.
+machine-local settings in `~/.gitconfig`. With Hjem, Home Manager or Rootbeer,
+you can also use `~/.config/git/local.inc`.
 
 ## Design
 
 [Shared defaults](config/common.inc) cover editing, branches, merges and
-rebases. [Nix settings](config/config) add my personal identity, signing,
-Comview and SOPS. [Rootbeer settings](config/rootbeer.inc) use Delta and
-leave identity, credentials and signing to the machine. Both home configs
-include `local.inc` last.
+rebases. [Hjem and wrapper settings](config/config) add my personal identity,
+signing, Comview and SOPS. [Home Manager](home.nix) and
+[Rootbeer](config/rootbeer.inc) leave identity, credentials and signing to
+the machine. Rootbeer also uses Delta. All three home configs include
+`local.inc` last.
 
 The Nix wrapper combines the shared and Nix settings at build time. You can
 override its settings with Nix attributes.
