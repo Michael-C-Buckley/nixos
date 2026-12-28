@@ -2,7 +2,6 @@ let
   nixosModule =
     {
       config,
-      inputs,
       lib,
       pkgs,
       ...
@@ -41,10 +40,10 @@ let
       });
       mango-screenshot = pkgs.writeShellApplication {
         name = "mango-screenshot";
-        runtimeInputs = [
-          pkgs.slurp
-          pkgs.moreutils
-          pkgs.wl-clipboard
+        runtimeInputs = with pkgs; [
+          slurp
+          moreutils
+          wl-clipboard
         ];
         text = ''
           geometry=$(slurp) || exit 0
@@ -54,24 +53,6 @@ let
           else
             ${lib.getExe pkgs.grim} -g "$geometry" - | ifne wl-copy --type image/png
           fi
-        '';
-      };
-      mangobar = inputs.mangobar.packages.${pkgs.stdenv.hostPlatform.system}.default;
-      mangobar-toggle = pkgs.writeShellApplication {
-        name = "mangobar-toggle";
-        runtimeInputs = [
-          config.systemd.package
-          pkgs.util-linux
-        ];
-        text = ''
-          exec 9>"$XDG_RUNTIME_DIR/mangobar-toggle.lock"
-          flock 9
-
-          state=$(systemctl --user show --property=ActiveState --value mangobar.service)
-          case "$state" in
-            active|activating|reloading) systemctl --user stop mangobar.service ;;
-            *) systemctl --user start mangobar.service ;;
-          esac
         '';
       };
     in
@@ -98,22 +79,7 @@ let
           btop
           luciole
           ;
-        inherit mango-screenshot mangobar mangobar-toggle;
-      };
-
-      systemd.user.services.mangobar = {
-        description = "Mango status bar";
-        wantedBy = [ "mango-session.target" ];
-        partOf = [ "mango-session.target" ];
-        unitConfig.ConditionEnvironment = [
-          "WAYLAND_DISPLAY"
-          "MANGO_INSTANCE_SIGNATURE"
-        ];
-        serviceConfig = {
-          Type = "exec";
-          ExecStart = lib.getExe mangobar;
-          Restart = "on-failure";
-        };
+        inherit mango-screenshot;
       };
 
       xdg.portal = {

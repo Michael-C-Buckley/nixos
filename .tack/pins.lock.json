@@ -1,7 +1,6 @@
 {
   "$declared": {
     "agent-sandbox": "git+https://github.com/archie-judd/agent-sandbox.nix.git",
-    "beer": "git+https://github.com/michael-c-buckley/beer.git",
     "cachyos": "git+https://github.com/xddxdd/nix-cachyos-kernel.git",
     "comview-aarch64-darwin": "https://github.com/rockorager/comview/releases/download/{tag}/comview_{version}_darwin_arm64.tar.gz",
     "comview-aarch64-linux": "https://github.com/rockorager/comview/releases/download/{tag}/comview_{version}_linux_arm64.tar.gz",
@@ -13,11 +12,9 @@
     "home-manager": "git+https://github.com/nix-community/home-manager.git",
     "lamina": "git+https://github.com/iynaix/lamina.git",
     "lanzaboote": "git+https://github.com/nix-community/lanzaboote.git",
-    "mangobar": "git+https://github.com/mangowm/mangobar.git",
     "nixos-core": "git+https://github.com/manic-systems/nixos-core.git",
     "nixpkgs": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst",
     "openpgp-card-ssh-agent": "git+https://codeberg.org/openpgp-card/ssh-agent.git",
-    "oxwc": "git+https://github.com/tonybanters/oxwc.git",
     "rust-overlay": "git+https://github.com/oxalica/rust-overlay.git",
     "sops-nix": "git+https://github.com/mic92/sops-nix.git",
     "zsh-git-tab": "git+https://github.com/michael-c-buckley/zsh-git-tab.git",
@@ -30,14 +27,6 @@
     "rev": "317dc14cda8695367bc272b760e1da4b1ce38c21",
     "narHash": "sha256-AjkAtttwen97QRyOKRCAKMiChh70Im0Hrzn/4XraEvk=",
     "lastModified": 1797962255
-  },
-  "beer": {
-    "type": "git",
-    "url": "https://github.com/michael-c-buckley/beer.git",
-    "ref": "HEAD",
-    "rev": "0c72a35b4d8e35cfe3ea909b082b9c8efe7cd14f",
-    "narHash": "sha256-QY/+Zxu4jcOTjMOR9O1v22dFyp/ARGU4i/IvaNWjvY4=",
-    "lastModified": 1797610339
   },
   "cachyos": {
     "type": "git",
@@ -127,14 +116,6 @@
     "narHash": "sha256-8A1nNzhiSSPnWYsQ56PP+N3tlScZNPmRMj/E1y8bkTo=",
     "lastModified": 1797969804
   },
-  "mangobar": {
-    "type": "git",
-    "url": "https://github.com/mangowm/mangobar.git",
-    "ref": "HEAD",
-    "rev": "87c17102b74d219146b687e2fdbe1fa0494e6f1f",
-    "narHash": "sha256-cP81I/R4wAgMpAfjmJNILpb/P/AacCDz7OwC2i8BOZk=",
-    "lastModified": 1798126310
-  },
   "nixos-core": {
     "type": "git",
     "url": "https://github.com/manic-systems/nixos-core.git",
@@ -159,14 +140,6 @@
     "lastModified": 1796662297,
     "tag": "v0.3.10",
     "version": "0.3.10"
-  },
-  "oxwc": {
-    "type": "git",
-    "url": "https://github.com/tonybanters/oxwc.git",
-    "ref": "HEAD",
-    "rev": "b26c366be5310f7daeebb971555ab9ebfec5e595",
-    "narHash": "sha256-m1NbYKy0e5CaAEpxaJssH09h5odTwhQFr0xnOGr8gTI=",
-    "lastModified": 1797550190
   },
   "rust-overlay": {
     "type": "git",

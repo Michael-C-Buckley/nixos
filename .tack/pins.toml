@@ -16,7 +16,6 @@ gh-ssh = "git+ssh://git@github.com/{path}.git"
 
 # Bins I fetch from the official upstream
 comview = "https://github.com/rockorager/comview/releases/download/{tag}/comview_{version}_{path}.tar.gz"
-tack = "https://github.com/manic-systems/tack/releases/download/{tag}/tack-linux-{path}"
 
 [inputs]
 nixpkgs.url = "nixpkgs:nixos-unstable"
@@ -27,10 +26,7 @@ helium.url = "gh:amaanq/helium-flake"
 nixos-core.url = "gh:manic-systems/nixos-core"
 sops-nix.url = "gh:mic92/sops-nix"
 agent-sandbox.url = "gh:archie-judd/agent-sandbox.nix"
-oxwc.url = "gh:tonybanters/oxwc"
 lamina.url = "gh:iynaix/lamina"
-mangobar.url = "gh:mangowm/mangobar"
-beer.url = "mine:beer"
 
 # Use the kernel project's pinned compiler and build tooling.
 cachyos.url = "gh:xddxdd/nix-cachyos-kernel"
