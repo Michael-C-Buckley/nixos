@@ -16,5 +16,6 @@ rb.packages({
 
 require("modules/cli/git/rootbeer")
 require("modules/editors/nvim/rootbeer")
+require("modules/shells/bash/rootbeer")
 require("modules/shells/starship/rootbeer")
 require("modules/shells/zsh/rootbeer")

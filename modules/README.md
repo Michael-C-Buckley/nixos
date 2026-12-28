@@ -79,7 +79,7 @@ Michael's home when his user is enabled.
 ```
 
 - `base` selects CLI packages, Git with deploy keys, direnv, Nix, Neovim,
-  Nushell and Starship.
+  [Bash](shells/bash/README.md), Nushell and Starship.
 - `desktop` selects the managed desktop preset, Neovim, Gram, Helix, Rio,
   Wayland tools and YubiKey support. The preset imports the Umbriel and
   Noctalia home configs even when their NixOS modules are masked.

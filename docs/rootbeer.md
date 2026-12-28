@@ -34,6 +34,11 @@ Zsh loads the Rootbeer environment, shared aliases and a
 [native prompt](../modules/README.md#zsh-prompt). In Zsh,
 run `zsh-plugins-install` and start a new shell to enable abbreviations
 and the other [Zsh plugins](../modules/shells/zsh/config/zshrc).
+
+The base profile also links the [Bash config](../modules/shells/bash/README.md).
+To use it with Debian's Bash, add `source ~/.config/bash/bashrc` at the end
+of `~/.bashrc`.
+
 Neovim uses `vim.pack` and builds missing Tree-sitter parsers with a system
 compiler or Zig. Allow network access on first launch. The Neovim lock is
 copied only if missing, so subsequent plugin updates stay in the home directory.

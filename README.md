@@ -33,7 +33,8 @@ Standalone Hjem homes are deprecated.
 
 Debian and AerynOS share `homeConfigurations.michael` on x86-64 Linux.
 The [base preset](modules/presets/base/home.nix) supplies the CLI packages,
-Neovim, [Zsh](modules/README.md#zsh-prompt), Git and direnv. The host keeps its login shell
+Neovim, [Bash](modules/shells/bash/README.md), [Zsh](modules/README.md#zsh-prompt),
+Git and direnv. The host keeps its login shell
 and graphics drivers. Git reads the shared defaults and then
 `~/.config/git/local.inc` for local identity, signing and credentials.
 

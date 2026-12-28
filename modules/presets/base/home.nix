@@ -6,6 +6,7 @@
 }:
 {
   imports = [
+    homeModules.bash
     homeModules.direnv
     homeModules.git
     homeModules.starship

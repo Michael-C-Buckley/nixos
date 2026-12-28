@@ -1,4 +1,4 @@
-# Aliases shared by Zsh and Fish. See README.md.
+# Aliases shared by Bash, Zsh and Fish. See README.md.
 #
 # NAME=VALUE, one per line, with the value taken literally. An alias applies
 # only when the first word of its value is an available command, so ls stays

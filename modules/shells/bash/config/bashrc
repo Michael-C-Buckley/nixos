@@ -1,0 +1,213 @@
+# shellcheck shell=bash disable=SC1090,SC1091
+[[ $- == *i* && ! ${_bash_config_loaded-} ]] || return 0
+_bash_config_loaded=1
+_bash_dir=${BASH_SOURCE[0]%/*}
+[[ $_bash_dir != "${BASH_SOURCE[0]}" ]] || _bash_dir=.
+: "${SHELL_COMMON_DIR:=${XDG_CONFIG_HOME:-$HOME/.config}/shell}"
+
+if shopt -q login_shell; then
+    for brew in /opt/homebrew/bin/brew /usr/local/bin/brew; do
+        [[ -x $brew ]] || continue
+        eval "$("$brew" shellenv)"
+        export XDG_DATA_DIRS="$HOMEBREW_PREFIX/share:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
+        break
+    done
+    unset brew
+fi
+if [[ -r /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh ]] && ! command -v nix >/dev/null; then
+    unset __ETC_PROFILE_NIX_SOURCED
+    source /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
+fi
+if [[ -x /opt/rb/profiles/$UID/user/bin/rb ]]; then
+    eval "$("/opt/rb/profiles/$UID/user/bin/rb" env)"
+fi
+for _dir in "$HOME/.local/bin" "${REX_BIN_DIR-}"; do
+    [[ $_dir && :$PATH: != *:"$_dir":* ]] && export PATH="$_dir:$PATH"
+done
+unset _dir
+export EDITOR=nvim VISUAL=nvim
+export NH_OS_FLAKE="${NH_OS_FLAKE:-${NH_FLAKE:-$HOME/.config/flake}}"
+if [[ -t 0 ]] && command -v gpg >/dev/null; then
+    GPG_TTY=$(tty)
+    export GPG_TTY
+fi
+
+HISTFILE=${XDG_STATE_HOME:-$HOME/.local/state}/bash/history
+if [[ ! -e $HISTFILE ]]; then
+    (umask 077
+     mkdir -p -- "${HISTFILE%/*}" || exit
+     if [[ -f ~/.bash_history ]]; then
+         cp -n -- ~/.bash_history "$HISTFILE"
+     fi)
+fi
+HISTSIZE=100000
+HISTFILESIZE=50000
+HISTCONTROL=ignoreboth:erasedups
+HISTIGNORE='ls:ls *'
+shopt -s histappend histverify cmdhist checkwinsize globstar progcomp
+set -o emacs
+
+# Discover optional integrations outside Nix, too. Defer attaching the editor
+# until after all completions, bindings and prompt hooks have been registered.
+if [[ -t 0 && -t 1 && $TERM != dumb && $TERM != linux && ! ${BLE_VERSION-} && ! ${BASH_EXECUTION_STRING-} ]]; then
+    for _file in "${_bash_ble-}" "${XDG_DATA_HOME:-$HOME/.local/share}/blesh/ble.sh" \
+        "${HOMEBREW_PREFIX:-/usr/local}/share/blesh/ble.sh" /usr/share/blesh/ble.sh; do
+        [[ -r $_file ]] || continue
+        # ble.sh otherwise tries to create its cache next to the script.
+        [[ -d ${XDG_CACHE_HOME:-$HOME/.cache} ]] ||
+            (umask 077; mkdir -p -- "${XDG_CACHE_HOME:-$HOME/.cache}")
+        source "$_file" --attach=none
+        break
+    done
+fi
+if [[ ! ${BASH_COMPLETION_VERSINFO-} ]]; then
+    for _file in "${_bash_completion-}" "${HOMEBREW_PREFIX:-/usr/local}/share/bash-completion/bash_completion" \
+        /usr/share/bash-completion/bash_completion /etc/bash_completion; do
+        [[ -r $_file ]] || continue
+        source "$_file"
+        break
+    done
+fi
+unset _file _bash_completion _bash_ble
+
+if [[ -t 0 && $TERM != dumb ]]; then
+    bind 'set completion-ignore-case on'
+    bind 'set show-all-if-ambiguous on'
+    bind 'set menu-complete-display-prefix on'
+    bind 'set colored-stats on'
+    bind 'set colored-completion-prefix on'
+    bind '"\e[1;5D": backward-word'
+    bind '"\e[1;5C": forward-word'
+    bind '"\e[A": history-search-backward'
+    bind '"\e[B": history-search-forward'
+fi
+
+# See modules/shells/shell/config/README.md. Never evaluate the definitions.
+_shell_common() {
+    local file=$SHELL_COMMON_DIR/$1 line name value
+    shift
+    [[ -r $file ]] || return 0
+    while IFS= read -r line || [[ $line ]]; do
+        [[ $line =~ ^[[:space:]]*([^#=[:space:]][^=[:space:]]*)[[:space:]]*=[[:space:]]*(.*)$ ]] || continue
+        name=${BASH_REMATCH[1]}
+        value=${BASH_REMATCH[2]}
+        "$@" "$name" "${value%"${value##*[![:space:]]}"}"
+    done < "$file"
+}
+_shell_alias() {
+    # shellcheck disable=SC2139
+    command -v -- "${2%%[[:space:]]*}" >/dev/null && alias -- "$1=$2"
+}
+_shell_common aliases _shell_alias
+
+if [[ ${BLE_VERSION-} ]]; then
+    bleopt history_share=1 edit_magic_accept=sabbrev:verify-syntax
+    # Linewise expansion keeps arguments like "echo gs" intact.
+    _shell_abbr() { ble-sabbrev -l -- "$1=$2"; }
+
+    # ble.sh checks command names before expanding linewise abbreviations.
+    # Use its alias color only where Space or Enter would expand the word.
+    # The highlighter supplies text, wbeg, wtxt and the output variable type.
+    # shellcheck disable=SC2154,SC2034
+    _bash_highlight_abbr() {
+        local ret prefix=${text:0:wbeg} word=$wtxt
+        # Inline suggestions are already in the edit buffer beyond the cursor.
+        if [[ $_ble_edit_mark_active == auto_complete ]] && (( wbeg < _ble_edit_ind && _ble_edit_ind < wend )); then
+            word=${text:wbeg:_ble_edit_ind-wbeg}
+        fi
+        if [[ ${prefix##*$'\n'} != *[![:blank:]]* ]] &&
+            ble/function#try ble/complete/sabbrev#get "$word" l; then
+            type=$_ble_attr_CMD_ALIAS
+        fi
+    }
+    blehook/eval-after-load syntax 'ble/function#advice -f after ble/syntax/highlight/cmdtype _bash_highlight_abbr'
+else
+    _bash_history() {
+        local status=$?
+        history -a
+        history -n
+        return "$status"
+    }
+    PROMPT_COMMAND+=(_bash_history)
+
+    declare -A _bash_abbr=()
+    _shell_abbr() { _bash_abbr[$1]=$2; }
+    _bash_expand() {
+        local left=${READLINE_LINE:0:READLINE_POINT} right=${READLINE_LINE:READLINE_POINT}
+        local word=${left#"${left%%[![:blank:]]*}"}
+        if [[ $word =~ ^[[:alnum:]_.+-]+$ && ( ! $right || $right == [[:blank:]]* ) && ${_bash_abbr[$word]+set} ]]; then
+            left=${left%"$word"}${_bash_abbr[$word]}
+        fi
+        left+=${1-}
+        READLINE_LINE=$left$right
+        READLINE_POINT=${#left}
+    }
+    if [[ -t 0 && $TERM != dumb ]]; then
+        bind -x '" ": _bash_expand " "'
+        bind -x '"\C-xa": _bash_expand'
+        bind '"\C-xm": accept-line'
+        bind '"\C-m": "\C-xa\C-xm"'
+    fi
+fi
+_shell_common abbreviations _shell_abbr
+
+# fzf preserves the Git completer it finds at startup.
+if command -v git >/dev/null; then
+    source "$_bash_dir/git.bash"
+fi
+
+if [[ -t 0 && $TERM != dumb ]] && command -v fzf >/dev/null; then
+    export FZF_DEFAULT_OPTS='--height=60% --layout=reverse --border'
+    if command -v fd >/dev/null; then
+        export FZF_CTRL_T_COMMAND='fd --type f --hidden --follow --exclude .git'
+        export FZF_ALT_C_COMMAND='fd --type d --hidden --follow --exclude .git'
+    fi
+    if command -v bat >/dev/null; then
+        export FZF_CTRL_T_OPTS="--preview 'bat --color=always --style=numbers --line-range=:500 -- {} 2>/dev/null' --preview-window 'right:60%:wrap'"
+    fi
+    if command -v eza >/dev/null; then
+        export FZF_ALT_C_OPTS="--preview 'eza -la --color=always --icons -- {}'"
+    fi
+    if [[ ${BLE_VERSION-} ]]; then
+        ble-import integration/fzf-completion
+        ble-import integration/fzf-key-bindings
+        ble-import integration/fzf-menu
+        function ble/widget/context-complete {
+            local line=${_ble_edit_str-}
+            if [[ ${line:0:_ble_edit_ind} =~ [^[:space:]] ]]; then
+                ble/widget/fzf-menu-complete
+            else
+                ble/widget/.EDIT_COMMAND fzf-file-widget
+            fi
+        }
+        ble-bind -m emacs -f C-t context-complete
+    elif [[ -r /usr/share/doc/fzf/examples/key-bindings.bash && -r /usr/share/bash-completion/completions/fzf ]]; then
+        source /usr/share/doc/fzf/examples/key-bindings.bash
+        source /usr/share/bash-completion/completions/fzf
+    else
+        source <(fzf --bash 2>/dev/null)
+    fi
+fi
+
+if command -v zoxide >/dev/null; then
+    eval "$(zoxide init bash --cmd z)"
+fi
+if ! declare -F _direnv_hook >/dev/null && command -v direnv >/dev/null; then
+    eval "$(direnv hook bash)"
+fi
+if [[ $OSTYPE == darwin* ]]; then
+    killdns() {
+        sudo dscacheutil -flushcache
+        sudo killall -HUP mDNSResponder
+    }
+fi
+
+PS1='\w \$ '
+if [[ $TERM != dumb && $TERM != linux ]]; then
+    source "$_bash_dir/terminal.bash"
+    source "$_bash_dir/prompt.bash"
+fi
+unset _bash_dir
+if [[ ${BLE_VERSION-} ]]; then
+    ble-attach
+fi
