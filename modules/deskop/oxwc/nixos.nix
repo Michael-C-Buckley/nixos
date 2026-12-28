@@ -126,8 +126,6 @@ let
       programs.xwayland.enable = mkDefault true;
       hardware.graphics.enable = mkDefault true;
       security.polkit.enable = mkDefault true;
-      services.oo7.enable = true;
-
     };
 in
 {

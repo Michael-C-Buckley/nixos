@@ -1,6 +1,7 @@
 {
   config,
   inputs,
+  lib,
   pkgs,
   ...
 }:
@@ -10,12 +11,11 @@ let
 in
 {
   services.gvfs.enable = true;
-  xdg.portal.extraPortals = [ pkgs.luciole ];
+  services.oo7.enable = lib.mkDefault true;
 
   environment.systemPackages = builtins.attrValues {
     inherit (pkgs)
       cage
-      luciole
       pavucontrol
       wavemon
       gparted

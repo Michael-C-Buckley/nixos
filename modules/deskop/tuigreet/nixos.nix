@@ -9,14 +9,8 @@
       ...
     }:
     let
-      inherit (config.services.displayManager.sessionData) desktops sessionNames;
-      command =
-        if lib.elem "umbriel" sessionNames then
-          "start-umbriel"
-        else if lib.elem "oxwc" sessionNames then
-          "oxwc-session"
-        else
-          "start-hyprland";
+      inherit (config.services.displayManager.sessionData) desktops;
+      command = "start-hyprland";
     in
     {
       _file = __curPos.file;
@@ -27,6 +21,10 @@
           services.greetd = {
             useTextGreeter = true;
             settings = {
+              initial_session = {
+                user = "michael";
+                inherit command;
+              };
               default_session = {
                 command = lib.escapeShellArgs [
                   (lib.getExe pkgs.tuigreet)
