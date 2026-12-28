@@ -12,6 +12,7 @@
     "home-manager": "git+https://github.com/nix-community/home-manager.git",
     "lamina": "git+https://github.com/iynaix/lamina.git",
     "lanzaboote": "git+https://github.com/nix-community/lanzaboote.git",
+    "nib": "git+https://github.com/manic-systems/nib.git",
     "nixos-core": "git+https://github.com/manic-systems/nixos-core.git",
     "nixpkgs": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst",
     "openpgp-card-ssh-agent": "git+https://codeberg.org/openpgp-card/ssh-agent.git",
@@ -115,6 +116,14 @@
     "rev": "0780d2a09dc4b658c0a18194533eea1458a18e9a",
     "narHash": "sha256-8A1nNzhiSSPnWYsQ56PP+N3tlScZNPmRMj/E1y8bkTo=",
     "lastModified": 1797969804
+  },
+  "nib": {
+    "type": "git",
+    "url": "https://github.com/manic-systems/nib.git",
+    "ref": "HEAD",
+    "rev": "7af349f0ee1704357604840715a042448f4969ed",
+    "narHash": "sha256-0li1Lb7tR4aQkHpajiPWhHPMLckNXpCF9ldkXfsk/Yg=",
+    "lastModified": 1798405490
   },
   "nixos-core": {
     "type": "git",

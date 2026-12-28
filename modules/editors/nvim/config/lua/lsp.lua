@@ -92,6 +92,18 @@ local servers = {
       client.server_capabilities.hoverProvider = false
     end,
   },
+  -- Nib is a new server from manic systems
+  nib = {
+    cmd = { "nib", "lsp" },
+    filetypes = { "nix" },
+    root_markers = { ".nib.toml", ".nib", "flake.nix", ".git" },
+    -- Optional, see the editor settings in configuration.md.
+    settings = {
+      nib = {
+        configuration = { lint = { ignore = { "unused-with" } } },
+      },
+    },
+  },
   gopls = {
     cmd = { "gopls" },
     filetypes = { "go", "gomod", "gowork", "gotmpl" },

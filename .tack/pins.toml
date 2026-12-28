@@ -27,6 +27,7 @@ nixos-core.url = "gh:manic-systems/nixos-core"
 sops-nix.url = "gh:mic92/sops-nix"
 agent-sandbox.url = "gh:archie-judd/agent-sandbox.nix"
 lamina.url = "gh:iynaix/lamina"
+nib.url = "gh:manic-systems/nib"
 
 # Use the kernel project's pinned compiler and build tooling.
 cachyos.url = "gh:xddxdd/nix-cachyos-kernel"

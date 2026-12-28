@@ -1,4 +1,5 @@
 {
+  inputs,
   config,
   lib,
   pkgs,
@@ -15,12 +16,12 @@ in
 
   config = lib.mkIf config.custom.nvim.enable {
     packages = [
+      inputs.nib.packages.${pkgs.stdenv.hostPlatform.system}.default
       pkgs.localNvim
       python
     ]
     ++ (with pkgs; [
       lua-language-server
-      nil
       nixfmt
       ruff
       zuban
