@@ -1,7 +1,6 @@
 require("binds")
 require("input")
 require("lookfeel")
-require("noctalia")
 require("windowrules")
 
 -- Fallback for unknown displays. Kanshi owns display geometry on the T14g5.

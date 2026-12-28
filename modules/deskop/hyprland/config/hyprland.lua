@@ -2,7 +2,6 @@
 require("binds")
 require("input")
 require("lookfeel")
-require("noctalia")
 require("windowrules")
 
 -- Host modules can replace this entrypoint when they need fixed geometry or

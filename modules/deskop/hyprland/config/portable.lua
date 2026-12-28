@@ -12,6 +12,7 @@ hl.env("HYPRLAND_BROWSER", os.getenv("HYPRLAND_BROWSER") or "x-www-browser")
 hl.env("HYPRLAND_FILE_MANAGER", os.getenv("HYPRLAND_FILE_MANAGER") or "xdg-open .")
 
 require("personal")
+require("noctalia")
 local monitors = io.open(dir .. "monitors.lua")
 if monitors then
   monitors:close()

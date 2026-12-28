@@ -1,11 +1,20 @@
 {
   config,
   lib,
+  osConfig,
   pkgs,
   ...
 }:
 let
   cfg = config.programs.hyprland;
+  # The desktop preset can keep Noctalia installed alongside Dux.
+  shell =
+    if osConfig.programs.dux-shell.enable then
+      "dux"
+    else if config.programs.noctalia.enable then
+      "noctalia"
+    else
+      null;
   toLua = lib.generators.toLua { };
   profile = config.environment.profileDirectory;
   systemPath =
@@ -94,10 +103,21 @@ in
     programs.hyprland.extraLuaFiles = {
       personal.content = lib.mkDefault ./config/hyprland.lua;
     }
-    // lib.genAttrs [ "binds" "input" "lookfeel" "noctalia" "private_capture" "windowrules" ] (name: {
-      autoLoad = false;
-      content = ./config + "/${name}.lua";
-    });
+    //
+      lib.genAttrs
+        [
+          "binds"
+          "dux"
+          "input"
+          "lookfeel"
+          "noctalia"
+          "private_capture"
+          "windowrules"
+        ]
+        (name: {
+          autoLoad = name == shell;
+          content = ./config + "/${name}.lua";
+        });
     packages = [
       pkgs.playerctl
       pkgs.libnotify
