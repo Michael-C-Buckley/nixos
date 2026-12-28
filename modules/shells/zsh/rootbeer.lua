@@ -8,6 +8,7 @@ lib.link_config("shells/zsh", {
   { "zshenv", "zsh/.zshenv" },
   { "zprofile", "zsh/.zprofile" },
   { "zshrc", "zsh/.zshrc" },
+  { "terminal.zsh", "zsh/terminal.zsh" },
 })
 lib.link_config("shells/shell", {
   { "aliases", "shell/aliases" },

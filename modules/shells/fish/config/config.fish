@@ -78,7 +78,7 @@ if functions -q __rb_fzf_history_widget __rb_fzf_file_widget __rb_fzf_cd_widget
 end
 
 # ── Shared definitions ───────────────────────────────────────────────────────
-# Shared with Zsh (configs/shell/README.md). The Nix wrapper sets
+# Shared with Zsh (modules/shells/shell/config/README.md). The Nix wrapper sets
 # SHELL_COMMON_DIR; otherwise use the XDG location.
 test -n "$SHELL_COMMON_DIR"; or set -g SHELL_COMMON_DIR $XDG_CONFIG_HOME/shell
 

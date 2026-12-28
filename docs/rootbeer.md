@@ -30,8 +30,9 @@ Review the preview and back up conflicting dotfiles before applying. The
 checked-in lock covers x86-64 Linux. Other supported architectures need
 `rb apply` once to resolve their packages. Use `rb update` to refresh versions.
 
-Zsh loads the Rootbeer environment, shared aliases and abbreviations, and
-Starship. The first interactive shell downloads zcomet and its plugins.
+Zsh loads the Rootbeer environment, shared aliases and Starship. In Zsh,
+run `zsh-plugins-install` and start a new shell to enable abbreviations
+and the other [Zsh plugins](../README.md#zsh-plugins).
 Neovim uses `vim.pack` and builds missing Tree-sitter parsers with a system
 compiler or Zig. Allow network access on first launch. The Neovim lock is
 copied only if missing, so subsequent plugin updates stay in the home directory.

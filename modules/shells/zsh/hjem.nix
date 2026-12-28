@@ -21,12 +21,14 @@ let
   '';
 in
 {
-  packages = [ pkgs.zsh ];
+  packages = [
+    pkgs.zsh
+    pkgs.git
+  ];
   files.".zshenv".text = zshenv;
   xdg.config.files = {
     "zsh/.zshenv".text = zshenv;
     "zsh/.zshrc".text = ''
-      : ''${ZSH_PLUGIN_DIR=${pkgs.localZsh.plugins}}
       : ''${SHELL_COMMON_DIR=${shellCommon}}
       fpath=(${profileDirectory}/share/zsh/site-functions $fpath)
     ''
@@ -35,7 +37,7 @@ in
       fpath+=(/usr/share/zsh/site-functions(/-N) /usr/share/zsh/functions/**/*(/-N) /usr/share/zsh/vendor-completions(/-N) /usr/share/zsh/vendor-functions(/-N))
     ''
     + ''
-      source ${./config/zshrc}
+      source ${./config}/zshrc
     '';
     "zsh/.zprofile".source = ./config/zprofile;
   };

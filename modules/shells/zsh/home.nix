@@ -8,9 +8,8 @@
     # The shared zshrc runs compinit after loading the plugins.
     enableCompletion = false;
     initContent = ''
-      : ''${ZSH_PLUGIN_DIR=${pkgs.localZsh.plugins}}
       : ''${SHELL_COMMON_DIR=${pkgs.localZsh.shellConfig}}
-      source ${./config/zshrc}
+      source ${./config}/zshrc
     '';
   };
 

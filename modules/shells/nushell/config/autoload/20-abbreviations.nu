@@ -1,6 +1,6 @@
 # ── Abbreviations ────────────────────────────────────────────────────────────
 # Fish-style: they expand inline on space or enter, and history keeps the
-# expanded form. Shared with Zsh and Fish (configs/shell/README.md); only
+# expanded form. Shared with Zsh and Fish (modules/shells/shell/config/README.md); only
 # entries that depend on Nushell itself live here. The Nix wrapper appends its
 # extraAbbreviations to the end of this file.
 

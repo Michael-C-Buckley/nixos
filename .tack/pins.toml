@@ -37,19 +37,6 @@ cachyos.exclude_follow = ["nixpkgs"]
 rust-overlay.url = "gh:oxalica/rust-overlay"
 crane.url = "gh:ipetkov/crane"
 
-# Zsh Plugins I use
-[inputs.zsh-git-tab]
-url = "mine:zsh-git-tab"
-type = "fetch"
-
-[inputs.zsh-transient-prompt]
-url = "gh:olets/zsh-transient-prompt"
-type = "fetch"
-
-[inputs.fast-abbr-highlighting]
-url = "gh:5A6F65/fast-abbr-highlighting"
-type = "fetch"
-
 [inputs.openpgp-card-ssh-agent]
 url = "git+https://codeberg.org/openpgp-card/ssh-agent.git"
 type = "fetch"

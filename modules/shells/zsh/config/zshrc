@@ -1,14 +1,26 @@
 [[ -o interactive ]] || return
 
-# Keep writable state in the user config directory, even with store startup files.
+# Switch back from the wrapper's startup directory for interactive use.
 typeset -g ZDOTDIR="${XDG_CONFIG_HOME:-$HOME/.config}/zsh"
 typeset +x ZDOTDIR
-if [[ ! -d $ZDOTDIR ]]; then
-    (umask 077; command mkdir -p -- "$ZDOTDIR") || return
+_zsh_cache=${XDG_CACHE_HOME:-$HOME/.cache}/zsh
+_zcomet_home=${XDG_DATA_HOME:-$HOME/.local/share}/zsh/zcomet
+HISTFILE=${XDG_STATE_HOME:-$HOME/.local/state}/zsh/history
+
+# Seed the new locations once, leaving older generations' files intact.
+if [[ ! -d $ZDOTDIR || ! -d $_zsh_cache/completions || ! -d ${HISTFILE:h} ]]; then
+    (umask 077; command mkdir -p -- "$ZDOTDIR" "$_zsh_cache/completions" "${HISTFILE:h}")
+fi
+if [[ ! -e $HISTFILE && -f $ZDOTDIR/.zsh_history ]]; then
+    (umask 077; command cp -n -- "$ZDOTDIR/.zsh_history" "$HISTFILE")
+fi
+if [[ ! -e $_zcomet_home && -r $ZDOTDIR/.zcomet/bin/zcomet.zsh ]]; then
+    (umask 077; command mkdir -p -- "${_zcomet_home:h}" &&
+        command mkdir -- "$_zcomet_home" && command cp -Rp -- "$ZDOTDIR/.zcomet/." "$_zcomet_home/")
 fi
 
-# Definitions shared with Fish (configs/shell/README.md). The Nix wrappers set
-# SHELL_COMMON_DIR; otherwise use the XDG location.
+# See modules/shells/shell/config/README.md for the shared definitions.
+# The Nix wrappers set SHELL_COMMON_DIR. Otherwise use the XDG location.
 : ${SHELL_COMMON_DIR:=${XDG_CONFIG_HOME:-$HOME/.config}/shell}
 
 # _shell_common <file> <command...>: run `command... NAME=VALUE` for each entry
@@ -35,8 +47,8 @@ if [ -n "$REX_BIN_DIR" ]; then
 fi
 
 # GPG compat, if I have it
-if (( $+commands[gpg] )); then
-  export GPG_TTY=$(tty)
+if [[ -n $TTY ]] && (( $+commands[gpg] )); then
+    export GPG_TTY=$TTY
 fi
 
 bindkey -e
@@ -45,12 +57,11 @@ bindkey '^[[1;5D' backward-word
 bindkey '^[[1;5C' forward-word
 setopt AUTO_LIST
 setopt COMPLETE_IN_WORD
-setopt CORRECT
 setopt EXTENDED_GLOB
 
 # Nix components
 export NH_OS_FLAKE="${NH_OS_FLAKE:-${NH_FLAKE:-$HOME/.config/flake}}"
-# Zsh-only, so it is not in configs/shell/aliases.
+# Zsh-only, so it is not in modules/shells/shell/config/aliases.
 alias nix='noglob nix'
 
 # Basic prompt for when no starship
@@ -70,32 +81,54 @@ _shell_alias() {
 _shell_common aliases _shell_alias
 
 setopt EXTENDED_HISTORY SHARE_HISTORY HIST_IGNORE_ALL_DUPS HIST_FIND_NO_DUPS HIST_IGNORE_SPACE
-
-HISTFILE=$ZDOTDIR/.zsh_history
-HISTSIZE=10000
-SAVEHIST=10000
+setopt HIST_EXPIRE_DUPS_FIRST HIST_REDUCE_BLANKS HIST_VERIFY
+HISTSIZE=100000
+SAVEHIST=50000
 HISTORY_IGNORE='(ls|ls *)'
 
-# Plugins load from ZSH_PLUGIN_DIR (one directory per repository, provided by
-# Nix) when it is set, and through zcomet otherwise. `ZSH_PLUGIN_DIR= zsh`
-# forces zcomet.
-if [[ -z ${ZSH_PLUGIN_DIR:-} ]]; then
-    if [[ -r $ZDOTDIR/.zcomet/bin/zcomet.zsh ]] ||
-       command git clone https://github.com/agkozak/zcomet.git "$ZDOTDIR/.zcomet/bin"; then
-        source "$ZDOTDIR/.zcomet/bin/zcomet.zsh"
-    fi
+zstyle ':zcomet:*' home-dir "$_zcomet_home"
+if [[ -r $_zcomet_home/bin/zcomet.zsh ]]; then
+    source "$_zcomet_home/bin/zcomet.zsh"
 fi
 
-# plug <owner/repo[@ref]> [file]: file defaults to <repo>.plugin.zsh.
-plug() {
-    local repo=${${1%@*}:t}
-    local file=${2:-$repo.plugin.zsh}
-    if [[ -n ${ZSH_PLUGIN_DIR:-} ]]; then
-        source "$ZSH_PLUGIN_DIR/$repo/$file"
-    elif (( $+functions[zcomet] )); then
-        zcomet load "$1" "$file"
+# zcomet load clones missing repositories. Keep network access opt-in.
+typeset -A _zsh_missing_plugins=()
+_zsh_plugin() {
+    local dir=$_zcomet_home/repos/${1%@*}
+    local entry=${2:-${dir:t}.plugin.zsh}
+    # zsh-abbr tries to fetch its own dependency if installation was interrupted.
+    if (( $+functions[zcomet] )) && [[ -r $dir/$entry ]] &&
+       [[ ${dir:t} != zsh-abbr || -r $dir/zsh-job-queue/zsh-job-queue.zsh ]]; then
+        zcomet load "$1" "$entry"
+    else
+        _zsh_missing_plugins[$1]=$entry
     fi
 }
+
+# zcomet fpath installs repositories and their submodules without loading
+# their widgets into the running shell. Keep its fpath changes local.
+zsh-plugins-install() (
+    if (( ! $+functions[zcomet] )); then
+        if [[ ! -r $_zcomet_home/bin/zcomet.zsh ]]; then
+            command git clone https://github.com/agkozak/zcomet.git "$_zcomet_home/bin" || return 1
+        fi
+        source "$_zcomet_home/bin/zcomet.zsh" || return 1
+    fi
+    local repo entry dir
+    for repo entry in "${(@kv)_zsh_missing_plugins}"; do
+        dir=$_zcomet_home/repos/${repo%@*}
+        zcomet fpath "$repo" || return 1
+        # zcomet can return success after a failed clone.
+        if [[ ! -r $dir/$entry ]]; then
+            print -u2 "Missing $dir/$entry after installing $repo"
+            return 1
+        fi
+        if [[ ${dir:t} == zsh-abbr && ! -f $dir/zsh-job-queue/zsh-job-queue.zsh ]]; then
+            command git -C "$dir" submodule update --init --recursive || return 1
+        fi
+    done
+    print 'Start a new Zsh session to load the plugins.'
+)
 
 # complist provides list-colors and the menuselect keymap. These bindings only
 # apply when fzf-tab is unavailable and menu selection is enabled below.
@@ -105,28 +138,31 @@ bindkey -M menuselect 'k' vi-up-line-or-history
 bindkey -M menuselect 'j' vi-down-line-or-history
 bindkey -M menuselect 'l' vi-forward-char
 
-plug olets/zsh-abbr@v6
+_zsh_plugin olets/zsh-abbr@v6
 if (( $+functions[abbr] && ! $+parameters[ABBR_INITIALIZING] )); then
     # --force --quieter adds every entry silently, even over a command of the
     # same name, matching Fish.
     _shell_common abbreviations abbr -S --force --quieter
 fi
 
-if (( $+functions[zcomet] )); then
+_zsh_dump=$_zsh_cache/zcompdump-$ZSH_VERSION
+if (( $+functions[zcomet] )) && [[ $TERM != dumb ]]; then
     # zcomet replays the compdef calls it captured before compinit.
-    zstyle ':zcomet:compinit' dump-file "$ZDOTDIR/.zcompdump-user"
+    zstyle ':zcomet:compinit' dump-file "$_zsh_dump"
     zcomet compinit
 else
-    autoload -Uz compinit && compinit -d "$ZDOTDIR/.zcompdump-nix"
+    autoload -Uz compinit && compinit -d "$_zsh_dump"
 fi
 
 zstyle ':completion:*' use-cache on
-zstyle ':completion:*' cache-path "${XDG_CACHE_HOME:-$HOME/.cache}/zsh/.zcompcache"
+zstyle ':completion:*' cache-path "$_zsh_cache/completions"
+unset _zsh_cache _zsh_dump
 zstyle ':completion:*' squeeze-slashes true
 zstyle ':completion:*' group-name ''
 zstyle ':completion:*:*:-command-:*:*' group-order alias builtins functions commands
 zstyle ':completion:*' file-list all
-zstyle ':completion:*:*:*:*:descriptions' format '%F{green}--> %d%f'
+zstyle ':completion:*:descriptions' format '[%d]'
+zstyle ':completion:*:git-checkout:*' sort false
 zstyle ':completion:*:warnings' format ' %F{red}!-> no matches found%f'
 zstyle ':completion:*:messages' format ' %F{purple}--> %d%f'
 zstyle ':completion:*:default' list-colors ${(s.:.)LS_COLORS}
@@ -154,7 +190,7 @@ if (( $+commands[fzf] )); then
 	source <(fzf --zsh 2>/dev/null)
 
 	# fzf-tab must load after compinit and fzf, but before autosuggestions.
-	plug Aloxaf/fzf-tab
+	_zsh_plugin Aloxaf/fzf-tab
 	zstyle ':fzf-tab:*' fzf-flags --height=60% --layout=reverse --border
 	zstyle ':fzf-tab:*' switch-group '<' '>'
 
@@ -178,13 +214,20 @@ if (( $+commands[fzf] )); then
 fi
 
 # Without fzf-tab, fall back to zsh's own menu selection (hjkl bindings above).
-(( $+widgets[fzf-tab-complete] )) || zstyle ':completion:*' menu select
+if (( $+widgets[fzf-tab-complete] )); then
+    zstyle ':completion:*' menu no
+    if (( $+commands[eza] )); then
+        zstyle ':fzf-tab:complete:cd:*' fzf-preview 'eza -la --color=always --icons -- "$realpath"'
+    fi
+else
+    zstyle ':completion:*' menu select
+fi
 
-plug michael-c-buckley/zsh-git-tab
+_zsh_plugin michael-c-buckley/zsh-git-tab
 
 ZSH_AUTOSUGGEST_STRATEGY=(history completion)
 ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=8'
-plug zsh-users/zsh-autosuggestions
+_zsh_plugin zsh-users/zsh-autosuggestions
 
 if (( $+commands[zoxide] )); then
 	eval "$(zoxide init zsh --cmd z 2>/dev/null)"
@@ -202,51 +245,22 @@ if (( $+commands[starship] )); then
 	TRANSIENT_PROMPT_RPROMPT=$RPROMPT
 	TRANSIENT_PROMPT_TRANSIENT_PROMPT='%F{8}❯%f '
 	TRANSIENT_PROMPT_TRANSIENT_RPROMPT=''
-	plug olets/zsh-transient-prompt transient-prompt.zsh-theme
+	_zsh_plugin olets/zsh-transient-prompt transient-prompt.zsh-theme
 fi
 
-# CLANKED: this segment was written with Opus-5.5 assistance to fix my shell
-#
-# Terminal integration: report the working directory (OSC 7) and mark prompts,
-# commands, and exit codes (OSC 133), as Fish and Nushell do natively. Terminals
-# use these to open tabs in the same directory, jump between prompts, and show
-# command status. Terminals that inject their own zsh hooks through ZDOTDIR
-# (beer, kitty) can't here, since the Nix wrapper sets ZDOTDIR.
-if [[ $TERM != (dumb|linux) ]]; then
-	_term_osc7() {
-		emulate -L zsh
-		local LC_ALL=C c hex url=
-		# Percent-encode the path; terminals decode it and split OSC on `;`.
-		for c in ${(s::)PWD}; do
-			if [[ $c == [[:alnum:]/._~-] ]]; then
-				url+=$c
-			else
-				printf -v hex '%%%02X' "'$c"
-				url+=$hex
-			fi
-		done
-		printf '\e]7;file://%s%s\e\\' "$HOST" "$url"
-	}
-	_term_precmd() {
-		local ret=$?
-		(( ${+_term_ran} )) && printf '\e]133;D;%s\e\\' $ret
-		typeset -g _term_ran=1
-		_term_osc7
-		printf '\e]133;A\e\\'
-	}
-	_term_preexec() {
-		printf '\e]133;C\e\\'
-	}
-	# First in line, so $? is still the command's exit status.
-	precmd_functions=(_term_precmd ${precmd_functions:#_term_precmd})
-	preexec_functions=(_term_preexec ${preexec_functions:#_term_preexec})
+source "${${(%):-%x}:A:h}/terminal.zsh"
+
+if [[ $OSTYPE == darwin* ]]; then
+    killdns() {
+        sudo dscacheutil -flushcache
+        sudo killall -HUP mDNSResponder
+    }
 fi
 
-killdns() {
-	sudo dscacheutil -flushcache
-	sudo killall -HUP mDNSResponder
-}
+_zsh_plugin zdharma-continuum/fast-syntax-highlighting
+_zsh_plugin 5A6F65/fast-abbr-highlighting
+unfunction _zsh_plugin
 
-plug zdharma-continuum/fast-syntax-highlighting
-plug 5A6F65/fast-abbr-highlighting
-unfunction plug
+if (( $#_zsh_missing_plugins )) && [[ -t 0 && -o zle ]]; then
+    print -u2 'Zsh plugins missing. Run zsh-plugins-install, then start a new shell.'
+fi
