@@ -4,7 +4,7 @@ pkgs: with pkgs; [
   hyprcursor
   hyprpolkitagent
   xdg-desktop-portal
-  rofi
+  fuzzel
   clipse
   wl-clip-persist
   wl-clipboard

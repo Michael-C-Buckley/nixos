@@ -5,7 +5,7 @@ local terminal = os.getenv("HYPRLAND_TERMINAL") or "rio"
 local browser = os.getenv("HYPRLAND_BROWSER") or "helium --profile-directory=Default"
 local browser2 = "gtk-launch helium-incognito"
 local personalBrowser = 'helium --profile-directory="Profile 1"'
-local menu = "noctalia msg panel-toggle launcher"
+local menu = "fuzzel"
 local fileManager = os.getenv("HYPRLAND_FILE_MANAGER") or "luciole"
 local powerCommand = os.getenv("HYPRLAND_POWER_COMMAND") or "systemctl"
 
@@ -28,7 +28,7 @@ hl.bind(
 )
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
-hl.bind(mainMod .. " + R", hl.dsp.exec_cmd("rofi -show drun"))
+hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
 
 -- System
 hl.bind(mainMod .. " + CTRL + semicolon", hl.dsp.exec_cmd(powerCommand .. " poweroff"))
