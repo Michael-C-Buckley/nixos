@@ -138,7 +138,7 @@ bindkey -M menuselect 'k' vi-up-line-or-history
 bindkey -M menuselect 'j' vi-down-line-or-history
 bindkey -M menuselect 'l' vi-forward-char
 
-_zsh_plugin olets/zsh-abbr@v6
+_zsh_plugin michael-c-buckley/zsh-abbr
 if (( $+functions[abbr] && ! $+parameters[ABBR_INITIALIZING] )); then
     # --force --quieter adds every entry silently, even over a command of the
     # same name, matching Fish.
