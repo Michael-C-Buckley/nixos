@@ -131,8 +131,9 @@ let
     };
 in
 {
-  # Mask to not enable it currently
-  # tags = [ "desktop" ];
+  # MASKED: still really new
+  enabled = false;
+  tags = [ "desktop" ];
 
   inherit nixosModule;
 

@@ -7,6 +7,9 @@
         enable = true;
         systemd.enable = true;
       };
+      dux-files.enable = true;
+      dux-search.enable = true;
+      dux-calendar.enable = true;
     };
   };
 }

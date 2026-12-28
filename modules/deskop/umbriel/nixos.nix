@@ -1,4 +1,6 @@
 {
+  # MASKED: using dux
+  enabled = false;
   tags = [ "desktop" ];
 
   config =

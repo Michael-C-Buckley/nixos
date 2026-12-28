@@ -1,6 +1,7 @@
 {
   # MASKED: using Rio as default currently
-  # tags = [ "desktop" ];
+  enabled = false;
+  tags = [ "desktop" ];
 
   packages = { callPackage, ... }: {
     beer = callPackage ./package.nix { };

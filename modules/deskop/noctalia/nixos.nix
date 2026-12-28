@@ -13,6 +13,8 @@ let
     };
 in
 {
+  # MASKED: currently using dux
+  enabled = false;
   tags = [ "desktop" ];
 
   inherit nixosModule;
