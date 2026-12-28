@@ -31,6 +31,31 @@ let
           };
         }
       );
+      # Mango shields ext-image-copy sessions. Use Grim's wlr-screencopy
+      # fallback for this one shot, leaving shields for ongoing shares intact.
+      privateGrim = pkgs.grim.overrideAttrs (old: {
+        postPatch = (old.postPatch or "") + ''
+          substituteInPlace main.c --replace-fail \
+            'strcmp(interface, ext_output_image_capture_source_manager_v1_interface.name) == 0' 'false'
+        '';
+      });
+      mango-screenshot = pkgs.writeShellApplication {
+        name = "mango-screenshot";
+        runtimeInputs = [
+          pkgs.slurp
+          pkgs.moreutils
+          pkgs.wl-clipboard
+        ];
+        text = ''
+          geometry=$(slurp) || exit 0
+          # Only replace the clipboard if the selection produced an image.
+          if [[ "''${1:-}" == --private ]]; then
+            ${lib.getExe privateGrim} -c -g "$geometry" - | ifne wl-copy --sensitive --type image/png
+          else
+            ${lib.getExe pkgs.grim} -g "$geometry" - | ifne wl-copy --type image/png
+          fi
+        '';
+      };
       mangobar = inputs.mangobar.packages.${pkgs.stdenv.hostPlatform.system}.default;
       mangobar-toggle = pkgs.writeShellApplication {
         name = "mangobar-toggle";
@@ -64,7 +89,6 @@ let
       environment.systemPackages = builtins.attrValues {
         inherit (pkgs)
           mango
-          wayshot
           brightnessctl
           playerctl
           fuzzel
@@ -74,7 +98,7 @@ let
           btop
           luciole
           ;
-        inherit mangobar mangobar-toggle;
+        inherit mango-screenshot mangobar mangobar-toggle;
       };
 
       systemd.user.services.mangobar = {

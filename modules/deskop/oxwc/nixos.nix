@@ -87,9 +87,10 @@ let
       environment.systemPackages = builtins.attrValues {
         # The actual oxwc session items
         inherit oxwc sessionWrapper sessionInit;
-        # Some more packages I ship to make my experience whole
+        # Region screenshot shortcut in oxwc.lua
         inherit (pkgs)
-          wayshot
+          grim
+          slurp
           ;
       };
 
@@ -130,7 +131,8 @@ let
     };
 in
 {
-  tags = [ "desktop" ];
+  # Mask to not enable it currently
+  # tags = [ "desktop" ];
 
   inherit nixosModule;
 
