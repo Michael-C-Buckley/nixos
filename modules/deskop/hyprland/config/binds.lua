@@ -28,7 +28,7 @@ hl.bind(
 )
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
-hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
+hl.bind(mainMod .. " + R", hl.dsp.exec_cmd("rofi -show drun"))
 
 -- System
 hl.bind(mainMod .. " + CTRL + semicolon", hl.dsp.exec_cmd(powerCommand .. " poweroff"))

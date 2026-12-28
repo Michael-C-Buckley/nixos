@@ -4,6 +4,7 @@ pkgs: with pkgs; [
   hyprcursor
   hyprpolkitagent
   xdg-desktop-portal
+  rofi
   clipse
   wl-clip-persist
   wl-clipboard
