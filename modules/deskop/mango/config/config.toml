@@ -78,6 +78,7 @@ trackpad_natural_scrolling = 0
 "SUPER+space" = "spawn,fuzzel"
 "SUPER+s" = "spawn,mango-screenshot"
 "SUPER+CTRL+SHIFT+s" = "spawn,mango-screenshot --private"
+"SUPER+ALT+space" = "spawn,mangobar-toggle"
 
 # MISSING
 # Lock
