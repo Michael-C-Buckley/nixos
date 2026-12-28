@@ -1,6 +1,6 @@
 { lib, ... }:
 {
-  custom.umbriel.settings = {
+  programs.umbriel.settings = {
     output.eDP-1.workspaces = map toString (lib.range 1 10);
     keybinds = lib.listToAttrs (
       lib.concatMap (

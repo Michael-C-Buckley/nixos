@@ -3,8 +3,10 @@
     fish = callPackage ./package.nix { };
   };
 
-  config = {
-    hjem.extraModules = [ ./hjem.nix ];
-    programs.fish.enable = true;
-  };
+  config =
+    args@{ lib, michaelHome, ... }:
+    {
+      hjem.users = lib.mkIf (lib.elem "fish" (args.tags or [ ])) (michaelHome ./hjem.nix);
+      programs.fish.enable = true;
+    };
 }

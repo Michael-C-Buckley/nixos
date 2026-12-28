@@ -1,28 +1,9 @@
-# The desktop home on a Nix-managed system, which provides the compositor and
-# session services that a home on another distribution gets from it instead
+{ hjemModules, lib, ... }:
 {
-  config,
-  lib,
-  pkgs,
-  ...
-}:
-let
-  on = lib.mkDefault true;
-in
-{
-  options.custom.presets.desktop-managed.enable =
-    lib.mkEnableOption "the desktop home preset on a Nix-managed system";
+  imports = [
+    hjemModules.desktop
+    hjemModules.hyprland
+  ];
 
-  config = lib.mkIf config.custom.presets.desktop-managed.enable {
-    custom = {
-      presets.desktop.enable = on;
-      yubikey.enable = on;
-    };
-    programs.hyprland.enable = on;
-
-    packages = [
-      # Local Overlay
-      pkgs.localGram
-    ];
-  };
+  programs.hyprland.enable = lib.mkDefault true;
 }

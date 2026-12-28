@@ -44,7 +44,7 @@ Instructions to follow.
 
 ## Automatic GitHub deploy keys
 
-`custom.git.deployKeys.enable` installs an SSH launcher on the Hjem session's
+`programs.git.deployKeys.enable` installs an SSH launcher on the Hjem session's
 `PATH`. It selects a key by repository for GitHub fetches, pulls, and pushes.
 Git, stock Tack, and Nix can use it.
 

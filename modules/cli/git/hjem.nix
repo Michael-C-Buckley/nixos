@@ -5,16 +5,14 @@
   ...
 }:
 let
-  cfg = config.custom.git;
+  cfg = config.programs.git;
   helper = pkgs.localGitCredentialSops;
 in
 {
-  options.custom.git = {
-    enable = lib.mkEnableOption "my Git config and sops credential helper";
-    deployKeys.enable = lib.mkEnableOption "automatic deploy key selection for GitHub SSH fetches and pushes";
-  };
+  options.programs.git.deployKeys.enable =
+    lib.mkEnableOption "automatic deploy key selection for GitHub SSH fetches and pushes";
 
-  config = lib.mkIf cfg.enable {
+  config = {
     packages = [ helper ];
     files.".local/bin/git-credential-sops".source = "${helper}/bin/git-credential-sops";
     environment.sessionVariables.PATH = lib.mkIf cfg.deployKeys.enable "${pkgs.localGitSshDeploy}/bin:${config.environment.profileDirectory}/bin:\${PATH}";

@@ -6,11 +6,10 @@
 }:
 let
   baseCfg = builtins.fromTOML (builtins.readFile ./configs/config.toml);
-  inherit (config.custom) rio;
+  inherit (config.programs) rio;
 in
 {
-  options.custom.rio = {
-    enable = lib.mkEnableOption { };
+  options.programs.rio = {
     package = lib.mkOption {
       type = lib.types.package;
       default = pkgs.rio;
@@ -23,7 +22,7 @@ in
     };
   };
 
-  config = lib.mkIf config.custom.rio.enable {
+  config = {
     packages = [ rio.package ];
 
     xdg.config.files."rio/config.toml".source = pkgs.writers.writeTOML "rio-config" (

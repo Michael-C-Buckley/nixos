@@ -1,7 +1,10 @@
 {
+  tags = [ "desktop" ];
   packages = { callPackage, ... }: {
     gram = callPackage ./package.nix { };
   };
 
-  config.hjem.extraModules = [ ./hjem.nix ];
+  config = { michaelHome, ... }: {
+    hjem.users = michaelHome ./hjem.nix;
+  };
 }

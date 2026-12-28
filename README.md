@@ -24,9 +24,9 @@ systems, like home files.
 
 ### Hjem
 
-NixOS homes use Hjem. The flake exports reusable modules under `hjemModules`,
-and `hjemModules.default` imports all feature and preset Hjem modules. The
-NixOS adapter in `modules/system/hjem` provides the activation hook.
+NixOS homes use Hjem. [Lamina tags](modules/README.md#options) select the
+features for Michael's home. The flake exports individual Hjem modules under
+`hjemModules`. The NixOS adapter in `modules/system/hjem` provides the activation hook.
 Standalone Hjem homes are deprecated.
 
 ### Home Manager

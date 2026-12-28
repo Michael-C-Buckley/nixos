@@ -13,6 +13,7 @@
 #     extraAutoload."80-work.nu" = ./work.nu; # a new file, or a replacement
 #   }
 {
+  configPaths,
   pkgs,
   lib,
   extraRuntimeInputs ? [ ],
@@ -30,7 +31,7 @@ let
   # Named so the store path reads ...-shell rather than ...-config
   shellCommon = builtins.path {
     name = "shell";
-    path = ../shell/config;
+    path = configPaths.shell;
   };
 
   runtimeEnv = pkgs.buildEnv {
@@ -61,7 +62,7 @@ let
   env = lib.filterAttrs (_: value: value != null) (
     {
       SHELL_COMMON_DIR = shellCommon;
-      STARSHIP_CONFIG = ../starship/config/default.toml;
+      STARSHIP_CONFIG = configPaths.starship + "/default.toml";
       # A plain fish, so completing doesn't load the wrapped fish's config
       NU_FISH_COMPLETER = lib.getExe pkgs.fish;
     }

@@ -1,5 +1,5 @@
 {
-  custom.umbriel.settings.output.DP-1 = {
+  programs.umbriel.settings.output.DP-1 = {
     mode = "3440x1440@165.000";
   };
 

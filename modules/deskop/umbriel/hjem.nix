@@ -5,7 +5,7 @@
   ...
 }:
 let
-  cfg = config.custom.umbriel;
+  cfg = config.programs.umbriel;
   format = pkgs.formats.toml { };
   configDir = "${config.xdg.config.directory}/umbriel";
   protectedConfig = "${configDir}/config.toml";
@@ -121,16 +121,15 @@ let
   '';
 in
 {
-  options.custom.umbriel = {
-    enable = lib.mkEnableOption "my Umbriel config";
+  options.programs.umbriel = {
     settings = lib.mkOption {
       inherit (format) type;
       default = { };
       description = "Umbriel settings merged with the shared base TOML.";
     };
   };
-  config = lib.mkIf cfg.enable {
-    custom.umbriel.settings = lib.mkMerge [
+  config = {
+    programs.umbriel.settings = lib.mkMerge [
       (lib.mapAttrsRecursive (_: lib.mkDefault) (
         builtins.fromTOML (builtins.readFile ./config/config.toml)
       ))

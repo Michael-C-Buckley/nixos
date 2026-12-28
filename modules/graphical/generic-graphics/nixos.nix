@@ -1,3 +1,6 @@
 {
-  config.hjem.extraModules = [ ./hjem.nix ];
+  tags = [ "generic-graphics" ];
+  config = { michaelHome, ... }: {
+    hjem.users = michaelHome ./hjem.nix;
+  };
 }

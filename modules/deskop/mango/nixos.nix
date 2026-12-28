@@ -60,9 +60,6 @@ let
       _file = __curPos.file;
       key = __curPos.file;
 
-      # My own implementation since I don't like the upstream opinionation
-      custom.wayland-shell.enable = true;
-
       hjem.users = lib.mkIf (config.custom.users.michael.enable or false) {
         michael.xdg.config.files."mango/config.toml".source = mangoConfig;
       };

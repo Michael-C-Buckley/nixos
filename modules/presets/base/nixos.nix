@@ -13,6 +13,7 @@
       imports = [
         inputs.nixos-core.nixosModules.default
         ./system.nix
+        ({ michaelHome, ... }: { hjem.users = michaelHome ./hjem.nix; })
       ];
 
       boot.initrd.systemd = {

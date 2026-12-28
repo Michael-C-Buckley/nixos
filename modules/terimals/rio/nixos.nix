@@ -1,3 +1,6 @@
 {
-  config.hjem.extraModules = [ ./hjem.nix ];
+  tags = [ "desktop" ];
+  config = { michaelHome, ... }: {
+    hjem.users = michaelHome ./hjem.nix;
+  };
 }

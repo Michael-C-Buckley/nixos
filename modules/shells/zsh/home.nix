@@ -9,10 +9,10 @@
     enableCompletion = false;
     initContent = ''
       : ''${ZSH_PLUGIN_DIR=${pkgs.localZsh.plugins}}
-      : ''${SHELL_COMMON_DIR=${../shell/config}}
+      : ''${SHELL_COMMON_DIR=${pkgs.localZsh.shellConfig}}
       source ${./config/zshrc}
     '';
   };
 
-  xdg.configFile."starship.toml".source = ../starship/config/default.toml;
+  xdg.configFile."starship.toml".source = pkgs.localZsh.starshipConfig;
 }

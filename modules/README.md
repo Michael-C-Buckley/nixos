@@ -38,8 +38,10 @@ name in the flake and through `pkgs.local<Name>` in the overlay. Raw configs
 can live in a feature directory with just a `config/` subdirectory.
 
 A `nixos.nix` that uses its sibling `system.nix` imports it explicitly.
-Packages are called with the final package set plus `inputs`, so one package
-can take another, such as `localGit`.
+Use `hjemModules.<name>` or `homeModules.<name>` to import another feature's
+home module and `configPaths.<name>` for its raw files. The package scope
+supplies `inputs`, `configPaths`, and `flakeShell` alongside the final package
+set, so one package can take another, such as `localGit`.
 
 ## Options
 
@@ -61,22 +63,34 @@ a separate home, pass `extraSpecialArgs = { inherit (personal) homeModules; };`
 and use `personal.legacyPackages.<system>` for `pkgs`. See the
 [standalone home](../README.md#home-manager) for how to extend it.
 
-`hjemModules.default` provides the home modules for per-user selection
-on NixOS. Hjem presets set their own enable options. Modules that respond
-to settings such as `boot.supportedFilesystems.btrfs` continue to use those
-settings.
-
-Hjem presets use `custom.presets.<name>.enable` and set their defaults with
-`mkDefault`, so a home can override a setting:
+`hjemModules.default` supplies the shared Hjem, SSH agent, Hyprland and
+Noctalia modules. Lamina selects personal features through the host's
+tags in `hosts/default.nix`. A feature can attach its Hjem module to
+Michael's home when his user is enabled.
 
 ```nix
-hjem.users.michael.custom.lazygit.enable = true;
+# modules/cli/lazygit/nixos.nix
+{
+  tags = [ "lazygit" ];
+  config = { michaelHome, ... }: {
+    hjem.users = michaelHome ./hjem.nix;
+  };
+}
 ```
 
-Each user module declares `custom.users.<name>.enable`, imports its own
-`hjem.nix` into its home, and joins the groups of the features that are on.
-Tagged NixOS features can set Michael's Hjem configuration directly when his
-user module is enabled.
+- `base` selects CLI packages, Git with deploy keys, direnv, Nix, Neovim,
+  Nushell and Starship.
+- `desktop` selects the managed desktop preset, Neovim, Gram, Helix, Rio,
+  Wayland tools and YubiKey support. The preset imports the Umbriel and
+  Noctalia home configs even when their NixOS modules are masked.
+- `dev`, `fish`, `zsh`, `kitty`, `lazygit` and `tpm2` opt into the
+  corresponding home modules. The `zsh` tag also selects Starship.
+  `generic-graphics` requires a home with `environment.genericLinux` enabled.
+
+Use `programs.umbriel.settings`, `programs.rio.package`,
+`programs.rio.extraConfig` and `programs.git.deployKeys.enable` inside the
+home for application settings. Other users can import individual modules
+from `hjemModules` directly.
 
 Upstream modules such as sops-nix and Lanzaboote load whenever Lamina selects
 their feature. Hjem consumers on nix-darwin need declarations for gated

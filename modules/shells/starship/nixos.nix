@@ -1,3 +1,9 @@
 {
-  config.hjem.extraModules = [ ./hjem.nix ];
+  tags = [
+    "base"
+    "zsh"
+  ];
+  config = { michaelHome, ... }: {
+    hjem.users = michaelHome ./hjem.nix;
+  };
 }

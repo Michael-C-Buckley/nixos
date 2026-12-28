@@ -38,10 +38,6 @@
   };
   config = {
     warnings = lib.optional config.environment.genericLinux "Standalone Hjem homes are deprecated. Use homeConfigurations.michael or homeModules.base with Home Manager.";
-    _module.args.configPaths =
-      lib.mkDefault
-        # TODO: fix relative pathing
-        (import ../../../lib/findModules.nix { inherit lib; }).configPaths;
     environment.sessionVariables.PATH = lib.mkDefault "${config.environment.profileDirectory}/bin:\${PATH}";
     # loadEnv only reaches shells; systemd user units read environment.d instead.
     xdg.config.files."environment.d/10-hjem.conf" = lib.mkIf config.environment.useSystemd {

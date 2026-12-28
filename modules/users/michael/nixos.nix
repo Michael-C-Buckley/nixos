@@ -1,6 +1,6 @@
 {
   config =
-    args@{
+    {
       config,
       pkgs,
       lib,
@@ -63,13 +63,7 @@
           localZsh
         ];
 
-        hjem.users.michael = {
-          imports = [ ./hjem.nix ];
-          custom.presets = {
-            base.enable = lib.mkDefault true;
-            desktop-managed.enable = lib.mkDefault (lib.elem "desktop" (args.tags or [ ]));
-          };
-        };
+        hjem.users.michael.imports = [ ./hjem.nix ];
 
         users.users.michael = {
           shell = lib.getExe pkgs.localFish;

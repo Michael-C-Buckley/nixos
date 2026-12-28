@@ -1,12 +1,14 @@
 {
+  configPaths,
   inputs,
   pkgs,
 }:
 let
+  starshipConfig = configPaths.starship + "/default.toml";
   # Named so the store path reads ...-shell rather than ...-config
   shellCommon = builtins.path {
     name = "shell";
-    path = ../shell/config;
+    path = configPaths.shell;
   };
 
   tools = with pkgs; [
@@ -64,12 +66,14 @@ pkgs.symlinkJoin {
   postBuild = ''
     wrapProgram "$out/bin/zsh" \
       --set ZDOTDIR ${config} \
-      --set STARSHIP_CONFIG ${../starship/config/default.toml} \
+      --set STARSHIP_CONFIG ${starshipConfig} \
       --set-default SHELL_COMMON_DIR ${shellCommon} \
       --set-default ZSH_PLUGIN_DIR ${mkPlugins "${pkgs.zsh-fzf-tab}/share/fzf-tab"}
   '';
   meta.mainProgram = "zsh";
   passthru = {
+    inherit starshipConfig;
+    shellConfig = configPaths.shell;
     inherit (pkgs.zsh) shellPath;
     # Host Zsh versions can differ from the one used to compile the native fzf-tab module.
     plugins = mkPlugins pkgs.zsh-fzf-tab.src;

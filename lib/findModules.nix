@@ -1,7 +1,7 @@
-{ lib }:
+{ lib, modulesDir }:
 let
   inherit (lib.fileset) toList fileFilter;
-  findModule = name: toList (fileFilter (f: f.name == "${name}.nix") ../modules);
+  findModule = name: toList (fileFilter (f: f.name == "${name}.nix") modulesDir);
   getModules =
     name: lib.listToAttrs (map (p: lib.nameValuePair (baseNameOf (dirOf p)) p) (findModule name));
 
@@ -26,5 +26,5 @@ in
   packageFiles = getModules "packages";
   hjemModules = getModules "hjem";
   homeModules = getModules "home";
-  configPaths = findConfigs ../modules;
+  configPaths = findConfigs modulesDir;
 }

@@ -1,24 +1,16 @@
 {
-  config,
+  hjemModules,
   lib,
   pkgs,
   ...
 }:
-let
-  on = lib.mkDefault true;
-in
 {
-  options.custom.presets.desktop.enable = lib.mkEnableOption "the desktop home preset";
+  imports = [
+    hjemModules.desktop-minimal
+    hjemModules.umbriel
+    hjemModules.noctalia
+  ];
 
-  config = lib.mkIf config.custom.presets.desktop.enable {
-    custom = {
-      presets.desktop-minimal.enable = on;
-      helix.enable = on;
-      umbriel.enable = on;
-      gram.enable = on;
-      rio.enable = on;
-    };
-    programs.noctalia.enable = on;
-    packages = import ./_hjem-packages.nix pkgs;
-  };
+  programs.noctalia.enable = lib.mkDefault true;
+  packages = import ./_hjem-packages.nix pkgs;
 }

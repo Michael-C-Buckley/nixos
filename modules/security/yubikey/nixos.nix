@@ -42,8 +42,8 @@ in
 
   inherit nixosModule;
 
-  config = {
-    imports = [ nixosModule ];
-    hjem.extraModules = [ ./hjem.nix ];
-  };
+  config.imports = [
+    nixosModule
+    ({ michaelHome, ... }: { hjem.users = michaelHome ./hjem.nix; })
+  ];
 }

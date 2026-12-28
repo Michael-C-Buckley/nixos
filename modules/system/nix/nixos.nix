@@ -3,7 +3,7 @@ let
     {
       config,
       inputs,
-      lib,
+      pinnedNix,
       pkgs,
       ...
     }:
@@ -13,8 +13,6 @@ let
         "flakes"
         "pipe-operators"
       ];
-      # TODO: fix relative pathing
-      pinnedNix = import ../../../lib/pinned-nix.nix { inherit lib; };
     in
     {
       _file = __curPos.file;
@@ -54,8 +52,8 @@ in
 
   inherit nixosModule;
 
-  config = {
-    imports = [ nixosModule ];
-    hjem.extraModules = [ ./hjem.nix ];
-  };
+  config.imports = [
+    nixosModule
+    ({ michaelHome, ... }: { hjem.users = michaelHome ./hjem.nix; })
+  ];
 }

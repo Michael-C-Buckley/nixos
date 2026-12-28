@@ -8,22 +8,37 @@
       inputs = (import ./.tack) { overrides = args.tackOverrides or { }; };
       systems = args.systemOverrides or (import ./systems.nix);
 
-      modules = import ./lib/findModules.nix { inherit lib; };
+      modules = import ./lib/findModules.nix {
+        inherit lib;
+        modulesDir = ./modules;
+      };
       inherit (modules) configPaths homeModules;
+      pinnedNix = import ./lib/pinned-nix.nix { inherit lib; };
       nixosFiles = builtins.attrValues modules.nixosFiles;
       packageFiles = nixosFiles ++ builtins.attrValues modules.packageFiles;
 
       hjemModules = modules.hjemModules // {
         default = {
           _file = "${toString ./flake.nix}#hjemModules.default";
-          # Personal home modules are imported by their user's NixOS module.
-          imports = lib.filter (path: !lib.path.hasPrefix ./modules/users path) (
-            builtins.attrValues modules.hjemModules
-          );
+          imports = with modules.hjemModules; [
+            hjem
+            hyprland
+            noctalia
+            ssh-agent
+          ];
+        };
+      };
+
+      moduleArgs = { config, ... }: {
+        key = "${toString ./flake.nix}#moduleArgs";
+        _module.args = {
+          inherit configPaths hjemModules pinnedNix;
+          michaelHome = import ./lib/michaelHome.nix { inherit config lib; };
         };
       };
 
       hjemDefaults = {
+        imports = [ moduleArgs ];
         hjem.extraModules = [ hjemModules.default ];
       };
 
@@ -33,7 +48,12 @@
           let
             entry = import path;
           in
-          entry.nixosModule or entry.config
+          {
+            imports = [
+              moduleArgs
+              (entry.nixosModule or entry.config)
+            ];
+          }
         ) modules.nixosFiles
         // {
           default = args: {
@@ -51,7 +71,12 @@
         };
 
       localPackages = import ./lib/packages.nix {
-        inherit lib inputs packageFiles;
+        inherit
+          lib
+          inputs
+          packageFiles
+          configPaths
+          ;
       };
 
       packageOverlay = lib.composeManyExtensions [
@@ -87,7 +112,7 @@
         modules = [
           homeModules.base
           homeModules.michael
-          { nix = import ./lib/pinned-nix.nix { inherit lib; } { inherit (inputs) nixpkgs; }; }
+          { nix = pinnedNix { inherit (inputs) nixpkgs; }; }
         ];
       };
 

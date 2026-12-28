@@ -10,6 +10,7 @@
   claude-code,
   coreutils,
   localGit,
+  flakeShell,
   outName ? "claude",
   # Extra tools on the agent's PATH, on top of commonTools and the flake shell
   extraPackages ? [ ],
@@ -49,8 +50,6 @@ let
 
   # Swap the plain git in commonTools for the configured one
   commonTools = lib.filter (p: lib.getName p != "git") sandbox.commonTools;
-  # TODO: fix this
-  flakeShell = import ../../../lib/flake-shell-packages.nix pkgs;
 
   allowedDomains = lib.filterAttrs (_: v: v != null) (
     {

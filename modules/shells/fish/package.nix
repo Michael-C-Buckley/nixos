@@ -4,6 +4,7 @@
 # I use this quite regularly anywhere I am in a shell, which includes hosts,
 # VMs, Mac, Linux, WSL, etc
 {
+  configPaths,
   pkgs,
   lib,
   extraRuntimeInputs ? [ ],
@@ -13,7 +14,7 @@ let
   # Named so the store path reads ...-shell rather than ...-config
   shellCommon = builtins.path {
     name = "shell";
-    path = ../shell/config;
+    path = configPaths.shell;
   };
 
   runtimeEnv = pkgs.buildEnv {

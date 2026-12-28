@@ -96,8 +96,10 @@ in
 {
   inherit nixosModule;
 
-  config = {
-    imports = [ nixosModule ];
-    hjem.extraModules = [ ./hjem.nix ];
-  };
+  config =
+    args@{ lib, michaelHome, ... }:
+    {
+      imports = [ nixosModule ];
+      hjem.users = lib.mkIf (lib.elem "tpm2" (args.tags or [ ])) (michaelHome ./hjem.nix);
+    };
 }

@@ -1,7 +1,10 @@
 {
+  tags = [ "base" ];
   packages = { callPackage, ... }: {
     nushell = callPackage ./package.nix { };
   };
 
-  config.hjem.extraModules = [ ./hjem.nix ];
+  config = { michaelHome, ... }: {
+    hjem.users = michaelHome ./hjem.nix;
+  };
 }

@@ -7,6 +7,7 @@
   lib,
   inputs,
   packageFiles,
+  configPaths,
 }:
 let
   # `local` and the name in upper camel case: git-credential-sops →
@@ -22,7 +23,10 @@ let
     pkgs:
     inputs.lamina.lib.mkPackages pkgs packageFiles {
       inherit inputs;
-      callPackage = pkgs.newScope { inherit inputs; };
+      callPackage = pkgs.newScope {
+        inherit inputs configPaths;
+        flakeShell = import ./flake-shell-packages.nix pkgs;
+      };
     };
 in
 {

@@ -2,8 +2,11 @@ let
   nixosModule =
     {
       config,
+      configPaths,
+      hjemModules,
       inputs,
       lib,
+      pinnedNix,
       pkgs,
       ...
     }:
@@ -12,7 +15,14 @@ let
       key = __curPos.file;
       imports = [ inputs.hjem.nixosModules.default ];
       hjem = {
-        specialArgs = { inherit inputs; };
+        specialArgs = {
+          inherit
+            inputs
+            configPaths
+            hjemModules
+            pinnedNix
+            ;
+        };
         clobberByDefault = true;
         extraModules = [
           ./hjem.nix

@@ -17,6 +17,5 @@
           };
         };
       };
-      hjem.extraModules = [ ./hjem.nix ];
     };
 }

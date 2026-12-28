@@ -1,14 +1,17 @@
 {
-  tags = [ "base" ];
+  tags = [
+    "base"
+    "zsh"
+  ];
 
   packages = { callPackage, ... }: {
     zsh = callPackage ./package.nix { };
   };
 
   config =
-    { lib, ... }:
+    args@{ lib, michaelHome, ... }:
     {
       programs.zsh.enable = lib.mkDefault true;
-      hjem.extraModules = [ ./hjem.nix ];
+      hjem.users = lib.mkIf (lib.elem "zsh" (args.tags or [ ])) (michaelHome ./hjem.nix);
     };
 }

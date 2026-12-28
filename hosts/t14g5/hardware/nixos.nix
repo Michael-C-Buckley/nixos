@@ -7,7 +7,6 @@
 {
   imports = [
     (modulesPath + "/installer/scan/not-detected.nix")
-    ../filesystems/nixos.nix
   ];
 
   security.rtkit.enable = true; # For sound

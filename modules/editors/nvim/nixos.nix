@@ -1,7 +1,13 @@
 {
+  tags = [
+    "base"
+    "desktop"
+  ];
   packages = { callPackage, ... }: {
     nvim = callPackage ./package.nix { };
   };
 
-  config.hjem.extraModules = [ ./hjem.nix ];
+  config = { michaelHome, ... }: {
+    hjem.users = michaelHome ./hjem.nix;
+  };
 }

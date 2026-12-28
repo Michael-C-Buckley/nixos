@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ debianStorage, lib, ... }:
 let
   btrfs = subvol: {
     device = "/dev/disk/by-label/T14G5-SYSTEM";
@@ -10,7 +10,6 @@ let
     ];
   };
   debianRoot = "/var/lib/machines/debian";
-  debianStorage = import ../storage.nix;
   debianSubvolumes =
     readOnly: subvolumes:
     lib.mapAttrs' (path: subvol: {
