@@ -3,7 +3,6 @@
   pkgs,
 }:
 let
-  starshipConfig = configPaths.starship + "/default.toml";
   # Named so the store path reads ...-shell rather than ...-config
   shellCommon = builtins.path {
     name = "shell";
@@ -14,7 +13,6 @@ let
     git
     fd
     ripgrep
-    starship
     zoxide
     eza
     bat
@@ -54,12 +52,10 @@ pkgs.symlinkJoin {
   postBuild = ''
     wrapProgram "$out/bin/zsh" \
       --set ZDOTDIR ${config} \
-      --set STARSHIP_CONFIG ${starshipConfig} \
       --set-default SHELL_COMMON_DIR ${shellCommon}
   '';
   meta.mainProgram = "zsh";
   passthru = {
-    inherit starshipConfig;
     shellConfig = configPaths.shell;
     inherit (pkgs.zsh) shellPath;
   };

@@ -12,6 +12,4 @@
       source ${./config}/zshrc
     '';
   };
-
-  xdg.configFile."starship.toml".source = pkgs.localZsh.starshipConfig;
 }

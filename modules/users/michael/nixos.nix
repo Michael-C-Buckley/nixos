@@ -66,7 +66,7 @@
         hjem.users.michael.imports = [ ./hjem.nix ];
 
         users.users.michael = {
-          shell = lib.getExe pkgs.localFish;
+          shell = lib.getExe pkgs.localZsh;
           packages = [
             localZsh
             localFish

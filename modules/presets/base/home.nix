@@ -8,6 +8,7 @@
   imports = [
     homeModules.direnv
     homeModules.git
+    homeModules.starship
     homeModules.zsh
   ];
 

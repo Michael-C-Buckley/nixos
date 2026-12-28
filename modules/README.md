@@ -84,7 +84,7 @@ Michael's home when his user is enabled.
   Wayland tools and YubiKey support. The preset imports the Umbriel and
   Noctalia home configs even when their NixOS modules are masked.
 - `dev`, `fish`, `zsh`, `kitty`, `lazygit` and `tpm2` opt into the
-  corresponding home modules. The `zsh` tag also selects Starship.
+  corresponding home modules.
   `generic-graphics` requires a home with `environment.genericLinux` enabled.
 
 Use `programs.umbriel.settings`, `programs.rio.package`,
@@ -114,6 +114,19 @@ configPaths.zsh + "/zshrc"
 
 Interpolating a directory, as in `"${configPaths.zsh}/zshrc"`, copies all of
 it.
+
+## Zsh prompt
+
+The [native Zsh prompt](shells/zsh/config/prompt.zsh) follows the two-line
+layout of the [Fish prompt](shells/fish/config/starship_prompt.fish).
+It works before plugins are installed. The prompt collapses to a gray
+`❯` when you accept a command.
+
+Git discovery and status run in the background. In a repository, Git
+refreshes every five seconds while you edit. Set `prompt_refresh_interval=0`
+to refresh only on new prompts, or set it to a positive number of seconds.
+The markers show changes (`*`), conflicts (`*;`), commits ahead or behind
+(`⇡` and `⇣`) and stashes (`≡`).
 
 ## Fish with or without Nix
 

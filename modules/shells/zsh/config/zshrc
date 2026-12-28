@@ -64,7 +64,7 @@ export NH_OS_FLAKE="${NH_OS_FLAKE:-${NH_FLAKE:-$HOME/.config/flake}}"
 # Zsh-only, so it is not in modules/shells/shell/config/aliases.
 alias nix='noglob nix'
 
-# Basic prompt for when no starship
+# Basic fallback for limited terminals
 PROMPT='%F{cyan}%~%f %# '
 
 # Make Rootbeer commands visible before testing aliases and loading plugins.
@@ -237,17 +237,9 @@ if (( $+commands[direnv] )); then
 	eval "$(direnv hook zsh 2>/dev/null)"
 fi
 
-# Starship reads $STARSHIP_CONFIG (set by the Nix wrapper) or its default
-# ~/.config/starship.toml.
-if (( $+commands[starship] )); then
-	eval "$(starship init zsh 2>/dev/null)"
-	TRANSIENT_PROMPT_PROMPT=$PROMPT
-	TRANSIENT_PROMPT_RPROMPT=$RPROMPT
-	TRANSIENT_PROMPT_TRANSIENT_PROMPT='%F{8}❯%f '
-	TRANSIENT_PROMPT_TRANSIENT_RPROMPT=''
-	_zsh_plugin olets/zsh-transient-prompt transient-prompt.zsh-theme
+if [[ $TERM != (dumb|linux) ]]; then
+    source "${${(%):-%x}:A:h}/prompt.zsh"
 fi
-
 source "${${(%):-%x}:A:h}/terminal.zsh"
 
 if [[ $OSTYPE == darwin* ]]; then
