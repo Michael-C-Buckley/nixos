@@ -7,6 +7,7 @@
 {
   imports = [
     hjemModules.desktop-minimal
+    hjemModules.dux
     hjemModules.umbriel
     hjemModules.noctalia
   ];
