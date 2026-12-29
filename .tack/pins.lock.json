@@ -30,9 +30,9 @@
     "type": "git",
     "url": "https://github.com/xddxdd/nix-cachyos-kernel.git",
     "ref": "HEAD",
-    "rev": "dc9475a13c5e6048f1aee1675ab07c5730faf1b3",
-    "narHash": "sha256-8AWWkDQ8QgF+fVvrSvClNjS6wlQJQHpHQGw8xWsfkLs=",
-    "lastModified": 1798407932
+    "rev": "70b9fba33d2b6446b918d7ab49fc9c748b35fe82",
+    "narHash": "sha256-oRdLu0J+bz+bytVEUG1LSQCrTkI2ZQS4WBWwRWr57ok=",
+    "lastModified": 1798507521
   },
   "comview-aarch64-darwin": {
     "type": "fixed",
@@ -78,41 +78,41 @@
     "type": "git",
     "url": "https://github.com/feel-co/hjem.git",
     "ref": "HEAD",
-    "rev": "30de372598c69d4e9e60d8dc475b94ade5374f6d",
-    "narHash": "sha256-olKRa9I/qbBn7Al2xLxLUNc4Bv+vYikOXwHlxkswUTw=",
-    "lastModified": 1797908924
+    "rev": "5dec361823cb7b246b928f533f607c8c3b5404f7",
+    "narHash": "sha256-AX+0r2JcJKLrlqAYubwRGeEJeNYKGNO0JBJDLPAfIfY=",
+    "lastModified": 1798572672
   },
   "home-manager": {
     "type": "git",
     "url": "https://github.com/nix-community/home-manager.git",
     "ref": "HEAD",
-    "rev": "3162f22b2dec3fb49ae04d8b03f50a3cc251f086",
-    "narHash": "sha256-Fq6dx5k1qIfEomYQ8AI6b6bGb654LTu9h2vHEw7RZeE=",
-    "lastModified": 1798411770
+    "rev": "20766afc95ef131102f8711d0f8f3b36afcb716d",
+    "narHash": "sha256-+akzL40jdH0rJhOE1eeWabsnyaHXvb7yHxktn0v2xb4=",
+    "lastModified": 1798573129
   },
   "lamina": {
     "type": "git",
     "url": "https://github.com/iynaix/lamina.git",
     "ref": "HEAD",
-    "rev": "b252bfc72df186e759c5f23a12144d19f237d3f4",
-    "narHash": "sha256-KgShHnyxh05VSHK4vinMFyGYsGXqo8LauRbBY+s1zEQ=",
-    "lastModified": 1796954801
+    "rev": "0bf2b7e5d59768781eb6f899923314053504f8af",
+    "narHash": "sha256-/A4bJQKi0Msq/kO8wx/eV5QU3txPEEROZ9rpgeBp1Sc=",
+    "lastModified": 1798473824
   },
   "lanzaboote": {
     "type": "git",
     "url": "https://github.com/nix-community/lanzaboote.git",
     "ref": "HEAD",
-    "rev": "93e27165187fe704c8b5c0a21cd0c86f61588753",
-    "narHash": "sha256-yjMvLOG9sfkbFaEjWyLxrhLgCUFYIITPmsfpRgB/Qyw=",
-    "lastModified": 1798420543
+    "rev": "14defa82f3cef53e8e19ea8cc2e029844e8776ba",
+    "narHash": "sha256-+9H+MUvQ5wxvEfkRNBexHj8uH4nTLkWWup/Il8PjzzA=",
+    "lastModified": 1798508766
   },
   "nib": {
     "type": "git",
     "url": "https://github.com/manic-systems/nib.git",
     "ref": "HEAD",
-    "rev": "7af349f0ee1704357604840715a042448f4969ed",
-    "narHash": "sha256-0li1Lb7tR4aQkHpajiPWhHPMLckNXpCF9ldkXfsk/Yg=",
-    "lastModified": 1798405490
+    "rev": "40ff5aa02bc99da986bdfddbb3b9435e524523cf",
+    "narHash": "sha256-DGjKdBecDTS30nb7tbRZsNtIOZSAi0E75ICd7hSbJvk=",
+    "lastModified": 1798569778
   },
   "nixos-core": {
     "type": "git",
@@ -124,10 +124,10 @@
   },
   "nixpkgs": {
     "type": "tarball",
-    "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1152056.08188e722768/nixexprs.tar.zst?lastModified=1798271609&rev=08188e72276848880a783b2a36619fe3766f3173",
-    "rev": "08188e72276848880a783b2a36619fe3766f3173",
-    "narHash": "sha256-ImXzMF0uU8QIoXfKlrcpfTsa22ICVBPxGHyh2TgRhAQ=",
-    "lastModified": 1798271609
+    "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1153835.c4761e97a7a1/nixexprs.tar.zst?lastModified=1798465808&rev=c4761e97a7a1219b83355ea42658cecc5f6d9b40",
+    "rev": "c4761e97a7a1219b83355ea42658cecc5f6d9b40",
+    "narHash": "sha256-R8a1KR9nCLLKNBob20JM3KihzL5r6rT0UgBOqxfIKhw=",
+    "lastModified": 1798465808
   },
   "openpgp-card-ssh-agent": {
     "type": "git",
@@ -143,9 +143,9 @@
     "type": "git",
     "url": "https://github.com/oxalica/rust-overlay.git",
     "ref": "HEAD",
-    "rev": "59def1d7dacad833286281f8bfa4c8da6a549088",
-    "narHash": "sha256-ZrSXWbTothl+/j00NPIgtsMDZQpQ/SBO/QmHQ6HZhFI=",
-    "lastModified": 1798450514
+    "rev": "1f26bb4b0f4cecf7c26719a27b80a581808b037b",
+    "narHash": "sha256-s2Rb9doqtgLWQ9nxrZ62fyJp6yvMp1mOjMp8+hIFBgU=",
+    "lastModified": 1798535976
   },
   "sops-nix": {
     "type": "git",
