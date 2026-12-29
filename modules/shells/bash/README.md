@@ -71,4 +71,5 @@ Install bash-completion and fzf for completion and pickers. For the full
 editor, install ble.sh under `~/.local/share/blesh` or set `_bash_ble` to
 the path of `ble.sh` before sourcing the config. With plain Readline, Git
 runs once per prompt, Tab uses Bash completion and Ctrl-T always picks
-files. The two-line prompt and abbreviation expansion still work.
+files. Abbreviations expand on Enter with Readline, and on Space or Enter
+with ble.sh.

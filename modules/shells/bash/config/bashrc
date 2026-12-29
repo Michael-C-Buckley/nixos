@@ -138,12 +138,11 @@ else
         if [[ $word =~ ^[[:alnum:]_.+-]+$ && ( ! $right || $right == [[:blank:]]* ) && ${_bash_abbr[$word]+set} ]]; then
             left=${left%"$word"}${_bash_abbr[$word]}
         fi
-        left+=${1-}
         READLINE_LINE=$left$right
         READLINE_POINT=${#left}
     }
     if [[ -t 0 && $TERM != dumb ]]; then
-        bind -x '" ": _bash_expand " "'
+        # Keep Space native so Readline doesn't redraw the multiline prompt on each word.
         bind -x '"\C-xa": _bash_expand'
         bind '"\C-xm": accept-line'
         bind '"\C-m": "\C-xa\C-xm"'

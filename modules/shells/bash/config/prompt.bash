@@ -96,6 +96,22 @@ _bash_render_top() {
     fi
 }
 
+# The scrollback prompt only needs ble.sh itself.
+if [[ ${BLE_VERSION-} ]]; then
+    bleopt prompt_ps1_final='\[\e[90m\]❯\[\e[0m\] '
+
+    # Leave a short prompt in scrollback even when no command was submitted.
+    function ble/widget/bash-accept-line {
+        if [[ $_ble_edit_str ]]; then
+            ble/widget/accept-single-line-or-newline
+        else
+            ble/widget/external-command 'printf "\033[90m❯\033[0m\n"'
+        fi
+    }
+    ble-bind -m emacs -f RET bash-accept-line
+    ble-bind -m emacs -f C-m bash-accept-line
+fi
+
 # ble.sh's deferred prompt helper runs the worker off the input path. Its
 # callback runs on the editor thread and invalidates just the prompt.
 if [[ ${BLE_VERSION-} ]] && ble-import contrib/prompt-defer; then
@@ -129,7 +145,6 @@ if [[ ${BLE_VERSION-} ]] && ble-import contrib/prompt-defer; then
         ble/prompt/print "$_bash_top"
     }
     bleopt exec_errexit_mark= exec_elapsed_enabled=0
-    bleopt prompt_ps1_final='\[\e[90m\]❯\[\e[0m\] '
 fi
 
 _bash_prompt() {
