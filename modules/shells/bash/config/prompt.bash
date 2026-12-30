@@ -96,8 +96,10 @@ _bash_render_top() {
     fi
 }
 
-# The scrollback prompt only needs ble.sh itself.
-if [[ ${BLE_VERSION-} ]]; then
+# Keep a short prompt in scrollback.
+if [[ ${_bash_has_flyline-} ]]; then
+    PS1_FINAL='\[\e[90m\]❯\[\e[0m\] '
+elif [[ ${BLE_VERSION-} ]]; then
     bleopt prompt_ps1_final='\[\e[90m\]❯\[\e[0m\] '
 
     # Leave a short prompt in scrollback even when no command was submitted.

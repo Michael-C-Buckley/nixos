@@ -5,7 +5,7 @@ in one place and works without Nix.
 
 | File | Applied with |
 | --------------- | ----------------------------------------------------------------------------- |
-| `abbreviations` | ble.sh or Readline (Bash), `abbr -S` (zsh-abbr), `abbr --add` (Fish), `$env.config.abbreviations` (Nushell) |
+| `abbreviations` | Flyline, ble.sh or Readline (Bash), `abbr -S` (zsh-abbr), `abbr --add` (Fish), `$env.config.abbreviations` (Nushell) |
 | `aliases` | `alias`, if the value's command exists (Bash, Zsh and Fish) |
 
 Nushell skips `aliases`. Its `alias` is resolved when the file is parsed, so it

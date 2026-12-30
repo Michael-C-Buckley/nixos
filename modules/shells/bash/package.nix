@@ -12,6 +12,7 @@ let
     eza
     bat
     fzf
+    carapace
     direnv
   ];
 
@@ -19,6 +20,7 @@ let
     : "''${SHELL_COMMON_DIR:=${shellCommon}}"
     _bash_completion=${pkgs.bash-completion}/share/bash-completion/bash_completion
     _bash_ble=${pkgs.blesh}/share/blesh/ble.sh
+    _bash_flyline=${pkgs.flyline}/lib/libflyline${pkgs.stdenv.hostPlatform.extensions.sharedLibrary}
     source ${./config}/bashrc
   '';
   rc = pkgs.writeText "bashrc" ''

@@ -47,30 +47,47 @@ HISTIGNORE='ls:ls *'
 shopt -s histappend histverify cmdhist checkwinsize globstar progcomp
 set -o emacs
 
-# Discover optional integrations outside Nix, too. Defer attaching the editor
-# until after all completions, bindings and prompt hooks have been registered.
-if [[ -t 0 && -t 1 && $TERM != dumb && $TERM != linux && ! ${BLE_VERSION-} && ! ${BASH_EXECUTION_STRING-} ]]; then
-    for _file in "${_bash_ble-}" "${XDG_DATA_HOME:-$HOME/.local/share}/blesh/ble.sh" \
-        "${HOMEBREW_PREFIX:-/usr/local}/share/blesh/ble.sh" /usr/share/blesh/ble.sh; do
-        [[ -r $_file ]] || continue
-        # ble.sh otherwise tries to create its cache next to the script.
-        [[ -d ${XDG_CACHE_HOME:-$HOME/.cache} ]] ||
-            (umask 077; mkdir -p -- "${XDG_CACHE_HOME:-$HOME/.cache}")
-        source "$_file" --attach=none
-        break
-    done
+# Respect an editor already loaded by the host. Use absolute library paths so
+# Bash's loadable builtin search never picks up a file in the working directory.
+_bash_has_flyline=
+[[ $(type -t flyline) == builtin ]] && _bash_has_flyline=1
+if [[ -t 0 && -t 1 && ${TERM:-dumb} != dumb && $TERM != linux && ! ${BASH_EXECUTION_STRING+x} &&
+    ! ${BLE_VERSION-} && ! $_bash_has_flyline && ${BASH_LINE_EDITOR-} != readline ]]; then
+    if [[ ${BASH_LINE_EDITOR-} != blesh ]]; then
+        for _file in "${BASH_FLYLINE_LIBRARY-}" "${_bash_flyline-}" "${HOMEBREW_PREFIX:-/opt/homebrew}/lib/bash/flyline" \
+            "$HOME"/.local/lib/libflyline.{so,dylib} /usr/local/lib/bash/flyline /usr/lib/bash/flyline; do
+            [[ $_file == /* && -f $_file && -r $_file ]] || continue
+            if enable -f "$_file" flyline 2>/dev/null; then
+                _bash_has_flyline=1
+                # terminal.bash already sends the prompt and command markers.
+                builtin flyline --send-shell-integration-codes none
+                break
+            fi
+        done
+    fi
+    if [[ ! $_bash_has_flyline ]]; then
+        for _file in "${_bash_ble-}" "${XDG_DATA_HOME:-$HOME/.local/share}/blesh/ble.sh" \
+            "${HOMEBREW_PREFIX:-/opt/homebrew}/share/blesh/ble.sh" /usr/local/share/blesh/ble.sh /usr/share/blesh/ble.sh; do
+            [[ -r $_file ]] || continue
+            # ble.sh otherwise tries to create its cache next to the script.
+            [[ -d ${XDG_CACHE_HOME:-$HOME/.cache} ]] ||
+                (umask 077; mkdir -p -- "${XDG_CACHE_HOME:-$HOME/.cache}")
+            source "$_file" --attach=none && break
+        done
+    fi
 fi
 if [[ ! ${BASH_COMPLETION_VERSINFO-} ]]; then
-    for _file in "${_bash_completion-}" "${HOMEBREW_PREFIX:-/usr/local}/share/bash-completion/bash_completion" \
-        /usr/share/bash-completion/bash_completion /etc/bash_completion; do
+    for _file in "${_bash_completion-}" "${XDG_DATA_HOME:-$HOME/.local/share}/bash-completion/bash_completion" \
+        "${HOMEBREW_PREFIX:-/opt/homebrew}/share/bash-completion/bash_completion" \
+        /usr/local/share/bash-completion/bash_completion /usr/share/bash-completion/bash_completion /etc/bash_completion; do
         [[ -r $_file ]] || continue
         source "$_file"
         break
     done
 fi
-unset _file _bash_completion _bash_ble
+unset _file _bash_completion _bash_ble _bash_flyline
 
-if [[ -t 0 && $TERM != dumb ]]; then
+if [[ ! $_bash_has_flyline && -t 0 && $TERM != dumb ]]; then
     bind 'set completion-ignore-case on'
     bind 'set show-all-if-ambiguous on'
     bind 'set menu-complete-display-prefix on'
@@ -129,9 +146,15 @@ else
         return "$status"
     }
     PROMPT_COMMAND+=(_bash_history)
+fi
 
+if [[ ${BLE_VERSION-} ]]; then
+    _shell_common abbreviations _shell_abbr
+else
     declare -A _bash_abbr=()
     _shell_abbr() { _bash_abbr[$1]=$2; }
+    _shell_common abbreviations _shell_abbr
+
     _bash_expand() {
         local left=${READLINE_LINE:0:READLINE_POINT} right=${READLINE_LINE:READLINE_POINT}
         local word=${left#"${left%%[![:blank:]]*}"}
@@ -141,14 +164,108 @@ else
         READLINE_LINE=$left$right
         READLINE_POINT=${#left}
     }
-    if [[ -t 0 && $TERM != dumb ]]; then
+    if [[ $_bash_has_flyline ]]; then
+        # Aliases also give Flyline the expanded command for Tab completion.
+        _shell_common abbreviations _shell_alias
+        _bash_flyline_expand() {
+            [[ ${READLINE_LINE:0:READLINE_POINT} =~ ^[[:blank:]]*[[:alnum:]_.+-]+$ ]] || return 0
+            _bash_expand
+        }
+        for _context in editingBufferMode tabCompletionBackgroundActive tabCompletionWaiting 'tabCompletion+!userTriggeredSuggestions'; do
+            _context+='+cursorAtEndTrimmed+!bufferIsTrimmedEmpty+!multilineBuffer+!textSelected+!tabCompletionEntrySelected'
+            builtin flyline key bind Space "$_context=runBashCommand(_bash_flyline_expand)+insertString( )"
+            builtin flyline key bind Enter "$_context+!bufferHasAgentModePrefix=runBashCommand(_bash_flyline_expand)+submitOrNewline"
+        done
+        unset _context
+    elif [[ -t 0 && $TERM != dumb ]]; then
         # Keep Space native so Readline doesn't redraw the multiline prompt on each word.
         bind -x '"\C-xa": _bash_expand'
         bind '"\C-xm": accept-line'
         bind '"\C-m": "\C-xa\C-xm"'
     fi
 fi
-_shell_common abbreviations _shell_abbr
+
+_bash_load_completion() {
+    local name=${1##*/} script
+    if declare -F _comp_load >/dev/null; then
+        _comp_load -- "$1" && return 124
+    elif declare -F __load_completion >/dev/null; then
+        __load_completion "$1" && return 124
+    fi
+
+    if [[ $name =~ ^[[:alnum:]_][[:alnum:]_.+-]*$ ]] && command -v -- "$1" >/dev/null &&
+        script=$(command carapace "$name" bash 2>/dev/null) && [[ $script ]]; then
+        source <(printf '%s\n' "$script")
+        # Ask Bash to look up the newly registered command-specific completer.
+        complete -p -- "$name" >/dev/null 2>&1 && return 124
+    fi
+}
+
+if [[ ${BASH_USE_CARAPACE:-1} == 1 ]] && command -v carapace >/dev/null; then
+    _bash_default_completion=$(complete -p -D 2>/dev/null)
+    case $_bash_default_completion in
+        ''|'complete -F _comp_complete_load -D'|'complete -F _completion_loader -D')
+            complete -o bashdefault -o default -D -F _bash_load_completion ;;
+    esac
+    unset _bash_default_completion
+fi
+
+# iproute2mac ships no Bash completions. Its arguments differ from Linux ip.
+if [[ $OSTYPE == darwin* ]] && command -v ip >/dev/null &&
+    ! complete -p ip >/dev/null 2>&1 && [[ $(command ip -Version 2>/dev/null) == iproute2mac,* ]]; then
+    _bash_iproute2mac_complete() {
+        local cur=$2 prev=$3 object subcommand candidate
+        local -a candidates=()
+        local i=1
+        while (( i < COMP_CWORD )) && [[ ${COMP_WORDS[i]} == -* ]]; do
+            (( i += 1 ))
+            [[ ${COMP_WORDS[i-1]} != -- ]] || break
+        done
+
+        if (( i == COMP_CWORD )); then
+            if [[ $cur == -* && $prev != -- ]]; then
+                candidates=(-4 -6 -brief -color -help -json -oneline -pretty -Version)
+                [[ $cur != --* ]] || candidates=("${candidates[@]/#/-}")
+            else
+                candidates=(link addr route neigh help)
+            fi
+        else
+            for object in link address route neighbour; do
+                [[ $object == "${COMP_WORDS[i]}"* ]] && break
+            done
+            [[ $object == "${COMP_WORDS[i]}"* ]] || return 0
+            subcommand=${COMP_WORDS[i+1]-}
+            if (( i + 1 == COMP_CWORD )); then
+                case $object in
+                    link) candidates=(show set help) ;;
+                    address) candidates=(show add del help) ;;
+                    route) candidates=(list show get add del replace flush help) ;;
+                    neighbour) candidates=(show flush help) ;;
+                esac
+            elif [[ $prev == dev ]]; then
+                read -r -a candidates <<< "$(command ifconfig -l 2>/dev/null)"
+            else
+                case $object:$subcommand in
+                    link:show) candidates=(dev up) ;;
+                    link:set) candidates=(dev up down address mtu) ;;
+                    address:show) candidates=(dev up) ;;
+                    address:add|address:del) candidates=(dev) ;;
+                    route:show|route:list) candidates=(exact) ;;
+                    route:add|route:del|route:replace) candidates=(blackhole via gw nexthop dev) ;;
+                    route:flush) candidates=(cache table) ;;
+                    neighbour:show) candidates=(to dev) ;;
+                    neighbour:flush) candidates=(dev) ;;
+                esac
+            fi
+        fi
+
+        COMPREPLY=()
+        for candidate in "${candidates[@]}"; do
+            [[ $candidate == "$cur"* ]] && COMPREPLY+=("$candidate")
+        done
+    }
+    complete -F _bash_iproute2mac_complete ip
+fi
 
 # fzf preserves the Git completer it finds at startup.
 if command -v git >/dev/null; then
@@ -186,6 +303,22 @@ if [[ -t 0 && $TERM != dumb ]] && command -v fzf >/dev/null; then
     else
         source <(fzf --bash 2>/dev/null)
     fi
+    if [[ $_bash_has_flyline ]]; then
+        if declare -F __fzf_history__ >/dev/null; then
+            builtin flyline key bind Ctrl+r 'always=runBashCommand(__fzf_history__)'
+        fi
+        if declare -F fzf-file-widget >/dev/null; then
+            builtin flyline key bind Ctrl+t 'always=runBashCommand(fzf-file-widget)'
+        fi
+        if declare -F __fzf_cd__ >/dev/null; then
+            _bash_fzf_cd() {
+                local command
+                command=$(__fzf_cd__) || return
+                READLINE_LINE=$command READLINE_POINT=${#command}
+            }
+            builtin flyline key bind Alt+c 'editingBufferMode+bufferIsEmpty=runBashCommand(_bash_fzf_cd)+submitOrNewline'
+        fi
+    fi
 fi
 
 if command -v zoxide >/dev/null; then
@@ -206,7 +339,7 @@ if [[ $TERM != dumb && $TERM != linux ]]; then
     source "$_bash_dir/terminal.bash"
     source "$_bash_dir/prompt.bash"
 fi
-unset _bash_dir
+unset _bash_dir _bash_has_flyline
 if [[ ${BLE_VERSION-} ]]; then
     ble-attach
 fi
