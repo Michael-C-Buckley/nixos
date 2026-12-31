@@ -2,9 +2,11 @@
 set -eu
 
 # Read-only HTTPS credentials with repository, owner, then host precedence.
-# The encrypted document lives in the user's Git config directory.
+# The encrypted documents live in the user's Git config directory.
 # Identities are always machine-local, even with a custom XDG_CONFIG_HOME.
-credential_file="${XDG_CONFIG_HOME:-$HOME/.config}/git/credentials.enc.json"
+git_config_dir="${XDG_CONFIG_HOME:-$HOME/.config}/git"
+credential_dir="$git_config_dir/credentials.d"
+credential_file=
 operation=${1:-}
 
 fail() {
@@ -64,7 +66,8 @@ clear)
 	;;
 -h | --help)
 	printf '%s\n' \
-		"Git HTTPS credential helper backed by $credential_file." \
+		"Git HTTPS credential helper backed by $credential_dir/*.enc.json." \
+		"Uses $git_config_dir/credentials.enc.json when the directory is absent." \
 		'Matches repository overrides, then owners, then the host default.' \
 		'Uses ~/.config/keys/age/tpm.key, falling back to ~/.config/sops/age/tpm.key.' \
 		'Keeps decrypted credentials in a protected per-user /tmp cache.' \
@@ -87,6 +90,7 @@ if [ "$operation" = explain ]; then
 	shift
 	if [ "${1:-}" = --file ]; then
 		[ "$#" -eq 3 ] || fail 'usage: explain [--file FILE] HTTPS_URL'
+		[ -n "$2" ] || fail 'explain requires a nonempty file path'
 		credential_file=$2
 		shift 2
 	fi
@@ -155,10 +159,26 @@ if [ -n "$repository" ]; then
 	esac
 fi
 
-[ -f "$credential_file" ] || fail "encrypted credentials not found: $credential_file"
+if [ -n "$credential_file" ]; then
+	set -- "$credential_file"
+elif [ -e "$credential_dir" ] || [ -L "$credential_dir" ]; then
+	# Keep one generation of the Nix-managed directory for routing and decryption.
+	if ! resolved_dir=$(CDPATH='' cd -P -- "$credential_dir" 2>/dev/null && pwd -P); then
+		fail "invalid credential directory: $credential_dir"
+	fi
+	credential_dir=$resolved_dir
+	set -- "$credential_dir"/*.enc.json
+else
+	set -- "$git_config_dir/credentials.enc.json"
+fi
+for file do
+	[ -f "$file" ] || fail "encrypted credentials not found: $file"
+done
+
 # Match visible JSON keys only. Selecting an explicit entry commits to that
 # scope: an empty, invalid, or rejected token never tries a broader credential.
-if ! selection=$(jq -ce --arg host "$host" --arg repository "$repository" --arg owner "$owner" '
+if ! selection=$(jq -cne --arg host "$host" --arg repository "$repository" --arg owner "$owner" \
+	--arg legacy "$credential_dir/legacy.enc.json" --argjson file_count "$#" '
 	def scope_map($entry; $name):
 		if $entry | has($name) then
 			$entry[$name] | if type == "object" then . else error("invalid scope map") end
@@ -166,48 +186,65 @@ if ! selection=$(jq -ce --arg host "$host" --arg repository "$repository" --arg 
 	def matching_key($entries; $name):
 		[$entries | keys[] | select(ascii_downcase == $name)]
 		| if length > 1 then error("ambiguous scope names") else .[0] end;
-	. as $document
-	| if type != "object" then error("invalid document")
-	  elif .sops == null then error("missing SOPS metadata")
-	  else . end
-	| .[$host] as $forge
-	| if $forge == null then {scope: "none", path: []}
-	  elif ($forge | type) != "object" then error("invalid host entry")
-	  else
-		scope_map($forge; "repositories") as $repositories
-		| scope_map($forge; "owners") as $owners
-		| if $repository == "" and (($repositories | length) + ($owners | length) > 0) then
-			{scope: "path-required", path: []}
+	def route:
+		. as $document
+		| input_filename as $source
+		| if type != "object" then error("invalid document")
+		  elif .sops == null then error("missing SOPS metadata")
+		  else . end
+		| .[$host] as $forge
+		| if $forge == null then {scope: "none", path: []}
+		  elif ($forge | type) != "object" then error("invalid host entry")
 		  else
-			matching_key($repositories; $repository) as $repo_key
-			| matching_key($owners; $owner) as $owner_key
-			| if $repository != "" and $repo_key != null then
-				{scope: "repository", path: [$host, "repositories", $repo_key]}
-			  elif $owner != "" and $owner_key != null then
-				{scope: "owner", path: [$host, "owners", $owner_key]}
-			  elif $forge | has("token") then
-				{scope: "host", path: [$host]}
-			  else {scope: "none", path: []} end
-		  end
-	  end
-	| . as $match
-	| . + {encrypted: (
-		if .scope == "none" or .scope == "path-required" then false
-		else ($document | getpath($match.path)) as $entry
-			| if ($entry | type) != "object" then false
-			  else $entry.token | if type == "string" then startswith("ENC[") else false end
+			scope_map($forge; "repositories") as $repositories
+			| scope_map($forge; "owners") as $owners
+			| if $repository == "" and (($repositories | length) + ($owners | length) > 0) then
+				{scope: "path-required", path: []}
+			  else
+				matching_key($repositories; $repository) as $repo_key
+				| matching_key($owners; $owner) as $owner_key
+				| if $repository != "" and $repo_key != null then
+					{scope: "repository", path: [$host, "repositories", $repo_key]}
+				  elif $owner != "" and $owner_key != null then
+					{scope: "owner", path: [$host, "owners", $owner_key]}
+				  elif $forge | has("token") then
+					{scope: "host", path: [$host]}
+				  else {scope: "none", path: []} end
 			  end
-		end
-	)}
-' "$credential_file" 2>/dev/null); then
-	fail "invalid credential routing for $host; scope maps must be objects with unambiguous names"
+		  end
+		| . as $match
+		| . + {source: $source, encrypted: (
+			if .scope == "none" or .scope == "path-required" then false
+			else ($document | getpath($match.path)) as $entry
+				| if ($entry | type) != "object" then false
+				  else $entry.token | if type == "string" then startswith("ENC[") else false end
+				  end
+			end
+		), rank: (
+			({none: 0, host: 2, owner: 4, repository: 6, "path-required": 8}[$match.scope])
+			+ (if $source == $legacy then 0 else 1 end)
+		)};
+
+	[inputs | route] as $routes
+	| if ($routes | length) != $file_count or ($routes | unique_by(.source) | length) != $file_count then
+		error("expected one JSON document per file")
+	  else
+		($routes | max_by(.rank)) as $best
+		| if $best.scope == "none" or $best.scope == "path-required" then $best
+		  elif ($routes | map(select(.rank == $best.rank)) | length) > 1 then {scope: "ambiguous"}
+		  else $best end
+	  end
+' -- "$@" 2>/dev/null); then
+	fail "invalid credential routing for $host; each file must be a SOPS JSON document with unambiguous scope names"
 fi
 
 scope=$(printf '%s' "$selection" | jq -r '.scope')
 case $scope in
 path-required) fail 'repository path required; enable credential.useHttpPath' ;;
 none) fail "no credential configured for $host${repository:+/$repository}" ;;
+ambiguous) fail "multiple credential files match the same scope for $host${repository:+/$repository}" ;;
 esac
+credential_file=$(printf '%s' "$selection" | jq -r '.source')
 selector=$(printf '%s' "$selection" | jq -r '.path | map("[" + tojson + "]") | join("")')
 if [ "$operation" = explain ]; then
 	printf 'Source: %s\nRequest: https://%s%s\nScope: %s\nEntry: %s\n' \

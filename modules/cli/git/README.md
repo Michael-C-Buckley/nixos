@@ -38,6 +38,20 @@ The helper supplies SOPS-protected tokens for HTTPS. It looks for a token scoped
 to the repository, then the owner, then the host. SSH authentication is handled
 by OpenSSH.
 
+Install the encrypted JSON files available to a machine under
+`~/.config/git/credentials.d/` as `*.enc.json`. The helper applies the same
+repository, owner, and host precedence across all of them. It refuses a request
+when two files match at the same priority. A file named `legacy.enc.json` has
+lower priority than other files at the same scope. If the directory is absent,
+the helper reads the original `~/.config/git/credentials.enc.json`.
+
+Use `sops edit` on the source file and add `username` and `token` to the host,
+owner, or repository entry. For work credentials on a shared forge such as
+`github.com`, put the token under `owners` or `repositories` so it applies to
+that work organization or repository. Use
+`git-credential-sops explain https://github.com/OWNER/REPO` to check routing
+without decrypting, or add `--file FILE` before the URL to inspect a single file.
+
 SSH is handled as well, but differently.
 Keys are not checked into the sops file, but searched for on the filesystem.
 Instructions to follow.
